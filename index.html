@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEHINTECK — Premium Industrial Materials Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--navy:#173454;--white:#fff;--bg:#F4F6F8;--silver:#DCE2E8;--steel:#547B9B;--grey:#AEBAC6;--cyan:#54B7D5;--text:#263746;
+--success:#2E7D5B;--warn:#B7791F;--muted:#6B7A88;
+--r-xs:4px;--r-sm:8px;--r-md:12px;--r-lg:20px;--r-pill:999px;
+--s1:0 1px 2px rgba(23,52,84,.06);--s2:0 8px 24px rgba(23,52,84,.10);--s3:0 20px 48px rgba(23,52,84,.14);
+--font:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+body.fa{font-family:'Vazirmatn',var(--font)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.container{max-width:1440px;margin:0 auto;padding:0 64px}
+@media(max-width:1024px){.container{padding:0 32px}}
+@media(max-width:640px){.container{padding:0 20px}}
+/* ---------- HEADER ---------- */
+header{position:sticky;top:0;z-index:100;transition:.3s}
+header.solid{background:var(--white);box-shadow:var(--s1)}
+.header-in{display:flex;align-items:center;gap:32px;height:76px}
+.logo{font-weight:800;font-size:22px;letter-spacing:2px;color:var(--navy)}
+.logo span{color:var(--cyan)}
+nav.main{display:flex;gap:4px;flex:1}
+nav.main>a,nav.main>button{padding:10px 14px;font-size:14px;font-weight:600;color:var(--navy);border-radius:var(--r-sm);transition:.2s;letter-spacing:.4px}
+nav.main>a:hover,nav.main>button:hover{background:var(--bg);color:var(--cyan)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.lang{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--navy);border:1px solid var(--silver);padding:7px 12px;border-radius:var(--r-pill);background:var(--white)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:var(--r-sm);font-weight:600;font-size:14px;transition:.2s;letter-spacing:.3px}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:#0f2439;box-shadow:var(--s2)}
+.btn-outline{border:1.5px solid var(--steel);color:var(--navy);background:transparent}
+.btn-outline:hover{background:var(--steel);color:#fff}
+.btn-cyan{background:var(--cyan);color:var(--navy)}
+.btn-ghost{color:var(--steel);font-weight:600}
+.icon-btn{width:40px;height:40px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;color:var(--navy);border:1px solid var(--silver);background:var(--white)}
+.icon-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.hamburger{display:none}
+@media(max-width:1100px){nav.main{display:none}.hamburger{display:flex}}
+/* mega menu */
+.mega{position:absolute;left:0;right:0;top:76px;background:var(--white);border-top:1px solid var(--silver);box-shadow:var(--s3);display:none;padding:40px 64px}
+.mega.open{display:block}
+.mega-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.4fr;gap:40px}
+.mega h4{font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;font-family:var(--mono)}
+.mega a{display:block;padding:7px 0;font-size:15px;font-weight:500;color:var(--navy)}
+.mega a:hover{color:var(--cyan)}
+.mega-feature{background:var(--bg);border-radius:var(--r-md);padding:24px;border:1px solid var(--silver)}
+.mega-feature .swatch{height:90px;border-radius:var(--r-sm);background:linear-gradient(135deg,#cfd8e0,#eef2f5 40%,#9fb3c4);margin-bottom:14px;position:relative;overflow:hidden}
+.mega-feature .swatch::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(23,52,84,.06) 18px 19px)}
+/* ---------- HERO ---------- */
+.hero{position:relative;background:linear-gradient(120deg,#0f2439 0%,#173454 55%,#2a5478 100%);color:#fff;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.05) 79px 80px),
+ repeating-linear-gradient(0deg,transparent 0 79px,rgba(255,255,255,.05) 79px 80px)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:88px 0 72px}
+.hero h1{font-size:clamp(40px,5.4vw,76px);line-height:1.02;font-weight:800;letter-spacing:-1.5px}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero p{margin:22px 0 28px;font-size:18px;color:rgba(255,255,255,.82);max-width:540px}
+.hero-search{display:flex;background:#fff;border-radius:var(--r-md);overflow:hidden;max-width:560px;box-shadow:var(--s3)}
+.hero-search input{flex:1;border:none;padding:16px 18px;font-size:15px;font-family:inherit;color:var(--text);outline:none}
+.hero-search button{background:var(--cyan);color:var(--navy);padding:0 24px;font-weight:700}
+.hero-ctas{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.hero-visual{position:relative;height:420px;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(135deg,#b9c6d2,#e8edf1 45%,#8fa6b8);box-shadow:var(--s3)}
+.hero-visual svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-tag{position:absolute;bottom:20px;left:20px;background:rgba(23,52,84,.85);backdrop-filter:blur(6px);padding:10px 16px;border-radius:var(--r-sm);font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.quick-strip{position:relative;background:rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.12)}
+.quick-strip .container{display:flex;gap:0;overflow-x:auto}
+.quick-strip a{flex:1;min-width:150px;padding:18px 20px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.85);border-right:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.quick-strip a:hover{color:var(--cyan);background:rgba(255,255,255,.06)}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr;padding:56px 0 48px}.hero-visual{height:260px}}
+/* ---------- SECTIONS ---------- */
+section.block{padding:88px 0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;gap:24px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;font-weight:600;margin-bottom:12px}
+h2.title{font-size:clamp(28px,3.4vw,42px);font-weight:800;color:var(--navy);letter-spacing:-.8px;line-height:1.1}
+.section-head p{color:var(--muted);max-width:520px}
+/* material explorer */
+.mat-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.mat-tab{padding:12px 22px;border-radius:var(--r-pill);border:1.5px solid var(--silver);background:#fff;font-weight:600;font-size:14px;color:var(--navy);transition:.2s}
+.mat-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mat-tab:hover:not(.active){border-color:var(--cyan);color:var(--cyan)}
+.mat-panel{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;background:#fff;border:1px solid var(--silver);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--s1)}
+.mat-panel .visual{min-height:340px;position:relative;background:linear-gradient(135deg,#c9d4dd,#eef2f5 50%,#93a9ba)}
+.mat-panel .visual svg{position:absolute;inset:0;width:100%;height:100%}
+.mat-panel .info{padding:40px}
+.mat-panel .info h3{font-size:30px;color:var(--navy);margin-bottom:12px}
+.prop-row{display:flex;gap:24px;margin:20px 0;flex-wrap:wrap}
+.prop{flex:1;min-width:130px}
+.prop .k{font-family:var(--mono);font-size:11px;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase}
+.prop .v{font-weight:700;color:var(--navy);font-size:16px;margin-top:4px}
+/* product grid */
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:1100px){.prod-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.prod-grid{grid-template-columns:1fr}}
+.pcard{background:#fff;border:1px solid var(--silver);border-radius:var(--r-md);overflow:hidden;transition:.25s;cursor:pointer;box-shadow:var(--s1)}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--s2);border-color:var(--cyan)}
+.pcard .thumb{height:180px;position:relative;background:linear-gradient(135deg,#d7dfe6,#f2f5f7 55%,#a9bccb);overflow:hidden}
+.pcard .thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.pcard .body{padding:20px}
+.pcard .fam{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--cyan);text-transform:uppercase;font-weight:600}
+.pcard h4{color:var(--navy);font-size:17px;margin:6px 0 8px}
+.pcard p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:var(--r-pill);background:var(--bg);border:1px solid var(--silver);color:var(--steel);font-weight:500}
+.pcard .link{font-size:13px;font-weight:700;color:var(--cyan)}
+/* grade strip */
+.grade-strip{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+.gcard{min-width:230px;background:#fff;border:1px solid var(--silver);border-radius:var(--r-md);padding:22px;transition:.2s;cursor:pointer}
+.gcard:hover{border-color:var(--cyan);box-shadow:var(--s2)}
+.gcard .g{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--navy)}
+.gcard .m{font-size:12px;color:var(--muted);margin:6px 0 12px}
+/* standards */
+.std-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media(max-width:900px){.std-strip{grid-template-columns:repeat(2,1fr)}}
+.std-card{background:#fff;border:1px solid var(--silver);border-radius:var(--r-md);padding:24px;text-align:center;transition:.2s;cursor:pointer}
+.std-card:hover{border-color:var(--cyan);box-shadow:var(--s2)}
+.std-card .abbr{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--navy)}
+.std-card .n{font-size:12px;color:var(--muted);margin-top:6px}
+/* applications */
+.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.app-grid{grid-template-columns:1fr}}
+.app{border-radius:var(--r-md);overflow:hidden;position:relative;min-height:220px;background:linear-gradient(135deg,#22486b,#3d6a8e);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:flex-end}
+.app:nth-child(2){background:linear-gradient(135deg,#2f5d7d,#54B7D5)}
+.app:nth-child(3){background:linear-gradient(135deg,#173454,#547B9B)}
+.app:nth-child(5){background:linear-gradient(135deg,#3a6a8c,#7fa8c2)}
+.app h4{font-size:20px;font-weight:700}
+.app p{font-size:13px;color:rgba(255,255,255,.8);margin-top:6px}
+/* rfq band */
+.rfq-band{background:linear-gradient(120deg,#173454,#2a5478);color:#fff;border-radius:var(--r-lg);padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.rfq-band::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 59px,rgba(255,255,255,.05) 59px 60px)}
+.rfq-band>*{position:relative}
+.rfq-band h2{font-size:36px;font-weight:800;letter-spacing:-.5px}
+.rfq-band p{color:rgba(255,255,255,.8);margin:14px 0 24px}
+@media(max-width:900px){.rfq-band{grid-template-columns:1fr;padding:40px 24px}}
+/* ---------- PAGE SHELL ---------- */
+.page{display:none;animation:fadein .35s}
+.page.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.crumbs{font-family:var(--mono);font-size:12px;color:var(--muted);padding:20px 0 0}
+.crumbs a{color:var(--steel)}
+.crumbs a:hover{color:var(--cyan)}
+.page-hero{padding:36px 0 32px}
+.page-hero h1{font-size:clamp(32px,4vw,52px);font-weight:800;color:var(--navy);letter-spacing:-1px}
+.page-hero .sub{color:var(--muted);max-width:640px;margin-top:12px;font-size:16px}
+.searchbar{display:flex;background:#fff;border:1px solid var(--silver);border-radius:var(--r-md);overflow:hidden;max-width:640px;margin-top:22px;box-shadow:var(--s1)}
+.searchbar input{flex:1;border:none;padding:14px 16px;font-size:14px;outline:none;font-family:inherit}
+.searchbar button{background:var(--navy);color:#fff;padding:0 20px;font-weight:600}
+/* catalog layout */
+.catalog{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start;padding-bottom:80px}
+@media(max-width:1024px){.catalog{grid-template-columns:1fr}}
+.filters{background:#fff;border:1px solid var(--silver);border-radius:var(--r-md);padding:24px;position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto}
+.filters h4{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:18px 0 10px}
+.filters h4:first-child{margin-top:0}
+.fgroup label{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px;cursor:pointer}
+.fgroup input{accent-color:var(--cyan)}
+.toolbar{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--silver);border-radius:var(--r-md);padding:10px 14px;margin-bottom:20px;flex-wrap:wrap;position:sticky;top:88px;z-index:10;box-shadow:var(--s1)}
+.toolbar .count{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:auto}
+.view-btn{padding:8px 12px;border-radius:var(--r-sm);font-size:12px;font-weight:600;color:var(--muted);border:1px solid transparent}
+.view-btn.active{background:var(--bg);color:var(--navy);border-color:var(--silver)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--cyan);color:var(--navy);font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:var(--r-pill);font-weight:600}
+.chip button{color:var(--navy);font-weight:700}
+/* product detail */
+.pd-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start;padding-bottom:40px}
+@media(max-width:900px){.pd-hero{grid-template-columns:1fr}}
+.gallery{background:#fff;border:1px solid var(--silver);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--s1)}
+.gallery .main{height:380px;position:relative;background:linear-gradient(135deg,#cfd8e0,#eef2f5 50%,#9fb3c4)}
+.gallery .main svg{position:absolute;inset:0;width:100%;height:100%}
+.gallery .tabs{display:flex;border-top:1px solid var(--silver);overflow-x:auto}
+.gallery .tabs button{flex:1;min-width:100px;padding:12px;font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--muted);border-right:1px solid var(--silver)}
+.gallery .tabs button.active{color:var(--navy);background:var(--bg);font-weight:600}
+.pd-info h1{font-size:38px;color:var(--navy);letter-spacing:-.8px}
+.pd-info .fam{font-family:var(--mono);color:var(--cyan);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.pd-info p{color:var(--muted);margin:14px 0 22px}
+.spec-nav{display:flex;gap:4px;background:#fff;border:1px solid var(--silver);border-radius:var(--r-md);padding:6px;margin-bottom:36px;position:sticky;top:88px;z-index:9;overflow-x:auto;box-shadow:var(--s1)}
+.spec-nav a{padding:10px 16px;font-size:13px;font-weight:600;color:var(--muted);border-radius:var(--r-sm);white-space:nowrap}
+.spec-nav a:hover,.spec-nav a.active{background:var(--bg);color:var(--navy)}
+.spec-section{background:#fff;border:1px solid var(--silver);border-radius:var(--r-md);padding:32px;margin-bottom:24px;scroll-margin-top:150px}
+.spec-section h3{color:var(--navy);font-size:20px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.spec-section h3::before{content:'';width:4px;height:20px;background:var(--cyan);border-radius:2px}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:2px solid var(--silver);background:var(--bg);position:sticky;top:0}
+td{padding:12px 14px;border-bottom:1px solid var(--silver)}
+tr:hover td{background:#f8fafb}
+.mono{font-family:var(--mono);font-size:13px}
+.badge{display:inline-block;font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:var(--r-pill);font-weight:600}
+.badge.ok{background:rgba(46,125,91,.12);color:var(--success)}
+.badge.warn{background:rgba(183,121,31,.12);color:var(--warn)}
+.badge.ref{background:rgba(84,123,155,.12);color:var(--steel)}
+.table-wrap{overflow-x:auto;border:1px solid var(--silver);border-radius:var(--r-sm)}
+/* dimension explorer */
+.dim-explorer{display:grid;grid-template-columns:1.3fr .7fr;gap:24px}
+@media(max-width:900px){.dim-explorer{grid-template-columns:1fr}}
+.dim-stage{background:linear-gradient(135deg,#d7dfe6,#f2f5f7 55%,#a9bccb);border-radius:var(--r-md);min-height:340px;position:relative;overflow:hidden}
+.dim-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.dim-controls{background:var(--bg);border:1px solid var(--silver);border-radius:var(--r-md);padding:24px}
+.geo-btn{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:var(--r-sm);font-size:14px;font-weight:600;color:var(--navy);margin-bottom:6px;border:1px solid transparent}
+.geo-btn.active{background:var(--navy);color:#fff}
+.geo-btn:hover:not(.active){background:#fff;border-color:var(--silver)}
+.dim-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--silver);font-size:14px}
+.dim-row .k{font-family:var(--mono);color:var(--muted);font-size:12px}
+.dim-row .v{font-family:var(--mono);font-weight:600;color:var(--navy)}
+/* resources */
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.res-grid{grid-template-columns:1fr}}
+.res-card{background:#fff;border:1px solid var(--silver);border-radius:var(--r-md);padding:24px;transition:.2s;cursor:pointer}
+.res-card:hover{border-color:var(--cyan);box-shadow:var(--s2)}
+.res-card .type{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;color:var(--cyan);text-transform:uppercase;font-weight:600}
+.res-card h4{color:var(--navy);margin:8px 0 10px;font-size:16px}
+.res-card p{font-size:13px;color:var(--muted);margin-bottom:14px}
+/* rfq form */
+.rfq-layout{display:grid;grid-template-columns:1.4fr .6fr;gap:32px;align-items:start;padding-bottom:80px}
+@media(max-width:900px){.rfq-layout{grid-template-columns:1fr}}
+.form-card{background:#fff;border:1px solid var(--silver);border-radius:var(--r-md);padding:36px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+.field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--silver);border-radius:var(--r-sm);font-family:inherit;font-size:14px;color:var(--text);background:var(--bg);outline:none;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);background:#fff;box-shadow:0 0 0 3px rgba(84,183,213,.2)}
+.field.full{grid-column:1/-1}
+.summary-card{background:var(--navy);color:#fff;border-radius:var(--r-md);padding:28px;position:sticky;top:96px}
+.summary-card h4{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--cyan);text-transform:uppercase;margin-bottom:16px}
+.sum-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:13px}
+.sum-row .k{color:rgba(255,255,255,.6);font-family:var(--mono);font-size:11px}
+.sum-row .v{font-weight:600}
+/* footer */
+footer{background:var(--navy);color:rgba(255,255,255,.75);padding:64px 0 32px;margin-top:40px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+footer h5{color:#fff;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);margin-bottom:16px}
+footer a{display:block;padding:5px 0;font-size:14px}
+footer a:hover{color:var(--cyan)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;font-family:var(--mono)}
+/* mobile drawer */
+.mobile-menu{position:fixed;inset:0;background:rgba(23,52,84,.55);z-index:200;display:none}
+.mobile-menu.open{display:block}
+.mobile-panel{position:absolute;right:0;top:0;bottom:0;width:min(360px,88vw);background:#fff;padding:28px;overflow:auto;animation:slidein .3s}
+@keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
+.mobile-panel a{display:block;padding:14px 0;font-size:17px;font-weight:600;color:var(--navy);border-bottom:1px solid var(--silver)}
+.filter-drawer{position:fixed;inset:0;background:rgba(23,52,84,.55);z-index:200;display:none}
+.filter-drawer.open{display:block}
+.filter-panel{position:absolute;left:0;top:0;bottom:0;width:min(360px,88vw);background:#fff;padding:28px;overflow:auto;animation:slidein2 .3s}
+@keyframes slidein2{from{transform:translateX(-100%)}to{transform:none}}
+@media(max-width:1024px){.filters{display:none}}
+.note{font-size:12px;color:var(--muted);font-family:var(--mono);margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="hdr">
+<div class="container header-in">
+<a class="logo" href="#" onclick="go('home')">BEHIN<span>TECK</span></a>
+<nav class="main">
+<button onclick="toggleMega('mat')">MATERIALS ▾</button>
+<button onclick="toggleMega('prod')">PRODUCTS ▾</button>
+<a href="#" onclick="go('grades')">GRADES</a>
+<a href="#" onclick="go('standards')">STANDARDS</a>
+<a href="#" onclick="go('resources')">RESOURCES</a>
+</nav>
+<div class="header-actions">
+<button class="icon-btn" onclick="go('search')" title="Search">⌕</button>
+<button class="lang" onclick="toggleLang()" id="langBtn">EN / FA</button>
+<a class="btn btn-primary" href="#" onclick="go('rfq')">RFQ / INQUIRY</a>
+<button class="icon-btn hamburger" onclick="openMobile()">☰</button>
+</div>
+</div>
+<!-- mega: materials -->
+<div class="mega" id="mega-mat">
+<div class="container mega-grid">
+<div><h4>Material Families</h4>
+<a href="#" onclick="go('titanium')">Titanium</a>
+<a href="#" onclick="go('materials')">Aluminum</a>
+<a href="#" onclick="go('materials')">Nickel Alloys</a>
+<a href="#" onclick="go('materials')">Stainless Steel</a>
+<a href="#" onclick="go('materials')">Other Materials</a></div>
+<div><h4>Featured — Titanium</h4>
+<div class="mega-feature"><div class="swatch"></div>
+<b style="color:var(--navy)">Titanium</b>
+<p style="font-size:13px;color:var(--muted);margin:6px 0 10px">High strength-to-weight, corrosion-resistant industrial material family.</p>
+<a class="btn btn-cyan" href="#" onclick="go('titanium')" style="padding:9px 16px;font-size:13px">Explore Titanium</a></div></div>
+<div><h4>Product Forms</h4>
+<a href="#" onclick="go('products')">Bars & Rods</a><a href="#" onclick="go('products')">Sheets</a><a href="#" onclick="go('products')">Plates</a><a href="#" onclick="go('products')">Tubes</a><a href="#" onclick="go('products')">Pipes</a><a href="#" onclick="go('products')">Wires</a><a href="#" onclick="go('products')">Forgings</a><a href="#" onclick="go('products')">Tubesheets</a></div>
+<div><h4>Technical Entry Points</h4>
+<a href="#" onclick="go('grades')">Grade Library</a><a href="#" onclick="go('standards')">Standards Navigator</a><a href="#" onclick="go('resources')">Technical Resources</a><a href="#" onclick="go('dimension')">Dimension Explorer</a></div>
+</div></div>
+<!-- mega: products -->
+<div class="mega" id="mega-prod">
+<div class="container mega-grid">
+<div><h4>Product Families</h4>
+<a href="#" onclick="go('category')">Bars & Rods</a><a href="#" onclick="go('products')">Sheets</a><a href="#" onclick="go('products')">Plates</a><a href="#" onclick="go('products')">Tubes</a><a href="#" onclick="go('products')">Pipes</a><a href="#" onclick="go('products')">Wires</a><a href="#" onclick="go('products')">Forgings</a><a href="#" onclick="go('products')">Tubesheets</a></div>
+<div><h4>Featured — Round Bar</h4>
+<div class="mega-feature"><div class="swatch"></div>
+<b style="color:var(--navy)">Titanium Round Bar</b>
+<p style="font-size:13px;color:var(--muted);margin:6px 0 10px">Precision round bar with full dimensional and grade context.</p>
+<a class="btn btn-cyan" href="#" onclick="go('product')" style="padding:9px 16px;font-size:13px">View Technical Profile</a></div></div>
+<div><h4>Material Shortcut</h4>
+<a href="#" onclick="go('titanium')">Titanium</a><a href="#" onclick="go('materials')">Aluminum</a><a href="#" onclick="go('materials')">Nickel Alloys</a><a href="#" onclick="go('materials')">Stainless Steel</a></div>
+<div><h4>Technical Tools</h4>
+<a href="#" onclick="go('dimension')">Dimension Explorer</a><a href="#" onclick="go('grades')">Grade Library</a><a href="#" onclick="go('standards')">Standards Library</a><a href="#" onclick="go('rfq')">Request Technical Inquiry</a></div>
+</div></div>
+</header>
+
+<!-- ================= HOME ================= -->
+<div class="page active" id="page-home">
+<div class="hero">
+<div class="container hero-in">
+<div>
+<div class="eyebrow" style="color:var(--cyan)">Industrial Materials Intelligence</div>
+<h1>ENGINEERED MATERIALS.<br><em>INDUSTRIAL POSSIBILITIES.</em></h1>
+<p>Explore titanium, aluminum, nickel alloys, and stainless steel through a structured industrial catalog, grade library, standards navigator, and technical resource center.</p>
+<div class="hero-search">
+<input placeholder="Search materials, grades, products, or standards">
+<button onclick="go('search')">SEARCH</button>
+</div>
+<div class="hero-ctas">
+<a class="btn btn-cyan" href="#" onclick="go('materials')">Explore Materials</a>
+<a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#" onclick="go('products')">Explore Products</a>
+</div>
+</div>
+<div class="hero-visual">
+<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="ti" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8edf1"/><stop offset=".5" stop-color="#aabbc9"/><stop offset="1" stop-color="#7c93a6"/></linearGradient></defs>
+<rect x="40" y="150" width="520" height="70" rx="8" fill="url(#ti)"/>
+<rect x="40" y="150" width="520" height="70" rx="8" fill="none" stroke="#173454" stroke-width="1.5"/>
+<line x1="40" y1="240" x2="560" y2="240" stroke="#54B7D5" stroke-width="2"/>
+<line x1="40" y1="232" x2="40" y2="248" stroke="#54B7D5" stroke-width="2"/>
+<line x1="560" y1="232" x2="560" y2="248" stroke="#54B7D5" stroke-width="2"/>
+<text x="280" y="262" fill="#173454" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">LENGTH — L</text>
+<circle cx="300" cy="185" r="26" fill="none" stroke="#173454" stroke-width="1.5"/>
+<line x1="274" y1="185" x2="326" y2="185" stroke="#54B7D5" stroke-width="2"/>
+<text x="300" y="175" fill="#173454" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">D</text>
+</svg>
+<div class="hero-tag">Ti-6Al-4V · ROUND BAR · CROSS-SECTION</div>
+</div>
+</div>
+<div class="quick-strip"><div class="container">
+<a href="#" onclick="go('materials')">Materials</a><a href="#" onclick="go('products')">Products</a><a href="#" onclick="go('grades')">Grades</a><a href="#" onclick="go('standards')">Standards</a><a href="#" onclick="go('resources')">Resources</a><a href="#" onclick="go('rfq')">RFQ</a>
+</div></div>
+</div>
+
+<section class="block"><div class="container">
+<div class="section-head"><div><div class="eyebrow">Material Explorer</div><h2 class="title">Explore by material family</h2></div>
+<p>Select a material family to reveal product forms, grade families, and technical entry points.</p></div>
+<div class="mat-tabs">
+<button class="mat-tab active" onclick="matSelect(this,'Titanium','High strength-to-weight ratio, corrosion resistance, and performance in demanding environments.','Grade 1 · Grade 2 · Grade 5 · Grade 23','Bars · Sheets · Plates · Tubes · Forgings')">Titanium</button>
+<button class="mat-tab" onclick="matSelect(this,'Aluminum','Lightweight, formable, and corrosion-resistant material family for structural and industrial use.','1000 · 2000 · 5000 · 6000 · 7000 series','Sheets · Plates · Bars · Tubes · Extrusions')">Aluminum</button>
+<button class="mat-tab" onclick="matSelect(this,'Nickel Alloys','High-temperature and corrosion-resistant alloys for severe industrial environments.','Alloy 625 · Alloy 718 · Alloy 400','Bars · Plates · Tubes · Forgings')">Nickel Alloys</button>
+<button class="mat-tab" onclick="matSelect(this,'Stainless Steel','Corrosion-resistant steel family for industrial, architectural, and process applications.','304 · 316 · 321 · 347','Sheets · Plates · Bars · Tubes · Pipes')">Stainless Steel</button>
+<button class="mat-tab" onclick="matSelect(this,'Other Materials','Advanced and specialty industrial materials for specialized engineering requirements.','Data Pending Verification','Data Pending Verification')">Other Materials</button>
+</div>
+<div class="mat-panel">
+<div class="visual"><svg viewBox="0 0 500 340" preserveAspectRatio="xMidYMid slice">
+<rect x="50" y="130" width="400" height="60" rx="6" fill="url(#ti)"/>
+<rect x="50" y="130" width="400" height="60" rx="6" fill="none" stroke="#173454" stroke-width="1.5"/>
+<circle cx="250" cy="160" r="22" fill="none" stroke="#173454" stroke-width="1.5"/>
+<line x1="228" y1="160" x2="272" y2="160" stroke="#54B7D5" stroke-width="2"/>
+<text x="250" y="150" fill="#173454" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">D</text>
+<line x1="50" y1="210" x2="450" y2="210" stroke="#54B7D5" stroke-width="2"/>
+<text x="250" y="230" fill="#173454" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">L</text>
+</svg></div>
+<div class="info">
+<div class="eyebrow" id="matEyebrow">Titanium · Material Family</div>
+<h3 id="matName">Titanium</h3>
+<p id="matDesc" style="color:var(--muted)">High strength-to-weight ratio, corrosion resistance, and performance in demanding environments.</p>
+<div class="prop-row">
+<div class="prop"><div class="k">Featured Grades</div><div class="v" id="matGrades">Grade 1 · Grade 2 · Grade 5 · Grade 23</div></div>
+<div class="prop"><div class="k">Product Forms</div><div class="v" id="matForms">Bars · Sheets · Plates · Tubes · Forgings</div></div>
+</div>
+<a class="btn btn-primary" href="#" onclick="go('titanium')">View Material Details</a>
+</div>
+</div>
+</div></section>
+
+<section class="block" style="background:#fff"><div class="container">
+<div class="section-head"><div><div class="eyebrow">Product Library</div><h2 class="title">Eight product families</h2></div>
+<p>Visual product discovery across bars, sheets, plates, tubes, pipes, wires, forgings, and tubesheets.</p></div>
+<div class="prod-grid">
+<div class="pcard" onclick="go('category')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="20" y="75" width="260" height="30" rx="4" fill="url(#ti)"/><rect x="20" y="75" width="260" height="30" rx="4" fill="none" stroke="#173454"/><circle cx="150" cy="90" r="11" fill="none" stroke="#173454"/><text x="150" y="130" fill="#173454" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">ROUND BAR · D × L</text></svg></div><div class="body"><div class="fam">Product Family</div><h4>Bars & Rods</h4><p>Round, square, rectangular, hexagonal, and flat bar geometries.</p><div class="tags"><span class="tag">Round</span><span class="tag">Hex</span><span class="tag">Flat</span></div><span class="link">Explore Products →</span></div></div>
+<div class="pcard" onclick="go('products')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="40" y="50" width="220" height="80" rx="3" fill="url(#ti)" stroke="#173454"/><line x1="40" y1="140" x2="260" y2="140" stroke="#54B7D5" stroke-width="2"/><text x="150" y="158" fill="#173454" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">L × W × T</text></svg></div><div class="body"><div class="fam">Product Family</div><h4>Sheets</h4><p>Flat rolled sheet with defined length, width, and thickness.</p><div class="tags"><span class="tag">L × W × T</span></div><span class="link">Explore Products →</span></div></div>
+<div class="pcard" onclick="go('products')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="40" y="55" width="220" height="70" rx="3" fill="url(#ti)" stroke="#173454" stroke-width="2"/><rect x="40" y="125" width="220" height="18" fill="#8fa6b8" stroke="#173454"/><text x="150" y="165" fill="#173454" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">PLATE · THICKNESS PROFILE</text></svg></div><div class="body"><div class="fam">Product Family</div><h4>Plates</h4><p>Thick plate products with clear edge and thickness profile.</p><div class="tags"><span class="tag">Thick Plate</span></div><span class="link">Explore Products →</span></div></div>
+<div class="pcard" onclick="go('products')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="90" y="35" width="120" height="110" rx="10" fill="url(#ti)" stroke="#173454"/><rect x="115" y="55" width="70" height="70" rx="8" fill="#eef2f5" stroke="#173454"/><text x="150" y="165" fill="#173454" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">OD · ID · WT · L</text></svg></div><div class="body"><div class="fam">Product Family</div><h4>Tubes</h4><p>Hollow tubular products with OD, ID, wall thickness, and length.</p><div class="tags"><span class="tag">Hollow</span><span class="tag">Seamless</span></div><span class="link">Explore Products →</span></div></div>
+<div class="pcard" onclick="go('products')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="60" y="60" width="180" height="60" rx="6" fill="url(#ti)" stroke="#173454"/><rect x="80" y="72" width="140" height="36" fill="#eef2f5" stroke="#173454"/><text x="150" y="150" fill="#173454" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">NPS · SCHEDULE · OD · WT</text></svg></div><div class="body"><div class="fam">Product Family</div><h4>Pipes</h4><p>Nominal pipe size and schedule-based pressure pipe products.</p><div class="tags"><span class="tag">NPS</span><span class="tag">Schedule</span></div><span class="link">Explore Products →</span></div></div>
+<div class="pcard" onclick="go('products')"><div class="thumb"><svg viewBox="0 0 300 180"><circle cx="150" cy="90" r="55" fill="none" stroke="#173454" stroke-width="10"/><circle cx="150" cy="90" r="30" fill="none" stroke="#173454" stroke-width="6"/><text x="150" y="170" fill="#173454" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">WIRE Ø · COIL Ø · LENGTH</text></svg></div><div class="body"><div class="fam">Product Family</div><h4>Wires</h4><p>Wire in coil, spool, or straight-length supply forms.</p><div class="tags"><span class="tag">Coil</span><span class="tag">Spool</span></div><span class="link">Explore Products →</span></div></div>
+<div class="pcard" onclick="go('products')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="70" y="50" width="160" height="80" rx="6" fill="url(#ti)" stroke="#173454"/><rect x="95" y="70" width="110" height="40" fill="none" stroke="#54B7D5" stroke-dasharray="4 3"/><text x="150" y="160" fill="#173454" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">BLOCK · BILLET · RING · DISC</text></svg></div><div class="body"><div class="fam">Product Family</div><h4>Forgings</h4><p>Round, ring, disc, block, billet, and custom forged geometries.</p><div class="tags"><span class="tag">Ring</span><span class="tag">Disc</span><span class="tag">Billet</span></div><span class="link">Explore Products →</span></div></div>
+<div class="pcard" onclick="go('products')"><div class="thumb"><svg viewBox="0 0 300 180"><circle cx="150" cy="90" r="62" fill="url(#ti)" stroke="#173454"/><g fill="#173454"><circle cx="120" cy="70" r="5"/><circle cx="150" cy="70" r="5"/><circle cx="180" cy="70" r="5"/><circle cx="135" cy="95" r="5"/><circle cx="165" cy="95" r="5"/><circle cx="120" cy="120" r="5"/><circle cx="150" cy="120" r="5"/><circle cx="180" cy="120" r="5"/></g><text x="150" y="172" fill="#173454" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">TRIANGULAR / SQUARE PATTERN</text></svg></div><div class="body"><div class="fam">Product Family</div><h4>Tubesheets</h4><p>Perforated tubesheets with defined hole pattern and pitch.</p><div class="tags"><span class="tag">Triangular</span><span class="tag">Square</span></div><span class="link">Explore Products →</span></div></div>
+</div>
+</div></section>
+
+<section class="block"><div class="container">
+<div class="section-head"><div><div class="eyebrow">Grade Explorer</div><h2 class="title">Featured titanium grades</h2></div>
+<p>Technical grade profiles with composition, properties, standards, and product-form context.</p></div>
+<div class="grade-strip">
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 1</div><div class="m">Titanium · Commercially Pure</div><div class="tags"><span class="tag">Bars</span><span class="tag">Sheets</span></div><span class="link" style="color:var(--cyan);font-size:13px;font-weight:700">View Grade Profile →</span></div>
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 2</div><div class="m">Titanium · Commercially Pure</div><div class="tags"><span class="tag">Bars</span><span class="tag">Tubes</span></div><span class="link" style="color:var(--cyan);font-size:13px;font-weight:700">View Grade Profile →</span></div>
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 5</div><div class="m">Ti-6Al-4V · Alpha-Beta Alloy</div><div class="tags"><span class="tag">Bars</span><span class="tag">Forgings</span></div><span class="link" style="color:var(--cyan);font-size:13px;font-weight:700">View Grade Profile →</span></div>
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 23</div><div class="m">Ti-6Al-4V ELI · Medical Grade Family</div><div class="tags"><span class="tag">Bars</span><span class="tag">Wires</span></div><span class="link" style="color:var(--cyan);font-size:13px;font-weight:700">View Grade Profile →</span></div>
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 7</div><div class="m">Titanium · Pd-Alloyed</div><div class="tags"><span class="tag">Plates</span><span class="tag">Tubes</span></div><span class="link" style="color:var(--cyan);font-size:13px;font-weight:700">View Grade Profile →</span></div>
+</div>
+</div></section>
+
+<section class="block" style="background:#fff"><div class="container">
+<div class="section-head"><div><div class="eyebrow">Standards Navigator</div><h2 class="title">Verified standard families</h2></div>
+<p>Navigate technical standards by organization, material family, and product form.</p></div>
+<div class="std-strip">
+<div class="std-card" onclick="go('standards')"><div class="abbr">ASTM</div><div class="n">Material & Product Standards</div></div>
+<div class="std-card" onclick="go('standards')"><div class="abbr">AMS</div><div class="n">Aerospace Material Specifications</div></div>
+<div class="std-card" onclick="go('standards')"><div class="abbr">ASME</div><div class="n">Pressure Equipment Standards</div></div>
+<div class="std-card" onclick="go('standards')"><div class="abbr">ISO</div><div class="n">International Standards</div></div>
+<div class="std-card" onclick="go('standards')"><div class="abbr">OTHER</div><div class="n">Verified Specifications</div></div>
+</div>
+</div></section>
+
+<section class="block"><div class="container">
+<div class="section-head"><div><div class="eyebrow">Industry Applications</div><h2 class="title">Engineered for demanding environments</h2></div></div>
+<div class="app-grid">
+<div class="app"><h4>Aerospace</h4><p>High-performance structural and engine-related material applications.</p></div>
+<div class="app"><h4>Chemical Processing</h4><p>Corrosion-resistant material solutions for aggressive process environments.</p></div>
+<div class="app"><h4>Medical</h4><p>Biocompatible material families for demanding medical applications.</p></div>
+<div class="app"><h4>Marine</h4><p>Seawater-resistant materials for marine and offshore environments.</p></div>
+<div class="app"><h4>Energy</h4><p>Materials for power generation, oil & gas, and industrial energy systems.</p></div>
+<div class="app"><h4>Industrial Manufacturing</h4><p>Precision materials for general industrial and manufacturing applications.</p></div>
+</div>
+</div></section>
+
+<section class="block" style="background:#fff"><div class="container">
+<div class="section-head"><div><div class="eyebrow">Technical Intelligence</div><h2 class="title">Engineering resources & documentation</h2></div>
+<p>Access datasheets, engineering guides, material selection resources, and standards references.</p></div>
+<div class="res-grid">
+<div class="res-card" onclick="go('docpreview')"><div class="type">Technical Datasheet</div><h4>Titanium Material Selection Guide</h4><p>Structured overview of titanium grade families, product forms, and selection considerations.</p><div class="tags"><span class="tag">PDF</span><span class="tag">Titanium</span></div><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+<div class="res-card" onclick="go('docpreview')"><div class="type">Engineering Guide</div><h4>Dimensional Tolerance Reference</h4><p>Reference guide for dimensional tolerance interpretation across product families.</p><div class="tags"><span class="tag">PDF</span><span class="tag">Tolerances</span></div><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+<div class="res-card" onclick="go('docpreview')"><div class="type">Standards Reference</div><h4>Standards Navigation Handbook</h4><p>How to interpret standard families, editions, and applicable product forms.</p><div class="tags"><span class="tag">PDF</span><span class="tag">ASTM</span></div><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+</div>
+</div></section>
+
+<section class="block"><div class="container">
+<div class="rfq-band">
+<div><div class="eyebrow" style="color:var(--cyan)">RFQ / Inquiry</div>
+<h2>Submit a technical inquiry</h2>
+<p>Share your material, product form, grade, dimensions, quantity, and documentation requirements. Product context is automatically carried into the inquiry form.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn btn-cyan" href="#" onclick="go('rfq')">Start Technical Inquiry</a><a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#" onclick="go('products')">Browse Product Library</a></div></div>
+<div><svg viewBox="0 0 400 260"><rect x="40" y="60" width="320" height="50" rx="6" fill="rgba(255,255,255,.15)" stroke="#54B7D5"/><circle cx="200" cy="85" r="18" fill="none" stroke="#54B7D5" stroke-width="2"/><text x="200" y="140" fill="#fff" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">MATERIAL → PRODUCT → GRADE → RFQ</text></svg></div>
+</div>
+</div></section>
+</div>
+
+<!-- ================= MATERIALS ================= -->
+<div class="page" id="page-materials">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / Materials</div>
+<div class="page-hero"><div class="eyebrow">Materials Library</div><h1>MATERIALS LIBRARY</h1>
+<p class="sub">Explore industrial material families through visual libraries, technical profiles, grade directories, and standards navigation.</p>
+<div class="searchbar"><input placeholder="Search materials, grades, products, or standards"><button onclick="go('search')">SEARCH</button></div></div>
+<div class="prod-grid" style="padding-bottom:80px">
+<div class="pcard" onclick="go('titanium')"><div class="thumb" style="background:linear-gradient(135deg,#c9d4dd,#eef2f5 50%,#93a9ba)"><svg viewBox="0 0 300 180"><rect x="30" y="70" width="240" height="40" rx="5" fill="url(#ti)" stroke="#173454"/><text x="150" y="140" fill="#173454" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">TITANIUM</text></svg></div><div class="body"><div class="fam">Material Family</div><h4>Titanium</h4><p>High strength-to-weight, corrosion-resistant industrial material family.</p><div class="tags"><span class="tag">Grade 1–23</span><span class="tag">Bars</span><span class="tag">Sheets</span></div><span class="link">View Material Details →</span></div></div>
+<div class="pcard" onclick="go('materials')"><div class="thumb" style="background:linear-gradient(135deg,#d8dee3,#f5f7f9 50%,#a9bccb)"><svg viewBox="0 0 300 180"><rect x="30" y="60" width="240" height="60" rx="4" fill="url(#ti)" stroke="#173454"/><text x="150" y="150" fill="#173454" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">ALUMINUM</text></svg></div><div class="body"><div class="fam">Material Family</div><h4>Aluminum</h4><p>Lightweight, formable, corrosion-resistant structural material family.</p><div class="tags"><span class="tag">1000–7000</span><span class="tag">Sheets</span><span class="tag">Extrusions</span></div><span class="link">View Material Details →</span></div></div>
+<div class="pcard" onclick="go('materials')"><div class="thumb" style="background:linear-gradient(135deg,#3d6a8e,#7fa8c2)"><svg viewBox="0 0 300 180"><rect x="30" y="60" width="240" height="60" rx="4" fill="#2a5478" stroke="#173454"/><text x="150" y="150" fill="#fff" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">NICKEL ALLOYS</text></svg></div><div class="body"><div class="fam">Material Family</div><h4>Nickel Alloys</h4><p>High-temperature and corrosion-resistant alloys for severe environments.</p><div class="tags"><span class="tag">625</span><span class="tag">718</span><span class="tag">400</span></div><span class="link">View Material Details →</span></div></div>
+<div class="pcard" onclick="go('materials')"><div class="thumb" style="background:linear-gradient(135deg,#b9c6d2,#eef2f5 50%,#8fa6b8)"><svg viewBox="0 0 300 180"><rect x="30" y="60" width="240" height="60" rx="4" fill="url(#ti)" stroke="#173454"/><text x="150" y="150" fill="#173454" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">STAINLESS STEEL</text></svg></div><div class="body"><div class="fam">Material Family</div><h4>Stainless Steel</h4><p>Corrosion-resistant steel family for industrial and process applications.</p><div class="tags"><span class="tag">304</span><span class="tag">316</span><span class="tag">321</span></div><span class="link">View Material Details →</span></div></div>
+<div class="pcard" onclick="go('materials')"><div class="thumb" style="background:linear-gradient(135deg,#547B9B,#a9bccb)"><svg viewBox="0 0 300 180"><rect x="30" y="60" width="240" height="60" rx="4" fill="#547B9B" stroke="#173454"/><text x="150" y="150" fill="#fff" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">OTHER MATERIALS</text></svg></div><div class="body"><div class="fam">Material Family</div><h4>Other Materials</h4><p>Advanced and specialty industrial materials for specialized requirements.</p><div class="tags"><span class="tag">Pending Verification</span></div><span class="link">View Material Details →</span></div></div>
+</div>
+</div>
+</div>
+
+<!-- ================= TITANIUM ================= -->
+<div class="page" id="page-titanium">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / <a href="#" onclick="go('materials')">Materials</a> / Titanium</div>
+<div class="page-hero"><div class="eyebrow">Material Family</div><h1>TITANIUM</h1>
+<p class="sub">High-performance industrial materials for demanding engineering environments.</p>
+<div class="searchbar"><input placeholder="Search titanium grades, products, or standards"><button onclick="go('search')">SEARCH</button></div></div>
+
+<div class="mat-panel" style="margin-bottom:40px">
+<div class="visual"><svg viewBox="0 0 500 340" preserveAspectRatio="xMidYMid slice">
+<rect x="40" y="120" width="420" height="70" rx="8" fill="url(#ti)"/><rect x="40" y="120" width="420" height="70" rx="8" fill="none" stroke="#173454" stroke-width="1.5"/>
+<circle cx="250" cy="155" r="24" fill="none" stroke="#173454" stroke-width="1.5"/>
+<line x1="40" y1="215" x2="460" y2="215" stroke="#54B7D5" stroke-width="2"/>
+<text x="250" y="237" fill="#173454" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">LENGTH — L</text>
+</svg></div>
+<div class="info"><div class="eyebrow">Titanium · Material Family</div><h3>Titanium</h3>
+<p style="color:var(--muted)">Titanium and titanium alloys combine high strength-to-weight performance with strong corrosion resistance, supporting demanding industrial, aerospace, marine, medical, and energy applications.</p>
+<div class="prop-row">
+<div class="prop"><div class="k">Classification</div><div class="v">Commercially Pure & Alloyed</div></div>
+<div class="prop"><div class="k">Product Forms</div><div class="v">Bars · Sheets · Plates · Tubes · Forgings</div></div>
+<div class="prop"><div class="k">Grade Families</div><div class="v">Grade 1–23</div></div>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#" onclick="go('products')">Explore Titanium Products</a><a class="btn btn-outline" href="#" onclick="go('grades')">Browse Titanium Grades</a></div>
+</div></div>
+
+<div class="spec-section"><h3>Product Forms</h3>
+<div class="prod-grid" style="grid-template-columns:repeat(4,1fr)">
+<div class="pcard" onclick="go('category')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="20" y="75" width="260" height="30" rx="4" fill="url(#ti)" stroke="#173454"/><text x="150" y="130" fill="#173454" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">BARS & RODS</text></svg></div><div class="body"><h4>Bars & Rods</h4><span class="link">Explore →</span></div></div>
+<div class="pcard" onclick="go('products')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="40" y="50" width="220" height="80" rx="3" fill="url(#ti)" stroke="#173454"/><text x="150" y="155" fill="#173454" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">SHEETS</text></svg></div><div class="body"><h4>Sheets</h4><span class="link">Explore →</span></div></div>
+<div class="pcard" onclick="go('products')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="40" y="55" width="220" height="70" rx="3" fill="url(#ti)" stroke="#173454" stroke-width="2"/><text x="150" y="155" fill="#173454" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">PLATES</text></svg></div><div class="body"><h4>Plates</h4><span class="link">Explore →</span></div></div>
+<div class="pcard" onclick="go('products')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="90" y="35" width="120" height="110" rx="10" fill="url(#ti)" stroke="#173454"/><rect x="115" y="55" width="70" height="70" rx="8" fill="#eef2f5" stroke="#173454"/><text x="150" y="165" fill="#173454" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">TUBES</text></svg></div><div class="body"><h4>Tubes</h4><span class="link">Explore →</span></div></div>
+</div></div>
+
+<div class="spec-section"><h3>Grade Library</h3>
+<div class="table-wrap"><table><thead><tr><th>Grade</th><th>Classification</th><th>Product Forms</th><th>Standards</th><th>Status</th></tr></thead><tbody>
+<tr onclick="go('grade')" style="cursor:pointer"><td class="mono">Grade 1</td><td>Commercially Pure Titanium</td><td>Bars · Sheets · Plates</td><td class="mono">ASTM</td><td><span class="badge ok">Verified</span></td></tr>
+<tr onclick="go('grade')" style="cursor:pointer"><td class="mono">Grade 2</td><td>Commercially Pure Titanium</td><td>Bars · Tubes · Plates</td><td class="mono">ASTM</td><td><span class="badge ok">Verified</span></td></tr>
+<tr onclick="go('grade')" style="cursor:pointer"><td class="mono">Grade 5</td><td>Ti-6Al-4V</td><td>Bars · Forgings · Plates</td><td class="mono">ASTM · AMS</td><td><span class="badge ok">Verified</span></td></tr>
+<tr onclick="go('grade')" style="cursor:pointer"><td class="mono">Grade 23</td><td>Ti-6Al-4V ELI</td><td>Bars · Wires</td><td class="mono">ASTM</td><td><span class="badge ok">Verified</span></td></tr>
+<tr><td class="mono">Grade 12</td><td>Titanium Alloy</td><td>Data Pending Verification</td><td class="mono">Data Pending Verification</td><td><span class="badge warn">Pending</span></td></tr>
+</tbody></table></div></div>
+
+<div class="spec-section"><h3>Key Properties</h3>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th><th>Unit</th><th>Condition</th><th>Source</th><th>Status</th></tr></thead><tbody>
+<tr><td>Density</td><td class="mono">Data Pending Verification</td><td class="mono">g/cm³</td><td>—</td><td>—</td><td><span class="badge warn">Pending</span></td></tr>
+<tr><td>Tensile Strength</td><td class="mono">Data Pending Verification</td><td class="mono">MPa</td><td>—</td><td>—</td><td><span class="badge warn">Pending</span></td></tr>
+<tr><td>Yield Strength</td><td class="mono">Data Pending Verification</td><td class="mono">MPa</td><td>—</td><td>—</td><td><span class="badge warn">Pending</span></td></tr>
+</tbody></table></div>
+<p class="note">Values are intentionally not fabricated. Technical values require verified source data before publication.</p></div>
+
+<div class="spec-section"><h3>Industrial Applications</h3>
+<div class="app-grid"><div class="app"><h4>Aerospace</h4><p>High-performance structural applications.</p></div><div class="app"><h4>Chemical Processing</h4><p>Corrosion-resistant process environments.</p></div><div class="app"><h4>Medical</h4><p>Biocompatible material applications.</p></div></div></div>
+
+<div class="spec-section"><h3>Technical Documents</h3>
+<div class="res-grid">
+<div class="res-card" onclick="go('docpreview')"><div class="type">Datasheet</div><h4>Titanium Material Selection Guide</h4><p>Grade families, product forms, and selection considerations.</p><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+<div class="res-card" onclick="go('docpreview')"><div class="type">Engineering Guide</div><h4>Titanium Dimensional Reference</h4><p>Dimensional ranges and tolerance interpretation.</p><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+</div></div>
+
+<div class="rfq-band" style="margin-bottom:80px"><div><div class="eyebrow" style="color:var(--cyan)">RFQ</div><h2>Request Titanium Technical Inquiry</h2><p>Material context is automatically carried into the inquiry form.</p><a class="btn btn-cyan" href="#" onclick="go('rfq')">Start Technical Inquiry</a></div><div></div></div>
+</div></div>
+
+<!-- ================= PRODUCTS ================= -->
+<div class="page" id="page-products">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / Products</div>
+<div class="page-hero"><div class="eyebrow">Visual Product Library</div><h1>TITANIUM PRODUCTS</h1>
+<p class="sub">Explore titanium product families through geometry, grade context, and technical entry points.</p>
+<div class="searchbar"><input placeholder="Search titanium products, grades, or dimensions"><button onclick="go('search')">SEARCH</button></div></div>
+
+<div class="catalog">
+<aside class="filters">
+<h4>Product Form</h4>
+<div class="fgroup"><label><input type="checkbox" checked> Bars & Rods</label><label><input type="checkbox"> Sheets</label><label><input type="checkbox"> Plates</label><label><input type="checkbox"> Tubes</label><label><input type="checkbox"> Pipes</label><label><input type="checkbox"> Wires</label><label><input type="checkbox"> Forgings</label><label><input type="checkbox"> Tubesheets</label></div>
+<h4>Shape</h4>
+<div class="fgroup"><label><input type="checkbox" checked> Round</label><label><input type="checkbox"> Square</label><label><input type="checkbox"> Rectangular</label><label><input type="checkbox"> Hexagonal</label><label><input type="checkbox"> Flat</label></div>
+<h4>Grade</h4>
+<div class="fgroup"><label><input type="checkbox" checked> Grade 1</label><label><input type="checkbox"> Grade 2</label><label><input type="checkbox"> Grade 5</label><label><input type="checkbox"> Grade 7</label><label><input type="checkbox"> Grade 23</label></div>
+<h4>Standard</h4>
+<div class="fgroup"><label><input type="checkbox" checked> ASTM</label><label><input type="checkbox"> AMS</label><label><input type="checkbox"> ASME</label><label><input type="checkbox"> ISO</label></div>
+<h4>Manufacturing Process</h4>
+<div class="fgroup"><label><input type="checkbox"> Rolled</label><label><input type="checkbox"> Forged</label><label><input type="checkbox"> Extruded</label><label><input type="checkbox"> Drawn</label></div>
+<h4>Surface Condition</h4>
+<div class="fgroup"><label><input type="checkbox"> Pickled</label><label><input type="checkbox"> Ground</label><label><input type="checkbox"> Polished</label><label><input type="checkbox"> Machined</label></div>
+<h4>Technical Documents</h4>
+<div class="fgroup"><label><input type="checkbox"> Datasheet</label><label><input type="checkbox"> Drawing</label><label><input type="checkbox"> Standard Reference</label></div>
+</aside>
+
+<div>
+<div class="toolbar">
+<span class="count">24 TECHNICAL RECORDS</span>
+<button class="view-btn active">Grid</button><button class="view-btn">List</button><button class="view-btn">Gallery</button>
+<button class="view-btn" onclick="go('compare')">Compare</button>
+<button class="view-btn">Sort: Relevance ▾</button>
+<button class="view-btn" onclick="openFilters()" style="display:none" id="filterToggle">Filters</button>
+</div>
+<div class="chips"><span class="chip">Titanium <button onclick="this.parentNode.remove()">×</button></span><span class="chip">Round Bar <button onclick="this.parentNode.remove()">×</button></span><span class="chip">Grade 2 <button onclick="this.parentNode.remove()">×</button></span><span class="chip">ASTM <button onclick="this.parentNode.remove()">×</button></span><button class="view-btn" onclick="clearChips()">Clear All</button></div>
+
+<div class="prod-grid" style="grid-template-columns:repeat(2,1fr)">
+<div class="pcard" onclick="go('product')"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="20" y="80" width="360" height="40" rx="5" fill="url(#ti)"/><rect x="20" y="80" width="360" height="40" rx="5" fill="none" stroke="#173454" stroke-width="1.5"/><circle cx="200" cy="100" r="14" fill="none" stroke="#173454"/><line x1="20" y1="135" x2="380" y2="135" stroke="#54B7D5" stroke-width="2"/><text x="200" y="155" fill="#173454" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">LENGTH — L</text><text x="200" y="70" fill="#173454" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">D</text></svg></div><div class="body"><div class="fam">Bars & Rods</div><h4>Titanium Round Bar</h4><p>Precision round bar with defined diameter, length range, and grade context.</p><div class="tags"><span class="tag">Round</span><span class="tag">Grade 2</span><span class="tag">ASTM</span></div><span class="link">View Technical Details →</span></div></div>
+<div class="pcard" onclick="go('product')"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="20" y="80" width="360" height="40" rx="5" fill="url(#ti)" stroke="#173454" stroke-width="1.5"/><rect x="20" y="80" width="40" height="40" fill="#8fa6b8" stroke="#173454"/><text x="200" y="155" fill="#173454" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">SQUARE BAR · W × H × L</text></svg></div><div class="body"><div class="fam">Bars & Rods</div><h4>Titanium Square Bar</h4><p>Square cross-section bar with width, height, and length context.</p><div class="tags"><span class="tag">Square</span><span class="tag">Grade 5</span></div><span class="link">View Technical Details →</span></div></div>
+<div class="pcard" onclick="go('product')"><div class="thumb"><svg viewBox="0 0 400 200"><polygon points="200,55 250,100 200,145 150,100" fill="url(#ti)" stroke="#173454" stroke-width="1.5"/><rect x="20" y="90" width="360" height="20" fill="url(#ti)" opacity=".5"/><text x="200" y="175" fill="#173454" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">HEXAGONAL BAR · ACROSS-FLATS</text></svg></div><div class="body"><div class="fam">Bars & Rods</div><h4>Titanium Hexagonal Bar</h4><p>Hexagonal bar geometry with across-flats dimensional context.</p><div class="tags"><span class="tag">Hexagonal</span><span class="tag">Grade 2</span></div><span class="link">View Technical Details →</span></div></div>
+<div class="pcard" onclick="go('product')"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="20" y="70" width="360" height="60" rx="3" fill="url(#ti)" stroke="#173454" stroke-width="1.5"/><line x1="20" y1="145" x2="380" y2="145" stroke="#54B7D5" stroke-width="2"/><text x="200" y="165" fill="#173454" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">FLAT BAR · W × T × L</text></svg></div><div class="body"><div class="fam">Bars & Rods</div><h4>Titanium Flat Bar</h4><p>Flat bar geometry with width, thickness, and length context.</p><div class="tags"><span class="tag">Flat</span><span class="tag">Grade 1</span></div><span class="link">View Technical Details →</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ================= CATEGORY ================= -->
+<div class="page" id="page-category">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / <a href="#" onclick="go('products')">Products</a> / Titanium / Bars & Rods</div>
+<div class="page-hero"><div class="eyebrow">Product Category</div><h1>TITANIUM BARS & RODS</h1>
+<p class="sub">Round, square, rectangular, hexagonal, and flat bar geometries with grade and standard context.</p></div>
+<div class="catalog">
+<aside class="filters"><h4>Shape</h4><div class="fgroup"><label><input type="checkbox" checked> Round</label><label><input type="checkbox"> Square</label><label><input type="checkbox"> Rectangular</label><label><input type="checkbox"> Hexagonal</label><label><input type="checkbox"> Flat</label></div><h4>Grade</h4><div class="fgroup"><label><input type="checkbox"> Grade 1</label><label><input type="checkbox" checked> Grade 2</label><label><input type="checkbox"> Grade 5</label></div></aside>
+<div>
+<div class="toolbar"><span class="count">8 TECHNICAL RECORDS</span><button class="view-btn active">Grid</button><button class="view-btn">List</button><button class="view-btn">Gallery</button><button class="view-btn" onclick="go('compare')">Compare</button><button class="view-btn" onclick="openFilters()">Filters</button></div>
+<div class="prod-grid" style="grid-template-columns:repeat(2,1fr)">
+<div class="pcard" onclick="go('product')"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="20" y="80" width="360" height="40" rx="5" fill="url(#ti)" stroke="#173454"/><circle cx="200" cy="100" r="14" fill="none" stroke="#173454"/><text x="200" y="155" fill="#173454" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">ROUND · D × L</text></svg></div><div class="body"><div class="fam">Bars & Rods</div><h4>Round Bar</h4><p>Round cross-section bar geometry.</p><div class="tags"><span class="tag">Round</span><span class="tag">Grade 2</span></div><span class="link">View Technical Details →</span></div></div>
+<div class="pcard" onclick="go('product')"><div class="thumb"><svg viewBox="0 0 400 200"><rect x="20" y="80" width="360" height="40" rx="3" fill="url(#ti)" stroke="#173454"/><text x="200" y="155" fill="#173454" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">SQUARE · W × H × L</text></svg></div><div class="body"><div class="fam">Bars & Rods</div><h4>Square Bar</h4><p>Square cross-section bar geometry.</p><div class="tags"><span class="tag">Square</span><span class="tag">Grade 5</span></div><span class="link">View Technical Details →</span></div></div>
+</div>
+</div></div>
+</div></div>
+
+<!-- ================= PRODUCT DETAIL ================= -->
+<div class="page" id="page-product">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / <a href="#" onclick="go('products')">Products</a> / <a href="#" onclick="go('category')">Titanium Bars & Rods</a> / Round Bar</div>
+<div class="pd-hero">
+<div class="gallery">
+<div class="main"><svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
+<rect x="40" y="150" width="520" height="80" rx="8" fill="url(#ti)"/><rect x="40" y="150" width="520" height="80" rx="8" fill="none" stroke="#173454" stroke-width="2"/>
+<circle cx="300" cy="190" r="28" fill="none" stroke="#173454" stroke-width="2"/>
+<line x1="40" y1="255" x2="560" y2="255" stroke="#54B7D5" stroke-width="2.5"/>
+<line x1="40" y1="245" x2="40" y2="265" stroke="#54B7D5" stroke-width="2.5"/>
+<line x1="560" y1="245" x2="560" y2="265" stroke="#54B7D5" stroke-width="2.5"/>
+<text x="300" y="285" fill="#173454" font-family="IBM Plex Mono" font-size="15" text-anchor="middle">LENGTH — L</text>
+<line x1="272" y1="190" x2="328" y2="190" stroke="#54B7D5" stroke-width="2.5"/>
+<text x="300" y="178" fill="#173454" font-family="IBM Plex Mono" font-size="14" text-anchor="middle">D</text>
+</svg></div>
+<div class="tabs"><button class="active">3D VIEW</button><button>DRAWING</button><button>CROSS-SECTION</button><button>FRONT</button><button>SIDE</button><button>GALLERY</button></div>
+</div>
+<div class="pd-info">
+<div class="fam">Titanium · Bars & Rods</div>
+<h1>Titanium Round Bar</h1>
+<p>Precision round bar geometry with structured dimensional, grade, standard, and documentation context.</p>
+<div class="tags"><span class="tag">Round</span><span class="tag">Grade 2</span><span class="tag">ASTM</span><span class="tag">Verified</span></div>
+<a class="btn btn-primary" href="#" onclick="go('rfq')">Request Technical Inquiry</a>
+</div>
+</div>
+
+<div class="spec-nav">
+<a href="#ov" class="active">Overview</a><a href="#dims">Dimensions & Shapes</a><a href="#grades">Grades</a><a href="#stds">Standards</a><a href="#apps">Applications</a><a href="#docs">Documents</a>
+</div>
+
+<div class="spec-section" id="ov"><h3>Product Overview</h3>
+<p style="color:var(--muted)">Titanium round bar is a cylindrical bar product defined by diameter and length. Technical context includes grade, manufacturing process, surface condition, tolerances, and applicable standards.</p></div>
+
+<div class="spec-section" id="dims"><h3>Interactive Dimension Explorer</h3>
+<div class="dim-explorer">
+<div class="dim-stage"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice">
+<rect x="40" y="130" width="520" height="80" rx="8" fill="url(#ti)"/><rect x="40" y="130" width="520" height="80" rx="8" fill="none" stroke="#173454" stroke-width="2"/>
+<circle cx="300" cy="170" r="28" fill="none" stroke="#173454" stroke-width="2"/>
+<line x1="40" y1="235" x2="560" y2="235" stroke="#54B7D5" stroke-width="2.5"/>
+<text x="300" y="262" fill="#173454" font-family="IBM Plex Mono" font-size="14" text-anchor="middle">LENGTH — L</text>
+<line x1="272" y1="170" x2="328" y2="170" stroke="#54B7D5" stroke-width="2.5"/>
+<text x="300" y="158" fill="#173454" font-family="IBM Plex Mono" font-size="14" text-anchor="middle">D</text>
+</svg></div>
+<div class="dim-controls">
+<h4 style="font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:12px">Geometry</h4>
+<button class="geo-btn active" onclick="geoSelect(this,'Round')">Round</button>
+<button class="geo-btn" onclick="geoSelect(this,'Square')">Square</button>
+<button class="geo-btn" onclick="geoSelect(this,'Hexagonal')">Hexagonal</button>
+<button class="geo-btn" onclick="geoSelect(this,'Flat')">Flat</button>
+<h4 style="font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:18px 0 10px">Dimensions</h4>
+<div class="dim-row"><span class="k">DIAMETER — D</span><span class="v">Data Pending Verification</span></div>
+<div class="dim-row"><span class="k">LENGTH — L</span><span class="v">Data Pending Verification</span></div>
+<div class="dim-row"><span class="k">TOLERANCE</span><span class="v">Standard-Defined</span></div>
+<a class="btn btn-cyan" href="#" onclick="go('rfq')" style="margin-top:18px;width:100%;justify-content:center">Add to RFQ</a>
+</div></div></div>
+
+<div class="spec-section" id="grades"><h3>Chemical Composition</h3>
+<div class="table-wrap"><table><thead><tr><th>Element</th><th>Min</th><th>Max</th><th>Unit</th><th>Condition</th><th>Standard</th><th>Status</th></tr></thead><tbody>
+<tr><td class="mono">Ti</td><td class="mono">Balance</td><td class="mono">—</td><td class="mono">wt%</td><td>—</td><td class="mono">ASTM</td><td><span class="badge ref">Standard Requirement</span></td></tr>
+<tr><td class="mono">Fe</td><td class="mono">—</td><td class="mono">Data Pending Verification</td><td class="mono">wt%</td><td>—</td><td class="mono">ASTM</td><td><span class="badge warn">Pending</span></td></tr>
+<tr><td class="mono">O</td><td class="mono">—</td><td class="mono">Data Pending Verification</td><td class="mono">wt%</td><td>—</td><td class="mono">ASTM</td><td><span class="badge warn">Pending</span></td></tr>
+</tbody></table></div></div>
+
+<div class="spec-section"><h3>Mechanical Properties</h3>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th><th>Unit</th><th>Condition</th><th>Product Form</th><th>Standard</th><th>Status</th></tr></thead><tbody>
+<tr><td>Tensile Strength</td><td class="mono">Data Pending Verification</td><td class="mono">MPa</td><td>—</td><td>Round Bar</td><td class="mono">ASTM</td><td><span class="badge warn">Pending</span></td></tr>
+<tr><td>Yield Strength</td><td class="mono">Data Pending Verification</td><td class="mono">MPa</td><td>—</td><td>Round Bar</td><td class="mono">ASTM</td><td><span class="badge warn">Pending</span></td></tr>
+<tr><td>Elongation</td><td class="mono">Data Pending Verification</td><td class="mono">%</td><td>—</td><td>Round Bar</td><td class="mono">ASTM</td><td><span class="badge warn">Pending</span></td></tr>
+</tbody></table></div></div>
+
+<div class="spec-section" id="stds"><h3>Standards</h3>
+<div class="table-wrap"><table><thead><tr><th>Designation</th><th>Title</th><th>Organization</th><th>Material</th><th>Product Form</th><th>Edition</th><th>Status</th></tr></thead><tbody>
+<tr onclick="go('standard')" style="cursor:pointer"><td class="mono">Data Pending Verification</td><td>Data Pending Verification</td><td class="mono">ASTM</td><td>Titanium</td><td>Round Bar</td><td class="mono">Pending Verification</td><td><span class="badge warn">Pending</span></td></tr>
+</tbody></table></div></div>
+
+<div class="spec-section" id="apps"><h3>Applications</h3>
+<div class="app-grid"><div class="app"><h4>Aerospace</h4><p>High-performance structural applications.</p></div><div class="app"><h4>Chemical Processing</h4><p>Corrosion-resistant process environments.</p></div><div class="app"><h4>Industrial Manufacturing</h4><p>Precision industrial applications.</p></div></div></div>
+
+<div class="spec-section" id="docs"><h3>Technical Documents</h3>
+<div class="res-grid">
+<div class="res-card" onclick="go('docpreview')"><div class="type">Engineering Drawing</div><h4>Round Bar Dimensional Drawing</h4><p>Front view, side view, and cross-section reference.</p><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+<div class="res-card" onclick="go('docpreview')"><div class="type">Datasheet</div><h4>Titanium Round Bar Technical Profile</h4><p>Grade, dimension, and standard context.</p><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+</div></div>
+
+<div class="rfq-band" style="margin-bottom:80px"><div><div class="eyebrow" style="color:var(--cyan)">RFQ</div><h2>Request Titanium Round Bar Inquiry</h2><p>Product context is automatically carried into the inquiry form.</p><a class="btn btn-cyan" href="#" onclick="go('rfq')">Start Technical Inquiry</a></div><div></div></div>
+</div></div>
+
+<!-- ================= DIMENSION EXPLORER ================= -->
+<div class="page" id="page-dimension">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / <a href="#" onclick="go('products')">Products</a> / Dimension Explorer</div>
+<div class="page-hero"><div class="eyebrow">Technical Tool</div><h1>INTERACTIVE DIMENSION EXPLORER</h1>
+<p class="sub">Explore product geometry, dimensions, and cross-section behavior before submitting a technical inquiry.</p></div>
+<div class="dim-explorer" style="padding-bottom:80px">
+<div class="dim-stage"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice">
+<rect x="40" y="130" width="520" height="80" rx="8" fill="url(#ti)"/><rect x="40" y="130" width="520" height="80" rx="8" fill="none" stroke="#173454" stroke-width="2"/>
+<circle cx="300" cy="170" r="28" fill="none" stroke="#173454" stroke-width="2"/>
+<line x1="40" y1="235" x2="560" y2="235" stroke="#54B7D5" stroke-width="2.5"/>
+<text x="300" y="262" fill="#173454" font-family="IBM Plex Mono" font-size="14" text-anchor="middle">LENGTH — L</text>
+</svg></div>
+<div class="dim-controls">
+<h4 style="font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:12px">Geometry</h4>
+<button class="geo-btn active">Round</button><button class="geo-btn">Square</button><button class="geo-btn">Hexagonal</button><button class="geo-btn">Flat</button>
+<h4 style="font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:18px 0 10px">Dimensions</h4>
+<div class="dim-row"><span class="k">D</span><span class="v">Data Pending Verification</span></div>
+<div class="dim-row"><span class="k">L</span><span class="v">Data Pending Verification</span></div>
+<a class="btn btn-cyan" href="#" onclick="go('rfq')" style="margin-top:18px;width:100%;justify-content:center">Add to RFQ</a>
+</div></div>
+</div></div>
+
+<!-- ================= GRADES ================= -->
+<div class="page" id="page-grades">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / Grades</div>
+<div class="page-hero"><div class="eyebrow">Grade Library</div><h1>GRADE LIBRARY</h1>
+<p class="sub">Searchable technical grade directory across material families, classifications, product forms, and standards.</p>
+<div class="searchbar"><input placeholder="Search grade designation or material family"><button onclick="go('search')">SEARCH</button></div></div>
+<div class="catalog">
+<aside class="filters"><h4>Material Family</h4><div class="fgroup"><label><input type="checkbox" checked> Titanium</label><label><input type="checkbox"> Aluminum</label><label><input type="checkbox"> Nickel Alloys</label><label><input type="checkbox"> Stainless Steel</label></div><h4>Classification</h4><div class="fgroup"><label><input type="checkbox"> Commercially Pure</label><label><input type="checkbox"> Alpha-Beta Alloy</label><label><input type="checkbox"> Pd-Alloyed</label></div><h4>Product Form</h4><div class="fgroup"><label><input type="checkbox"> Bars</label><label><input type="checkbox"> Sheets</label><label><input type="checkbox"> Tubes</label></div><h4>Standard</h4><div class="fgroup"><label><input type="checkbox"> ASTM</label><label><input type="checkbox"> AMS</label><label><input type="checkbox"> ISO</label></div></aside>
+<div>
+<div class="toolbar"><span class="count">9 TITANIUM GRADES</span><button class="view-btn active">Grid</button><button class="view-btn">Table</button><button class="view-btn">Sort: Designation ▾</button><button class="view-btn" onclick="openFilters()">Filters</button></div>
+<div class="prod-grid" style="grid-template-columns:repeat(3,1fr)">
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 1</div><div class="m">Commercially Pure Titanium</div><div class="tags"><span class="tag">Bars</span><span class="tag">Sheets</span></div></div>
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 2</div><div class="m">Commercially Pure Titanium</div><div class="tags"><span class="tag">Bars</span><span class="tag">Tubes</span></div></div>
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 3</div><div class="m">Commercially Pure Titanium</div><div class="tags"><span class="tag">Pending</span></div></div>
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 4</div><div class="m">Commercially Pure Titanium</div><div class="tags"><span class="tag">Pending</span></div></div>
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 5</div><div class="m">Ti-6Al-4V</div><div class="tags"><span class="tag">Bars</span><span class="tag">Forgings</span></div></div>
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 7</div><div class="m">Pd-Alloyed Titanium</div><div class="tags"><span class="tag">Plates</span><span class="tag">Tubes</span></div></div>
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 9</div><div class="m">Ti-3Al-2.5V</div><div class="tags"><span class="tag">Pending</span></div></div>
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 12</div><div class="m">Titanium Alloy</div><div class="tags"><span class="tag">Pending</span></div></div>
+<div class="gcard" onclick="go('grade')"><div class="g">Grade 23</div><div class="m">Ti-6Al-4V ELI</div><div class="tags"><span class="tag">Bars</span><span class="tag">Wires</span></div></div>
+</div>
+</div></div>
+</div></div>
+
+<!-- ================= GRADE DETAIL ================= -->
+<div class="page" id="page-grade">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / <a href="#" onclick="go('grades')">Grades</a> / Titanium / Grade 2</div>
+<div class="page-hero"><div class="eyebrow">Grade Profile</div><h1>TITANIUM GRADE 2</h1>
+<p class="sub">Commercially pure titanium grade with structured technical, standard, and product-form context.</p></div>
+<div class="spec-section"><h3>Chemical Composition</h3>
+<div class="table-wrap"><table><thead><tr><th>Element</th><th>Min</th><th>Max</th><th>Unit</th><th>Condition</th><th>Standard</th><th>Status</th></tr></thead><tbody>
+<tr><td class="mono">Ti</td><td class="mono">Balance</td><td class="mono">—</td><td class="mono">wt%</td><td>—</td><td class="mono">ASTM</td><td><span class="badge ref">Standard Requirement</span></td></tr>
+<tr><td class="mono">Fe</td><td class="mono">—</td><td class="mono">Data Pending Verification</td><td class="mono">wt%</td><td>—</td><td class="mono">ASTM</td><td><span class="badge warn">Pending</span></td></tr>
+<tr><td class="mono">O</td><td class="mono">—</td><td class="mono">Data Pending Verification</td><td class="mono">wt%</td><td>—</td><td class="mono">ASTM</td><td><span class="badge warn">Pending</span></td></tr>
+</tbody></table></div></div>
+<div class="spec-section"><h3>Mechanical Properties</h3>
+<div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th><th>Unit</th><th>Condition</th><th>Product Form</th><th>Standard</th><th>Status</th></tr></thead><tbody>
+<tr><td>Tensile Strength</td><td class="mono">Data Pending Verification</td><td class="mono">MPa</td><td>—</td><td>—</td><td class="mono">ASTM</td><td><span class="badge warn">Pending</span></td></tr>
+<tr><td>Yield Strength</td><td class="mono">Data Pending Verification</td><td class="mono">MPa</td><td>—</td><td>—</td><td class="mono">ASTM</td><td><span class="badge warn">Pending</span></td></tr>
+</tbody></table></div></div>
+<div class="spec-section"><h3>Related Products</h3>
+<div class="prod-grid" style="grid-template-columns:repeat(3,1fr)">
+<div class="pcard" onclick="go('product')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="20" y="75" width="260" height="30" rx="4" fill="url(#ti)" stroke="#173454"/></svg></div><div class="body"><h4>Round Bar</h4><span class="link">View →</span></div></div>
+<div class="pcard" onclick="go('products')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="40" y="50" width="220" height="80" rx="3" fill="url(#ti)" stroke="#173454"/></svg></div><div class="body"><h4>Sheet</h4><span class="link">View →</span></div></div>
+<div class="pcard" onclick="go('products')"><div class="thumb"><svg viewBox="0 0 300 180"><rect x="90" y="35" width="120" height="110" rx="10" fill="url(#ti)" stroke="#173454"/><rect x="115" y="55" width="70" height="70" rx="8" fill="#eef2f5" stroke="#173454"/></svg></div><div class="body"><h4>Tube</h4><span class="link">View →</span></div></div>
+</div></div>
+<div class="rfq-band" style="margin-bottom:80px"><div><div class="eyebrow" style="color:var(--cyan)">RFQ</div><h2>Request Grade 2 Inquiry</h2><p>Grade context is automatically carried into the inquiry form.</p><a class="btn btn-cyan" href="#" onclick="go('rfq')">Start Technical Inquiry</a></div><div></div></div>
+</div></div>
+
+<!-- ================= STANDARDS ================= -->
+<div class="page" id="page-standards">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / Standards</div>
+<div class="page-hero"><div class="eyebrow">Standards Library</div><h1>STANDARDS LIBRARY</h1>
+<p class="sub">Search and filter verified technical standards by organization, material, product form, and revision.</p>
+<div class="searchbar"><input placeholder="Search standard designation or organization"><button onclick="go('search')">SEARCH</button></div></div>
+<div class="catalog">
+<aside class="filters"><h4>Organization</h4><div class="fgroup"><label><input type="checkbox" checked> ASTM</label><label><input type="checkbox"> AMS</label><label><input type="checkbox"> ASME</label><label><input type="checkbox"> ISO</label></div><h4>Material</h4><div class="fgroup"><label><input type="checkbox"> Titanium</label><label><input type="checkbox"> Aluminum</label><label><input type="checkbox"> Nickel Alloys</label></div><h4>Product Form</h4><div class="fgroup"><label><input type="checkbox"> Bars</label><label><input type="checkbox"> Sheets</label><label><input type="checkbox"> Tubes</label></div><h4>Revision</h4><div class="fgroup"><label><input type="checkbox"> Current</label><label><input type="checkbox"> Pending Verification</label></div></aside>
+<div>
+<div class="toolbar"><span class="count">STANDARD RECORDS</span><button class="view-btn active">Table</button><button class="view-btn">Cards</button><button class="view-btn" onclick="openFilters()">Filters</button></div>
+<div class="table-wrap"><table><thead><tr><th>Designation</th><th>Title</th><th>Organization</th><th>Material</th><th>Product Form</th><th>Edition</th><th>Status</th></tr></thead><tbody>
+<tr onclick="go('standard')" style="cursor:pointer"><td class="mono">Data Pending Verification</td><td>Data Pending Verification</td><td class="mono">ASTM</td><td>Titanium</td><td>Round Bar</td><td class="mono">Pending Verification</td><td><span class="badge warn">Pending</span></td></tr>
+<tr onclick="go('standard')" style="cursor:pointer"><td class="mono">Data Pending Verification</td><td>Data Pending Verification</td><td class="mono">AMS</td><td>Titanium</td><td>Sheet</td><td class="mono">Pending Verification</td><td><span class="badge warn">Pending</span></td></tr>
+<tr onclick="go('standard')" style="cursor:pointer"><td class="mono">Data Pending Verification</td><td>Data Pending Verification</td><td class="mono">ASME</td><td>Stainless Steel</td><td>Pipe</td><td class="mono">Pending Verification</td><td><span class="badge warn">Pending</span></td></tr>
+</tbody></table></div>
+</div></div>
+</div></div>
+
+<!-- ================= STANDARD DETAIL ================= -->
+<div class="page" id="page-standard">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / <a href="#" onclick="go('standards')">Standards</a> / Standard Detail</div>
+<div class="page-hero"><div class="eyebrow">Standard Profile</div><h1>STANDARD DETAIL</h1>
+<p class="sub">Structured standard record with scope, material, product form, grade, and verification context.</p></div>
+<div class="spec-section"><h3>Standard Information</h3>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Value</th><th>Status</th></tr></thead><tbody>
+<tr><td>Designation</td><td class="mono">Data Pending Verification</td><td><span class="badge warn">Pending</span></td></tr>
+<tr><td>Official Title</td><td>Data Pending Verification</td><td><span class="badge warn">Pending</span></td></tr>
+<tr><td>Issuing Organization</td><td class="mono">ASTM</td><td><span class="badge ok">Verified</span></td></tr>
+<tr><td>Scope</td><td>Data Pending Verification</td><td><span class="badge warn">Pending</span></td></tr>
+<tr><td>Material Family</td><td>Titanium</td><td><span class="badge ok">Verified</span></td></tr>
+<tr><td>Product Form</td><td>Round Bar</td><td><span class="badge ok">Verified</span></td></tr>
+<tr><td>Edition / Revision</td><td>Data Pending Verification</td><td><span class="badge warn">Pending</span></td></tr>
+</tbody></table></div></div>
+<div class="rfq-band" style="margin-bottom:80px"><div><div class="eyebrow" style="color:var(--cyan)">RFQ</div><h2>Request Standard-Based Inquiry</h2><p>Standard context is automatically carried into the inquiry form.</p><a class="btn btn-cyan" href="#" onclick="go('rfq')">Start Technical Inquiry</a></div><div></div></div>
+</div></div>
+
+<!-- ================= RESOURCES ================= -->
+<div class="page" id="page-resources">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / Resources</div>
+<div class="page-hero"><div class="eyebrow">Technical Knowledge Center</div><h1>TECHNICAL RESOURCES LIBRARY</h1>
+<p class="sub">Technical datasheets, engineering guides, material selection resources, and standards references.</p>
+<div class="searchbar"><input placeholder="Search resources, documents, or guides"><button onclick="go('search')">SEARCH</button></div></div>
+<div class="catalog">
+<aside class="filters"><h4>Document Type</h4><div class="fgroup"><label><input type="checkbox"> Datasheet</label><label><input type="checkbox"> Engineering Guide</label><label><input type="checkbox"> Material Selection Guide</label><label><input type="checkbox"> Technical Article</label><label><input type="checkbox"> Standards Reference</label></div><h4>Material</h4><div class="fgroup"><label><input type="checkbox"> Titanium</label><label><input type="checkbox"> Aluminum</label><label><input type="checkbox"> Nickel Alloys</label></div><h4>Product</h4><div class="fgroup"><label><input type="checkbox"> Bars</label><label><input type="checkbox"> Sheets</label><label><input type="checkbox"> Tubes</label></div><h4>Grade</h4><div class="fgroup"><label><input type="checkbox"> Grade 2</label><label><input type="checkbox"> Grade 5</label></div><h4>Publication Date</h4><div class="fgroup"><label><input type="checkbox"> 2026</label><label><input type="checkbox"> 2025</label></div></aside>
+<div>
+<div class="toolbar"><span class="count">TECHNICAL RECORDS</span><button class="view-btn active">Grid</button><button class="view-btn">List</button><button class="view-btn" onclick="openFilters()">Filters</button></div>
+<div class="res-grid">
+<div class="res-card" onclick="go('docpreview')"><div class="type">Digital Catalog</div><h4>BEHINTECK Digital Catalog</h4><p>Structured overview of materials, products, grades, and standards.</p><div class="tags"><span class="tag">PDF</span></div><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+<div class="res-card" onclick="go('docpreview')"><div class="type">Technical Datasheet</div><h4>Titanium Material Selection Guide</h4><p>Grade families, product forms, and selection considerations.</p><div class="tags"><span class="tag">PDF</span><span class="tag">Titanium</span></div><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+<div class="res-card" onclick="go('docpreview')"><div class="type">Engineering Guide</div><h4>Dimensional Tolerance Reference</h4><p>Dimensional tolerance interpretation across product families.</p><div class="tags"><span class="tag">PDF</span><span class="tag">Tolerances</span></div><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+<div class="res-card" onclick="go('docpreview')"><div class="type">Material Selection Guide</div><h4>Corrosion-Resistant Material Guide</h4><p>Material selection considerations for aggressive environments.</p><div class="tags"><span class="tag">PDF</span></div><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+<div class="res-card" onclick="go('docpreview')"><div class="type">Technical Article</div><h4>Industrial Material Trends</h4><p>Editorial technical insight for industrial material selection.</p><div class="tags"><span class="tag">Article</span></div><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+<div class="res-card" onclick="go('docpreview')"><div class="type">Standards Reference</div><h4>Standards Navigation Handbook</h4><p>How to interpret standard families, editions, and product forms.</p><div class="tags"><span class="tag">PDF</span><span class="tag">ASTM</span></div><span class="link" style="color:var(--cyan);font-weight:700;font-size:13px">Preview →</span></div>
+</div>
+</div></div>
+</div></div>
+
+<!-- ================= DOC PREVIEW ================= -->
+<div class="page" id="page-docpreview">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / <a href="#" onclick="go('resources')">Resources</a> / Document Preview</div>
+<div class="page-hero"><div class="eyebrow">Document Preview</div><h1>TITANIUM MATERIAL SELECTION GUIDE</h1>
+<p class="sub">Technical datasheet preview with related product, grade, and standard context.</p></div>
+<div class="spec-section" style="min-height:420px"><h3>Preview</h3>
+<div style="background:var(--bg);border:1px solid var(--silver);border-radius:var(--r-md);padding:40px;text-align:center">
+<svg viewBox="0 0 400 240" style="max-width:400px;margin:0 auto"><rect x="60" y="20" width="280" height="200" rx="8" fill="#fff" stroke="#DCE2E8"/><rect x="80" y="45" width="160" height="12" rx="3" fill="#DCE2E8"/><rect x="80" y="70" width="240" height="8" rx="3" fill="#DCE2E8"/><rect x="80" y="88" width="200" height="8" rx="3" fill="#DCE2E8"/><rect x="80" y="120" width="240" height="60" rx="4" fill="#F4F6F8" stroke="#DCE2E8"/><text x="200" y="155" fill="#547B9B" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">TECHNICAL PREVIEW</text></svg>
+<p class="note">Preview and download availability depends on document permissions.</p>
+<div style="display:flex;gap:12px;justify-content:center;margin-top:20px"><button class="btn btn-primary">Download</button><button class="btn btn-outline">Close Preview</button></div>
+</div></div>
+<div class="spec-section"><h3>Related Records</h3>
+<div class="tags"><span class="tag">Titanium</span><span class="tag">Round Bar</span><span class="tag">Grade 2</span><span class="tag">ASTM</span></div></div>
+</div></div>
+
+<!-- ================= SEARCH ================= -->
+<div class="page" id="page-search">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / Search</div>
+<div class="page-hero"><div class="eyebrow">Unified Search</div><h1>SEARCH RESULTS</h1>
+<p class="sub">Search across materials, products, grades, standards, and resources.</p>
+<div class="searchbar"><input placeholder="Search materials, grades, products, or standards"><button>SEARCH</button></div></div>
+<div class="chips"><span class="chip">All Categories</span></div>
+<div class="res-grid" style="padding-bottom:80px">
+<div class="res-card" onclick="go('titanium')"><div class="type">Material</div><h4>Titanium</h4><p>High strength-to-weight, corrosion-resistant industrial material family.</p></div>
+<div class="res-card" onclick="go('product')"><div class="type">Product</div><h4>Titanium Round Bar</h4><p>Precision round bar geometry with technical context.</p></div>
+<div class="res-card" onclick="go('grade')"><div class="type">Grade</div><h4>Titanium Grade 2</h4><p>Commercially pure titanium grade profile.</p></div>
+<div class="res-card" onclick="go('standard')"><div class="type">Standard</div><h4>Standard Record</h4><p>Structured standard record with verification context.</p></div>
+<div class="res-card" onclick="go('docpreview')"><div class="type">Resource</div><h4>Titanium Material Selection Guide</h4><p>Technical datasheet and selection resource.</p></div>
+</div>
+</div></div>
+
+<!-- ================= COMPARE ================= -->
+<div class="page" id="page-compare">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / Compare</div>
+<div class="page-hero"><div class="eyebrow">Technical Comparison</div><h1>GRADE COMPARISON</h1>
+<p class="sub">Compare technical records across grade, property, unit, condition, and source.</p></div>
+<div class="spec-section" style="margin-bottom:80px"><h3>Grade Comparison</h3>
+<div class="table-wrap"><table><thead><tr><th>Grade</th><th>Material</th><th>Classification</th><th>Property</th><th>Value</th><th>Unit</th><th>Condition</th><th>Source</th></tr></thead><tbody>
+<tr><td class="mono">Grade 2</td><td>Titanium</td><td>Commercially Pure</td><td>Tensile Strength</td><td class="mono">Data Pending Verification</td><td class="mono">MPa</td><td>—</td><td>—</td></tr>
+<tr><td class="mono">Grade 5</td><td>Titanium</td><td>Ti-6Al-4V</td><td>Tensile Strength</td><td class="mono">Data Pending Verification</td><td class="mono">MPa</td><td>—</td><td>—</td></tr>
+</tbody></table></div></div>
+</div></div>
+
+<!-- ================= RFQ ================= -->
+<div class="page" id="page-rfq">
+<div class="container"><div class="crumbs"><a href="#" onclick="go('home')">Home</a> / RFQ / Inquiry</div>
+<div class="page-hero"><div class="eyebrow">Technical Inquiry</div><h1>RFQ / INQUIRY</h1>
+<p class="sub">Submit a structured technical inquiry. Product context is automatically carried into the form.</p></div>
+<div class="rfq-layout">
+<div class="form-card">
+<div class="form-grid">
+<div class="field"><label>Material</label><select><option>Titanium</option><option>Aluminum</option><option>Nickel Alloys</option><option>Stainless Steel</option></select></div>
+<div class="field"><label>Product</label><select><option>Round Bar</option><option>Sheet</option><option>Plate</option><option>Tube</option><option>Pipe</option><option>Wire</option><option>Forging</option><option>Tubesheet</option></select></div>
+<div class="field"><label>Geometry</label><select><option>Round</option><option>Square</option><option>Rectangular</option><option>Hexagonal</option><option>Flat</option></select></div>
+<div class="field"><label>Grade</label><select><option>Grade 2</option><option>Grade 5</option><option>Grade 23</option></select></div>
+<div class="field"><label>Standard</label><select><option>ASTM</option><option>AMS</option><option>ASME</option><option>ISO</option></select></div>
+<div class="field"><label>Dimensions</label><input placeholder="e.g. D × L"></div>
+<div class="field"><label>Length</label><input placeholder="Length"></div>
+<div class="field"><label>Quantity</label><input placeholder="Quantity"></div>
+<div class="field"><label>Unit</label><select><option>mm</option><option>inch</option><option>kg</option><option>lb</option></select></div>
+<div class="field"><label>Required Condition</label><input placeholder="e.g. Annealed"></div>
+<div class="field"><label>Required Documentation</label><input placeholder="e.g. Datasheet, Drawing"></div>
+<div class="field full"><label>Project Description</label><textarea rows="4" placeholder="Describe your technical requirement"></textarea></div>
+<div class="field full"><label>File Upload — Drawings & Specifications</label><input type="file"></div>
+<div class="field"><label>Contact Name</label><input placeholder="Full name"></div>
+<div class="field"><label>Email</label><input type="email" placeholder="email@company.com"></div>
+</div>
+<div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-primary">Submit Technical Inquiry</button><button class="btn btn-outline">Save Draft</button></div>
+</div>
+<div class="summary-card">
+<h4>Selected Product Summary</h4>
+<div class="sum-row"><span class="k">MATERIAL</span><span class="v">Titanium</span></div>
+<div class="sum-row"><span class="k">PRODUCT</span><span class="v">Round Bar</span></div>
+<div class="sum-row"><span class="k">GEOMETRY</span><span class="v">Round</span></div>
+<div class="sum-row"><span class="k">GRADE</span><span class="v">Grade 2</span></div>
+<div class="sum-row"><span class="k">STANDARD</span><span class="v">ASTM</span></div>
+<div class="sum-row"><span class="k">DIMENSIONS</span><span class="v">User Input</span></div>
+<div class="sum-row"><span class="k">LENGTH</span><span class="v">User Input</span></div>
+<div class="sum-row"><span class="k">QUANTITY</span><span class="v">User Input</span></div>
+<div class="sum-row"><span class="k">UNIT</span><span class="v">mm</span></div>
+<div class="sum-row"><span class="k">CONDITION</span><span class="v">User Input</span></div>
+<div class="sum-row"><span class="k">DOCUMENTATION</span><span class="v">User Selection</span></div>
+<p class="note" style="color:rgba(255,255,255,.6)">No ecommerce checkout. Technical inquiry only.</p>
+</div>
+</div>
+</div></div>
+
+<!-- ================= FOOTER ================= -->
+<footer><div class="container">
+<div class="foot-grid">
+<div><div class="logo" style="color:#fff">BEHIN<span>TECK</span></div>
+<p style="margin-top:14px;font-size:14px">Premium industrial materials platform for technical discovery, grade intelligence, standards navigation, and engineering inquiry.</p></div>
+<div><h5>Materials</h5><a href="#" onclick="go('titanium')">Titanium</a><a href="#" onclick="go('materials')">Aluminum</a><a href="#" onclick="go('materials')">Nickel Alloys</a><a href="#" onclick="go('materials')">Stainless Steel</a></div>
+<div><h5>Products</h5><a href="#" onclick="go('category')">Bars & Rods</a><a href="#" onclick="go('products')">Sheets</a><a href="#" onclick="go('products')">Plates</a><a href="#" onclick="go('products')">Tubes</a><a href="#" onclick="go('products')">Pipes</a></div>
+<div><h5>Resources</h5><a href="#" onclick="go('grades')">Grade Library</a><a href="#" onclick="go('standards')">Standards Library</a><a href="#" onclick="go('resources')">Technical Resources</a><a href="#" onclick="go('rfq')">RFQ / Inquiry</a></div>
+</div>
+<div class="foot-bottom"><span>© BEHINTECK — Industrial Materials Intelligence</span><span>EN / FA · Privacy · Terms</span></div>
+</div></footer>
+
+<!-- mobile menu -->
+<div class="mobile-menu" id="mobileMenu"><div class="mobile-panel">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><span class="logo">BEHIN<span>TECK</span></span><button class="icon-btn" onclick="closeMobile()">✕</button></div>
+<a href="#" onclick="go('home')">HOME</a><a href="#" onclick="go('materials')">MATERIALS</a><a href="#" onclick="go('products')">PRODUCTS</a><a href="#" onclick="go('grades')">GRADES</a><a href="#" onclick="go('standards')">STANDARDS</a><a href="#" onclick="go('resources')">RESOURCES</a><a href="#" onclick="go('rfq')">RFQ / INQUIRY</a>
+</div></div>
+<!-- filter drawer -->
+<div class="filter-drawer" id="filterDrawer"><div class="filter-panel">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><b style="color:var(--navy)">Filters</b><button class="icon-btn" onclick="closeFilters()">✕</button></div>
+<h4 style="font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:10px">Product Form</h4>
+<div class="fgroup"><label><input type="checkbox"> Bars & Rods</label><label><input type="checkbox"> Sheets</label><label><input type="checkbox"> Plates</label><label><input type="checkbox"> Tubes</label></div>
+<h4 style="font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:18px 0 10px">Grade</h4>
+<div class="fgroup"><label><input type="checkbox"> Grade 1</label><label><input type="checkbox"> Grade 2</label><label><input type="checkbox"> Grade 5</label></div>
+<button class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center" onclick="closeFilters()">Apply Filters</button>
+</div></div>
+
+<script>
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});closeMega();closeMobile();closeFilters();}
+function toggleMega(id){const m=document.getElementById('mega-'+id);const other=id==='mat'?'prod':'mat';document.getElementById('mega-'+other).classList.remove('open');m.classList.toggle('open');}
+function closeMega(){document.querySelectorAll('.mega').forEach(m=>m.classList.remove('open'));}
+function matSelect(btn,name,desc,grades,forms){document.querySelectorAll('.mat-tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');document.getElementById('matName').textContent=name;document.getElementById('matDesc').textContent=desc;document.getElementById('matGrades').textContent=grades;document.getElementById('matForms').textContent=forms;document.getElementById('matEyebrow').textContent=name+' · Material Family';}
+function geoSelect(btn,name){document.querySelectorAll('.geo-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function openMobile(){document.getElementById('mobileMenu').classList.add('open');}
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open');}
+function openFilters(){document.getElementById('filterDrawer').classList.add('open');}
+function closeFilters(){document.getElementById('filterDrawer').classList.remove('open');}
+function clearChips(){document.querySelectorAll('.chips .chip').forEach(c=>c.remove());}
+function toggleLang(){const b=document.body;b.classList.toggle('fa');const fa=b.classList.contains('fa');document.documentElement.lang=fa?'fa':'en';document.documentElement.dir=fa?'rtl':'ltr';document.getElementById('langBtn').textContent=fa?'FA / EN':'EN / FA';}
+window.addEventListener('scroll',()=>{document.getElementById('hdr').classList.toggle('solid',window.scrollY>80);});
+document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMega();});
+</script>
+</body>
+</html>
