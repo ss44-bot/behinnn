@@ -184,7 +184,7 @@ Owner requested a functional and color review without changing the established l
 - Darkened low-contrast technical metadata, table sublabels, catalog product notes and related-grade text on light surfaces. Navy CTA sections now have a distinct white primary action instead of a navy-on-navy button.
 - Consolidated mobile-menu state into the layout code (removed duplicate keyboard/ARIA handling from selection tools). Escape dismisses the downloads submenu before the whole menu; outside clicks and desktop resizing reset the menu state. Floating calculator/comparison/RFQ shortcuts no longer cover the open menu or creator modal.
 - Hide the empty comparison shortcut until a product is selected, and hide it again on clear. Existing selection persistence, four-product limit and comparison page remain intact.
-- Added keyboard focus containment/return and short-viewport scrolling for the existing RwinFu profile dialog; profile details and contact links are unchanged.
+- Added keyboard focus containment/return and short-viewport scrolling for the existing footer profile dialog; profile details and contact links are unchanged.
 - Repaired the global `about.html#capabilities` links by giving the existing role/capabilities section the missing anchor and fixed-header offset. Removed fake `href="#"` company social links rather than inventing account URLs.
 - Associated missing contact/filter labels with their controls and made the horizontally scrolling grade table keyboard-focusable.
 - Fixed a CMS compatibility crash: deleted representative products are filtered out before the catalog list is ordered/rendered. Confirmed with an intercepted published dataset excluding PRD-001.

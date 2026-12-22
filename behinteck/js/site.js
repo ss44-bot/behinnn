@@ -512,13 +512,8 @@
     "discS1p": "محتوای این وب‌سایت «به‌صورت همانند» ارائه می‌شود؛ BEHINTECH دقت، کامل بودن یا به‌روز بودن آن را تضمین نمی‌کند.",
     "discS2p": "لینک‌های خارجی برای راحتی شماست؛ مسئولیت محتوای سایت‌های ثالث بر عهده صاحبان آن‌هاست.",
     "discS3p": "استفاده از اطلاعات فنی این سایت به مسئولیت خودتان است؛ برای تصمیمات حیاتی از مشاوره مهندسی تخصصی کمک بگیرید.",
-    "ftMadeBy": "ساخته شده توسط",
-    "crRole": "سازنده و توسعه‌دهنده پلتفرم BEHINTECH",
-    "crBio": "طراح و توسعه‌دهنده وب‌سایت‌های صنعتی B2B با تمرکز بر تجربه کاربری، داده‌های فنی و زنجیره تأمین آلیاژ.",
-    "crSk1": "توسعه وب",
-    "crSk2": "طراحی رابط کاربری",
-    "crSk3": "مهندسی نرم‌افزار",
-    "crSk4": "داده‌های فنی",
+    "ftMadeBy": "مدیریت سایت:",
+    "crRole": "مدیر وب‌سایت BEHINTECH",
     "crMail": "ایمیل",
     "crWa": "واتساپ",
     "toolCompare": "مقایسه محصولات",
@@ -1109,13 +1104,8 @@
     "discS1p": "This website is provided 'as is'; BEHINTECH does not warrant its accuracy, completeness or freshness.",
     "discS2p": "External links are provided for convenience; the content of third-party sites is the responsibility of their owners.",
     "discS3p": "Use of the technical information on this site is at your own risk; seek specialized engineering advice for critical decisions.",
-    "ftMadeBy": "Made by",
-    "crRole": "Creator & Developer of BEHINTECH",
-    "crBio": "Designer and developer of B2B industrial websites focused on UX, technical data and materials supply chains.",
-    "crSk1": "Web Development",
-    "crSk2": "UI Design",
-    "crSk3": "Software Engineering",
-    "crSk4": "Technical Data",
+    "ftMadeBy": "Managed by",
+    "crRole": "BEHINTECH website manager",
     "crMail": "Email",
     "crWa": "WhatsApp",
     "toolCompare": "Compare products",
@@ -1284,6 +1274,15 @@
       "</div></div></header>";
   }
 
+  /* Site manager shown in the footer credit and its dialog.
+     Fill in email / whatsapp (digits only, with country code) to show those buttons. */
+  var OWNER = {
+    name: "ss44-bot",
+    github: "https://github.com/ss44-bot",
+    email: "",
+    whatsapp: ""
+  };
+
   function footerHTML() {
     var yr = new Date().getFullYear();
     return '<footer class="site-footer"><div class="wrap">' +
@@ -1315,7 +1314,7 @@
       '<a href="' + hp("privacy.html") + '">' + t("ftPrivacy") + '</a><i>\u00B7</i>' +
       '<a href="' + hp("terms.html") + '">' + t("ftTerms") + '</a><i>\u00B7</i>' +
       '<a href="' + hp("disclaimer.html") + '">' + t("ftDisclaimer") + '</a></span>' +
-      '<span class="fb-credit"><span data-i18n="ftMadeBy">ساخته شده توسط</span> <button type="button" class="fb-creator" id="creatorBtn">RwinFu</button></span>' +
+      '<span class="fb-credit"><span data-i18n="ftMadeBy">مدیریت سایت:</span> <button type="button" class="fb-creator" id="creatorBtn">' + OWNER.name + '</button></span>' +
       '<span>\u00A9 ' + yr + ' BEHINTECH. ' + t("ftRights") + '</span>' +
       '</div></div></footer>';
   }
@@ -1432,21 +1431,15 @@
       cm.hidden = true;
       cm.innerHTML =
         '<div class="cm-backdrop" data-cm-close></div>' +
-        '<div class="cm-card" role="dialog" aria-modal="true" aria-label="RwinFu">' +
+        '<div class="cm-card" role="dialog" aria-modal="true" aria-label="' + OWNER.name + '">' +
         '<button type="button" class="cm-close" data-cm-close aria-label="Close">\u00D7</button>' +
-        '<div class="cm-avatar" aria-hidden="true">R</div>' +
-        '<h3 class="cm-name">RwinFu</h3>' +
-        '<p class="cm-role" data-i18n="crRole">سازنده و توسعه‌دهنده پلتفرم BEHINTECH</p>' +
-        '<p class="cm-bio" data-i18n="crBio">طراح و توسعه‌دهنده وب‌سایت‌های صنعتی B2B با تمرکز بر تجربه کاربری، داده‌های فنی و زنجیره تأمین آلیاژ.</p>' +
-        '<div class="cm-skills">' +
-        '<span class="chip" data-i18n="crSk1">توسعه وب</span>' +
-        '<span class="chip" data-i18n="crSk2">طراحی رابط کاربری</span>' +
-        '<span class="chip" data-i18n="crSk3">مهندسی نرم‌افزار</span>' +
-        '<span class="chip" data-i18n="crSk4">داده‌های فنی</span>' +
-        '</div>' +
+        '<div class="cm-avatar" aria-hidden="true">' + OWNER.name.charAt(0).toUpperCase() + '</div>' +
+        '<h3 class="cm-name">' + OWNER.name + '</h3>' +
+        '<p class="cm-role" data-i18n="crRole">مدیر وب‌سایت BEHINTECH</p>' +
         '<div class="cm-links">' +
-        '<a class="btn btn-primary btn-sm" href="mailto:aaliarvin8@gmail.com"><span data-i18n="crMail">ایمیل</span> <span class="arrow">\u2197</span></a>' +
-        '<a class="btn btn-outline btn-sm" href="https://wa.me/989190051635" target="_blank" rel="noopener noreferrer"><span data-i18n="crWa">واتساپ</span> <span class="arrow">\u2192</span></a>' +
+        (OWNER.email ? '<a class="btn btn-primary btn-sm" href="mailto:' + OWNER.email + '"><span data-i18n="crMail">ایمیل</span> <span class="arrow">\u2197</span></a>' : "") +
+        (OWNER.whatsapp ? '<a class="btn btn-outline btn-sm" href="https://wa.me/' + OWNER.whatsapp + '" target="_blank" rel="noopener noreferrer"><span data-i18n="crWa">واتساپ</span> <span class="arrow">\u2192</span></a>' : "") +
+        '<a class="btn btn-outline btn-sm" href="' + OWNER.github + '" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow">\u2197</span></a>' +
         '</div></div>';
       document.body.appendChild(cm);
     }

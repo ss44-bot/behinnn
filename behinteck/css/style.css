@@ -1796,7 +1796,7 @@ html[data-theme="light"] .main-nav a { color: var(--txt-soft); }
   .file-x { padding: 10px; font-size: 1.3rem; }
 }
 
-/* ---------- creator credit + profile modal (footer "ساخته شده توسط RwinFu") ---------- */
+/* ---------- site manager credit + profile modal (footer) ---------- */
 .fb-creator {
   background: none; border: 0; padding: 8px 2px; min-height: 44px;
   color: var(--titanium); font: inherit; letter-spacing: inherit;
@@ -1853,9 +1853,6 @@ body.modal-open { overflow: hidden; }
 }
 .cm-name { font-size: 1.5rem; }
 .cm-role { color: var(--accent-text); font-weight: 700; font-size: .95rem; margin-top: 6px; }
-.cm-bio { color: var(--txt-soft); font-size: .92rem; line-height: 1.85; margin-top: 12px; }
-.cm-skills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
-.cm-skills .chip { background: #F4F6F8; }
 .cm-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
 @media (max-width: 480px) {
   .cm-card { padding: 30px 18px 24px; }

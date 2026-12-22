@@ -1,9 +1,10 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import { buildApp } from "../src/app.js";
-import { database, migrate, type Database } from "../src/db.js";
+import { database, migrate, root, type Database } from "../src/db.js";
 import { seed, createAdmin } from "../src/cli.js";
 import { fileType } from "../src/security.js";
 let db: Database,
@@ -92,6 +93,24 @@ test("migrations/seed are repeatable and preserve 42 public products", async () 
   assert.equal(
     Number((await db.query("SELECT count(*) AS count FROM cms")).rows[0].count),
     1,
+  );
+});
+test("seed text matches the site dictionary, so database-backed pages never show raw keys", async () => {
+  const site = await readFile(root + "behinteck/js/site.js", "utf8");
+  const start = site.indexOf("  var T = ") + 10;
+  const dictionary = JSON.parse(
+    site
+      .slice(start, site.indexOf("\n\n  function t(", start))
+      .trim()
+      .replace(/;$/, ""),
+  );
+  const { content } = JSON.parse(
+    await readFile(root + "backend/seed/public.json", "utf8"),
+  );
+  assert.deepEqual(
+    content,
+    dictionary,
+    "Run: node scripts/export-backend-seed.cjs",
   );
 });
 test("admin endpoints reject anonymous access and origin spoofing", async () => {
