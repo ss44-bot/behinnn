@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n-title="productsTitle">محصولات تیتانیوم | BEHINTECH — Titanium Products</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<link href="css/catalog-tools.css?v=lab2" rel="stylesheet"/>
+<link rel="stylesheet" href="css/header.css?v=metal1"/>
+<script type="module" src="js/weight-quick.js?v=lab2"></script>
+</head>
+<body class="product-range-page">
+<div class="scroll-progress"></div>
+<div id="header-slot"></div>
+<section class="page-head">
+<div class="wrap" style="position:relative;z-index:2;">
+<div class="breadcrumb"><a data-i18n="home" href="index.html">خانه</a><span>/</span><span data-i18n="products">محصولات</span></div>
+<h1 data-i18n="prodH1">محصولات در یک نگاه</h1>
+<p class="lead" data-i18n="prodLead">هشت خانوادهٔ محصول، از میلگرد و ورق تا سیم و قطعات ویژه؛ مشخصات مرجع را بررسی و محصولات را مقایسه کنید.</p>
+</div>
+</section>
+<section id="range-products" class="section range-section" style="padding-top:24px;">
+<div class="wrap">
+<div class="family-filter" id="familyFilters" role="group"></div>
+<!-- filters -->
+<div class="filter-bar">
+<div class="search-box">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+<input class="field-input" data-i18n-ph="search" id="fSearch" type="text"/>
+</div>
+<div class="filter-divider"></div>
+<div class="filter-group">
+<label data-i18n="category" for="fCat">دسته</label>
+<select class="select" id="fCat">
+<option data-i18n="all" value="all">همه</option>
+</select>
+</div>
+<div class="filter-group">
+<label data-i18n="grade" for="fGrade">گرید</label>
+<select class="select" id="fGrade">
+<option data-i18n="all" value="all">همه</option>
+</select>
+</div>
+</div>
+<div class="flex justify-between align-center mb-3" style="flex-wrap:wrap;gap:12px;">
+<p class="eyebrow" id="resultCount" aria-live="polite" style="color:var(--steel);"></p>
+
+</div>
+<div class="card-grid" id="productGrid"></div>
+<div class="center mt-3" id="noResults" style="display:none;">
+<p class="eyebrow" data-i18n="noResults" style="justify-content:center;">موردی یافت نشد. لطفاً فیلترها را تغییر دهید.</p>
+</div>
+</div>
+</section>
+<button aria-label="Back to top" class="back-to-top" id="backToTop" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"></path></svg></button>
+<div id="footer-slot"></div>
+<script defer src="js/public-api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/datasets.js"></script>
+<script src="js/site.js?v=metal1"></script>
+<script src="js/motion.js"></script>
+<script src="js/catalog-sections.js"></script>
+<script src="js/product-list.js"></script>
+<script defer="True" src="js/catalog-tools.js?v=lab2"></script></body>
+</html>

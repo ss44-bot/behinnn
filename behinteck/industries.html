@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n-title="industriesTitle">صنایع و کاربردها | BEHINTECH — Industries</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<link href="css/catalog-tools.css?v=lab2" rel="stylesheet"/>
+<link rel="stylesheet" href="css/header.css?v=metal1"/>
+<script type="module" src="js/weight-quick.js?v=lab2"></script>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div id="header-slot"></div>
+<section class="page-head">
+<div class="scene-3d ph-scene" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
+<div class="float-shape fs-2" data-depth="0.4" style="top:10%;right:8%;"><svg height="64" viewBox="0 0 64 64" width="64"><circle cx="32" cy="32" fill="rgba(255,255,255,.06)" r="27" stroke="rgba(201,162,39,.6)" stroke-width="1.5"></circle><text fill="#C9A227" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" text-anchor="middle" x="32" y="38">Ti</text></svg></div>
+<div class="float-shape fs-3" data-depth="0.6" style="bottom:14%;left:5%;"><svg height="54" viewBox="0 0 54 54" width="54"><rect fill="none" height="40" rx="4" stroke="rgba(174,184,194,.5)" stroke-width="1.5" width="40" x="7" y="7"></rect><path d="M7 27h40M27 7v40" stroke="rgba(174,184,194,.3)" stroke-width="1"></path></svg></div>
+<div class="watermark-float" style="right:-2%;bottom:-12%;">BEHINTECH</div>
+</div>
+<div class="wrap" style="position:relative;z-index:2;">
+<div class="breadcrumb"><a data-i18n="home" href="index.html">خانه</a><span>/</span><span data-i18n="industries">صنایع</span></div>
+<h1 data-i18n="indH1">صنایع و کاربردهای تیتانیوم</h1>
+<p class="lead" data-i18n="indLead">کاربردهای عمومی آلیاژ در تجهیزات پزشکی و آزمایشگاهی، تصفیه آب، ساخت قطعات و معماری؛ انتخاب آلیاژ تابع الزامات هر پروژه است.</p>
+</div>
+</section>
+<section class="section" style="padding-top:40px;">
+<div class="wrap">
+<div class="card-grid" id="indGrid"></div>
+</div>
+</section>
+<button aria-label="Back to top" class="back-to-top" id="backToTop" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"></path></svg></button>
+<div id="footer-slot"></div>
+<script defer src="js/public-api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/datasets.js"></script>
+<script src="js/site.js?v=metal1"></script>
+<script src="js/motion.js"></script>
+<script>
+(function(){
+  var t = window.BEHINTECK_I18N.t, D = window.BEHINTECK, H = window.BEHINTECK_HELP;
+  var grid = document.getElementById("indGrid");
+  var IMG = {
+    "IND-006": "images/lab-medical.jpg",
+    "IND-008": "images/material-mill.jpg",
+    "IND-013": "images/water-treatment-day.jpg",
+    "IND-019": "images/mat-stainless.jpg",
+    "IND-020": "images/water-treatment-day.jpg"
+  };
+  D.industries.forEach(function(i){
+    i = Object.assign({}, i);
+    if (window.BEHINTECK_I18N.lang() === "fa") i.name = i.fa;
+    else i.desc_fa = i.desc_en || i.forms || i.name;
+    var media = IMG[i.id]
+      ? '<div class="card-media"><img src="' + IMG[i.id] + '" alt="' + (i.fa || i.name) + '" loading="lazy" decoding="async"></div>'
+      : '<div class="card-media" style="background:linear-gradient(135deg,#f1f4f8,#e5ebf3);display:grid;place-items:center;"><span style="font-size:3.4rem;filter:grayscale(.15) brightness(1.1);">' + i.icon + "</span></div>";
+    grid.insertAdjacentHTML("beforeend",
+      '<article class="card" style="cursor:pointer;" onclick="location.href=\'industry.html?id=' + i.id + '\'">' +
+      media +
+      '<div class="card-body"><span class="card-index">' + i.id + " · " + i.name + "</span>" +
+      '<h3 class="card-title">' + i.name + "</h3>" +
+      '<p class="card-desc">' + i.desc_fa + "</p>" +
+      '<div class="card-meta">' + i.grades.map(function(g){ return '<span class="chip">' + (H.find("grades",g) || {code:g}).code + "</span>"; }).join("") + "</div>" +
+      '<div class="card-foot"><span style="color:var(--steel);font-family:var(--ff-mono);font-size:.8rem;">' + t("viewDetail") + " →</span></div>" +
+      "</div></article>");
+  });
+})();
+</script>
+<script defer="True" src="js/catalog-tools.js?v=lab2"></script></body>
+</html>
