@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n-title="contactTitle">تماس با ما | BEHINTECH</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<link href="css/catalog-tools.css?v=lab2" rel="stylesheet"/>
+<link rel="stylesheet" href="css/header.css?v=metal1"/>
+<script type="module" src="js/weight-quick.js?v=lab2"></script>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div id="header-slot"></div>
+<section class="page-head">
+<div class="wrap">
+<div class="breadcrumb"><a data-i18n="home" href="index.html">خانه</a><span>/</span><span data-i18n="contact">تماس با ما</span></div>
+<h1 data-i18n="contact">تماس با ما</h1>
+<p class="lead" data-i18n="ctLead">برای استعلام قیمت، راهنمای فنی یا همکاری در زنجیره تأمین، با تیم فنی BEHINTECH در تماس باشید. پاسخ به تمام درخواست‌ها ظرف ۲۴ ساعت کاری.</p>
+</div>
+</section>
+<section class="section" data-aos="fade-up" style="padding-top:44px;">
+<div class="wrap">
+<div class="grid-2" style="gap:48px;align-items:start;">
+<div class="plate" data-aos="fade-up">
+<div class="plate-head"><span class="ph-title" data-i18n="ctFormTitle">فرم تماس</span><span class="ph-tag">REV 2026</span></div>
+<div class="plate-body" style="padding:26px;">
+<form id="contactForm" method="post" action="/api/contact">
+<div class="form-grid">
+<div class="field"><label for="contact-name" data-i18n="name">نام کامل</label><input required="" type="text" maxlength="120" name="name" id="contact-name"/></div>
+<div class="field"><label for="contact-company" data-i18n="company"> شرکت</label><input type="text" maxlength="160" name="company" id="contact-company"/></div>
+<div class="field"><label for="contact-email" data-i18n="email">ایمیل</label><input required="" type="email" maxlength="254" name="email" id="contact-email"/></div>
+<div class="field"><label for="contact-phone" data-i18n="phone">تلفن / واتساپ</label><input required="" type="text" maxlength="60" name="phone" id="contact-phone"/></div>
+<div class="field full"><label for="contact-subject" data-i18n="ctSubject">موضوع</label>
+<select class="select" id="contact-subject" name="subject">
+<option data-i18n="ctOpt1">استعلام قیمت و خرید</option>
+<option data-i18n="ctOpt2">راهنمای فنی / انتخاب گرید</option>
+<option data-i18n="ctOpt3">همکاری در زنجیره تأمین</option>
+<option data-i18n="ctOpt4">پشتیبانی فنی و بازرسی</option>
+<option data-i18n="ctOpt5">سایر</option>
+</select>
+</div>
+<div class="field full"><label for="contact-message" data-i18n="message">پیام</label><textarea id="contact-message" name="message" required maxlength="12000" data-i18n-ph="message" placeholder="پیام خود را بنویسید..."></textarea></div>
+</div>
+<label class="api-consent"><input type="checkbox" name="consent" required> <span data-i18n="apiConsent">با ذخیرهٔ اطلاعات برای بررسی این درخواست طبق حریم خصوصی موافقم.</span> <a href="privacy.html" data-i18n="ftPrivacy">حریم خصوصی</a></label><label class="api-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn btn-gold btn-block mt-3" data-i18n="submitRfq" type="submit">ارسال درخواست</button>
+
+</form>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px;">
+<div class="grid-2" style="gap:16px;">
+<div class="plate" data-aos="fade-up"><div class="plate-body" style="padding:20px;">
+<div class="fs-num" data-i18n="ctTel" style="color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;">تلفن</div>
+<p class="mt-2" style="font-family:var(--ff-mono);font-weight:700;font-size:1.05rem;">+98 21 0000 0000</p>
+<p data-i18n="ctHours" style="font-size:.85rem;color:var(--txt-mute);">شنبه تا چهارشنبه · ۹:۰۰ تا ۱۸:۰۰</p>
+</div></div>
+<div class="plate" data-aos="fade-up"><div class="plate-body" style="padding:20px;">
+<div class="fs-num" data-i18n="ctEmailL" style="color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;">ایمیل</div>
+<p class="mt-2" style="font-family:var(--ff-mono);font-weight:700;font-size:1.05rem;">rfq@behinteck.com</p>
+<p data-i18n="ctResp" style="font-size:.85rem;color:var(--txt-mute);">پاسخ ۲۴ ساعته</p>
+</div></div>
+<div class="plate" data-aos="fade-up"><div class="plate-body" style="padding:20px;">
+<div class="fs-num" data-i18n="ctWaL" style="color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;">واتساپ</div>
+<p class="mt-2" style="font-family:var(--ff-mono);font-weight:700;font-size:1.05rem;">+98 912 000 0000</p>
+<p data-i18n="ctWa" style="font-size:.85rem;color:var(--txt-mute);">پشتیبانی فنی زنده</p>
+</div></div>
+<div class="plate" data-aos="fade-up"><div class="plate-body" style="padding:20px;">
+<div class="fs-num" data-i18n="ctAddrL" style="color:var(--accent-text);font-family:var(--ff-mono);font-weight:700;">آدرس</div>
+<p class="mt-2" data-i18n-html="ctAddr" style="font-size:.95rem;font-weight:600;">تهران، منطقه صنعتی<br/><span style="font-weight:400;font-size:.85rem;color:var(--txt-mute);">دفتر فنی BEHINTECH</span></p>
+</div></div>
+</div>
+<div class="alert" data-aos="fade-up">
+<span data-i18n-html="ctPrefer"><strong>ترجیح می‌دهید استعلام بدهید؟</strong> به‌جای پیام عمومی، از فرم متمرکز درخواست استعلام استفاده کنید تا درخواست شما با بررسی فنی تخصصی تطابق داده شود.</span>
+</div>
+<a class="btn magnetic ripple btn-primary btn-block" data-i18n-html="ctGo" href="rfq.html">رفتن به فرم استعلام <span class="arrow">→</span></a>
+</div>
+</div>
+</div>
+</section>
+<button aria-label="Back to top" class="back-to-top" id="backToTop" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"></path></svg></button>
+<div id="footer-slot"></div>
+<script defer src="js/public-api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/datasets.js"></script>
+<script src="js/site.js?v=metal1"></script>
+<script src="js/motion.js"></script>
+
+<script defer="True" src="js/catalog-tools.js?v=lab2"></script></body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>وضعیت استعلام | BEHINTECH</title>
+<meta content="noindex" name="robots"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="css/catalog-tools.css?v=lab2" rel="stylesheet"/>
+<link rel="stylesheet" href="css/header.css?v=metal1"/>
+<script type="module" src="js/weight-quick.js?v=lab2"></script>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div id="header-slot"></div>
+<main>
+<section class="page-head" style="text-align:center;">
+<div class="wrap" style="max-width:640px;">
+<span class="eyebrow">RFQ</span>
+<div aria-hidden="true" class="ty-icon" hidden>
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>
+</div>
+<h1 class="mt-3">وضعیت استعلام</h1>
+<p class="lead mt-2"></p>
+<div hidden class="ty-ref card p-4 mt-4" data-aos="fade-up">
+<span class="caption" data-i18n="tyRef">شماره پیگیری</span>
+<button class="ref-code" id="refCode" title="copy" type="button">RFQ-…</button>
+<p class="caption mt-2" data-i18n="tyCopy" id="tyCopyNote">برای کپی روی شماره کلیک کنید.</p>
+</div>
+<div class="hero-cta mt-4" style="justify-content:center;">
+<a class="btn btn-primary" href="rfq.html"><span data-i18n="tyNew">ارسال استعلام جدید</span> <span class="arrow">→</span></a>
+<a class="btn btn-outline" data-i18n="tyHome" href="index.html">بازگشت به خانه</a>
+</div>
+</div>
+</section>
+</main>
+<div id="footer-slot"></div>
+<button aria-label="Back to top" class="back-to-top" id="backToTop" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"></path></svg></button>
+<script defer src="js/public-api.js"></script>
+<script src="js/data.js"></script><script src="js/datasets.js"></script><script defer="" src="js/site.js?v=metal1"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var receipt; try { receipt = JSON.parse(sessionStorage.getItem('rfqSubmit') || 'null'); } catch(e) {}
+  var requested = new URLSearchParams(location.search).get('ref');
+  var valid = receipt && receipt.stored === true && /^RFQ-[A-F0-9]{20}$/.test(receipt.ref) && (!requested || receipt.ref === requested);
+  var fa = window.BEHINTECK_I18N.lang() === 'fa', button = document.getElementById('refCode');
+  document.title = valid ? window.BEHINTECK_I18N.t('tyTitle') : (fa ? 'وضعیت استعلام' : 'Request status') + ' | BEHINTECH';
+  document.querySelector('.ty-icon').hidden = !valid;
+  document.querySelector('.ty-ref').hidden = !valid;
+  document.querySelector('h1').textContent = window.BEHINTECK_I18N.t('tyHead');
+  if (!valid) {
+    document.querySelector('h1').textContent = fa ? 'استعلام ثبت‌شده‌ای در این مرورگر پیدا نشد.' : 'No saved submission receipt in this browser.';
+    document.querySelector('.lead').textContent = fa ? 'برای ثبت استعلام، فرم را ارسال کنید.' : 'Submit the request form to receive a reference.';
+    return;
+  }
+  document.querySelector('.lead').textContent = fa ? 'درخواست در سرور ذخیره شد؛ شماره پیگیری را نگه دارید. ایمیل خودکار ارسال نمی‌شود.' : 'Your request was stored. Keep this reference. No automatic email is sent.';
+  button.textContent = receipt.ref;
+  button.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(receipt.ref).catch(function(){}); });
+});
+</script>
+<script defer="True" src="js/catalog-tools.js?v=lab2"></script></body>
+</html>

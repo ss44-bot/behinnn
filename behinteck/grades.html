@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html data-theme="light" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n-title="gradesTitle">گریدهای تیتانیوم | BEHINTECH — Titanium Grades</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+<link href="css/catalog-tools.css?v=lab2" rel="stylesheet"/>
+<link rel="stylesheet" href="css/header.css?v=metal1"/>
+<script type="module" src="js/weight-quick.js?v=lab2"></script>
+</head>
+<body>
+<div class="scroll-progress"></div>
+<div id="header-slot"></div>
+<section class="page-head">
+<div class="scene-3d ph-scene" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
+<div class="float-shape fs-2" data-depth="0.4" style="top:10%;right:8%;"><svg height="64" viewBox="0 0 64 64" width="64"><circle cx="32" cy="32" fill="rgba(255,255,255,.06)" r="27" stroke="rgba(201,162,39,.6)" stroke-width="1.5"></circle><text fill="#C9A227" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" text-anchor="middle" x="32" y="38">Ti</text></svg></div>
+<div class="float-shape fs-3" data-depth="0.6" style="bottom:14%;left:5%;"><svg height="54" viewBox="0 0 54 54" width="54"><rect fill="none" height="40" rx="4" stroke="rgba(174,184,194,.5)" stroke-width="1.5" width="40" x="7" y="7"></rect><path d="M7 27h40M27 7v40" stroke="rgba(174,184,194,.3)" stroke-width="1"></path></svg></div>
+<div class="watermark-float" style="right:-2%;bottom:-12%;">BEHINTECH</div>
+</div>
+<div class="wrap" style="position:relative;z-index:2;">
+<div class="breadcrumb"><a data-i18n="home" href="index.html">خانه</a><span>/</span><span data-i18n="grades">گریدها</span></div>
+<h1 data-i18n="grH1">گریدهای تیتانیوم</h1>
+<p class="lead" data-i18n="grLead">۹ گرید مرجع تیتانیوم — ترکیب شیمیایی، خواص مکانیکی، کاربرد و استانداردهای مرتبط. داده‌های فنی مبتنی بر مراجع استاندارد ASTM است.</p>
+</div>
+</section>
+<section class="section" style="padding-top:40px;">
+<div class="wrap">
+<div class="filter-bar">
+<div class="search-box">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+<input class="field-input" data-i18n-ph="search" id="fSearch" type="text"/>
+</div>
+<div class="filter-divider"></div>
+<div class="filter-group">
+<label for="fType">Type</label>
+<select class="select" id="fType">
+<option data-i18n="all" value="all">همه</option>
+<option value="C.P.">Commercially Pure (C.P.)</option>
+<option value="α+β">Alpha-Beta (α+β)</option>
+</select>
+</div>
+</div>
+<div class="card-grid" id="gradeGrid"></div>
+<div class="center mt-3" id="noResults" style="display:none;">
+<p class="eyebrow" data-i18n="noResults" style="justify-content:center;">موردی یافت نشد. لطفاً فیلترها را تغییر دهید.</p>
+</div>
+</div>
+</section>
+<!-- ============ GRADE REFERENCE TABLE ============ -->
+<section class="section navy grade-reference-section" data-aos="fade-up" style="padding:70px 0;">
+<div class="wrap">
+<div class="section-head">
+<span class="eyebrow" data-i18n="gradeReferenceEyebrow">GRADE REFERENCE · مرجع گریدها</span>
+<h2 class="mt-2" data-i18n="gradeReferenceTitle">جدول مرجع گریدهای تیتانیوم</h2>
+<p class="lead" data-i18n="gradeReferenceLead" style="color:var(--txt-inv-mute);">نام فنی، کاربردهای مرجع و استانداردهای مرتبط؛ انتخاب نهایی طبق الزامات سفارش.</p>
+</div>
+<div class="ttable-scroll" tabindex="0" role="region" aria-label="جدول گریدها / Grade table" data-aos="fade-up">
+<table class="ttable" id="gradeReferenceTable">
+<thead><tr>
+<th data-i18n="thGrade">گرید / آلیاژ</th><th data-i18n="thTechName">نام فنی</th><th data-i18n="thMainApp">کاربرد اصلی</th>
+<th data-i18n="thStd">استاندارد پرکاربرد</th>
+</tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<p class="mt-3" data-i18n="gradeReferenceNote" style="font-size:.82rem;color:var(--txt-inv-mute);font-family:var(--ff-mono);">اطلاعات برای انتخاب اولیه است؛ صلاحیت کاربرد و ویرایش استاندارد باید جداگانه تأیید شود.</p>
+</div>
+</section>
+<!-- ============ SPECIALTY ALLOYS ============ -->
+<section class="section" data-aos="fade-up" style="padding:70px 0;">
+<div class="wrap">
+<div class="section-head">
+<span class="eyebrow" data-i18n="grEyeSpecial">Specialty Alloys · آلیاژهای ویژه</span>
+<h2 class="mt-2" data-i18n="specSecH2">آلیاژهای ویژه</h2>
+<p class="lead" data-i18n="specSecLead">اطلاعات مرجع آلیاژها برای بررسی و انتخاب اولیه آلیاژ.</p>
+</div>
+<div class="card-grid stagger" data-aos="fade-up" id="alloyGrid"></div>
+</div>
+</section>
+<button aria-label="Back to top" class="back-to-top" id="backToTop" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"></path></svg></button>
+<div id="footer-slot"></div>
+<script defer src="js/public-api.js"></script>
+<script src="js/data.js"></script>
+<script src="js/datasets.js"></script>
+<script src="js/site.js?v=metal1"></script>
+<script src="js/motion.js"></script>
+<script>
+(function(){
+  var t = window.BEHINTECK_I18N.t, D = window.BEHINTECK;
+  var grid = document.getElementById("gradeGrid");
+
+  function ringSVG(color, pct) {
+    var R = 54, C = 2 * Math.PI * R;
+    return '<svg width="130" height="130" viewBox="0 0 130 130">' +
+      '<circle cx="65" cy="65" r="' + R + '" fill="none" stroke="rgba(174,184,194,.25)" stroke-width="9"/>' +
+      '<circle cx="65" cy="65" r="' + R + '" fill="none" stroke="' + color + '" stroke-width="9" stroke-dasharray="' + (C * pct / 100) + " " + C +
+      '" transform="rotate(-90 65 65)" stroke-linecap="round"/>' +
+      '<text x="65" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="#173454">' + pct + "%</text>" +
+      '<text x="65" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#697784">DENSITY</text></svg>';
+  }
+
+  function card(g) {
+    var utsPct = Math.min(100, Math.round((g.uts / 895) * 100));
+    return '<article class="card" style="cursor:pointer;" onclick="location.href=\'grade.html?id=' + g.id + '\'">' +
+      '<div class="card-body" style="padding:26px;gap:16px;">' +
+      '<div class="flex justify-between align-center"><h3 class="card-title">' + g.code + "</h3>" +
+      '<span class="card-index">' + g.uns + "</span></div>" +
+      '<p class="card-desc" style="font-size:.92rem;">' + g.designation + "<br><span style=\"color:var(--steel);font-family:var(--ff-mono);font-size:.8rem;\">" + g.type + "</span></p>" +
+      '<div class="flex gap-2 align-center" style="gap:18px;flex-wrap:wrap;">' +
+      '<div style="text-align:center;">' + ringSVG(g.color, utsPct) + "</div>" +
+      '<div style="display:flex;flex-direction:column;gap:8px;font-size:.85rem;">' +
+      '<div class="flex" style="gap:8px;"><span style="color:var(--steel);font-family:var(--ff-mono);font-size:.78rem;">UTS</span><b>≥ ' + g.uts + ' MPa</b></div>' +
+      '<div class="flex" style="gap:8px;"><span style="color:var(--steel);font-family:var(--ff-mono);font-size:.78rem;">YS</span><b>≥ ' + g.ys + ' MPa</b></div>' +
+      '<div class="flex" style="gap:8px;"><span style="color:var(--steel);font-family:var(--ff-mono);font-size:.78rem;">ρ</span><b>' + g.density + ' g/cm³</b></div>' +
+      "</div></div>" +
+      '<p class="card-desc" style="font-size:.85rem;border-top:1px solid var(--line);padding-top:12px;">' + g.apps_fa + "</p>" +
+      '<div class="card-foot"><span class="card-meta">' + g.stds.map(function(s){ return '<span class="chip">' + s + "</span>"; }).join("") + "</span>" +
+      '<span style="color:var(--steel);font-family:var(--ff-mono);font-size:.8rem;">' + t("viewDetail") + " →</span></div>" +
+      "</div></article>";
+  }
+
+  function render() {
+    var q = document.getElementById("fSearch").value.trim().toLowerCase();
+    var ty = document.getElementById("fType").value;
+    grid.innerHTML = "";
+    var shown = 0;
+    D.grades.forEach(function(g){
+      var ok = (!q || (g.code + " " + g.designation + " " + g.apps_en + " " + g.uns).toLowerCase().indexOf(q) >= 0)
+        && (ty === "all" || (ty === "C.P." ? g.type.indexOf("C.P.") >= 0 : g.type.indexOf("α+β") >= 0));
+      if (ok) { grid.insertAdjacentHTML("beforeend", card(g)); shown++; }
+    });
+    grid.style.display = shown ? "grid" : "none";
+    document.getElementById("noResults").style.display = shown ? "none" : "block";
+  }
+  document.getElementById("fSearch").addEventListener("input", render);
+  document.getElementById("fType").addEventListener("change", render);
+  render();
+
+  // ---- Technical grade reference; no public price ranges ----
+  (function () {
+    var body = document.querySelector("#gradeReferenceTable tbody");
+    if (!body || !D.grade_reference) return;
+    var en = window.BEHINTECK_I18N.lang() === "en";
+    var english = [
+      ["Commercially pure titanium (CP)","General components and equipment; final selection requires application-specific verification."],
+      ["High-strength commercially pure titanium","Dental components and surgical instruments; independent technical and regulatory approval required."],
+      ["Ti-6Al-4V (alpha-beta)","General components and equipment; final selection requires application-specific verification."],
+      ["Ti-0.2Pd (palladium-bearing)","Corrosion-resistant chemical and chlor-alkali equipment; verify service conditions."],
+      ["Ti-3Al-2.5V / Ti-Mo-Ni","Hydraulic tubing, bicycle frames and corrosion-resistant heat exchangers."],
+      ["Ti-6Al-4V ELI","Medical components; independent technical and regulatory approval required."]
+    ];
+    body.innerHTML = D.grade_reference.map(function (p, i) {
+      return "<tr><th scope=\"row\">" + p.grade + "</th><td>" + (en?english[i][0]:p.tech) + "</td><td>" + (en?english[i][1]:p.apps) + "</td><td><bdi>" + p.std + "</bdi></td></tr>";
+    }).join("");
+  })();
+
+  // ---- specialty alloys grid ----
+  (function () {
+    var grid = document.getElementById("alloyGrid");
+    if (!grid || !D.alloys) return;
+    grid.innerHTML = D.alloys.map(function (a) {
+      return '<article class="card mesh-card">' +
+        '<div class="card-body" style="padding:24px;gap:12px;">' +
+        '<div class="flex justify-between align-center"><h3 class="card-title">' + a.name +
+        '</h3><span class="card-index">' + (a.uns || "—") + "</span></div>" +
+        '<p class="card-desc" style="font-size:.9rem;">' + (a.designation || a.family) +
+        '<br><span style="color:var(--steel);font-family:var(--ff-mono);font-size:.78rem;">' +
+        (a.family || "") + "</span></p>" +
+        '<p class="card-desc" style="font-size:.85rem;">' + a.characteristics + "</p>" +
+        '<div class="card-foot"><span class="card-meta">' +
+        '<span class="chip">' + (a.fa || a.name) + "</span></span></div>" +
+        "</div></article>";
+    }).join("");
+  })();
+})();
+</script>
+<script defer="True" src="js/catalog-tools.js?v=lab2"></script></body>
+</html>
