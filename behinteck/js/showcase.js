@@ -78,8 +78,11 @@
       scenes.forEach(function (scene, k) {
         var active = k === current;
         scene.setAttribute("data-active", String(active));
-        scene.setAttribute("aria-hidden", String(!active));
-        scene.setAttribute("tabindex", active ? "0" : "-1");
+        scene.removeAttribute("aria-hidden");
+        scene.removeAttribute("tabindex");
+        // inert removes inactive scenes from keyboard focus and the a11y tree
+        if (active) scene.removeAttribute("inert");
+        else scene.setAttribute("inert", "");
       });
       if (counterNum) counterNum.textContent = String(current + 1).padStart(2, "0");
       restartProgress();
@@ -138,13 +141,13 @@
       if (reduce.matches) {
         if (timer) timer.pause();
         slides.classList.add("is-static");
-        scenes.forEach(function (scene) { scene.setAttribute("data-active", "true"); scene.setAttribute("aria-hidden", "false"); scene.setAttribute("tabindex", "0"); });
+        scenes.forEach(function (scene) { scene.setAttribute("data-active", "true"); scene.removeAttribute("aria-hidden"); scene.removeAttribute("tabindex"); scene.removeAttribute("inert"); });
         if (progress) progress.style.display = "none";
         var hud = stage.querySelector(".ind-cine-hud");
         if (hud) hud.style.display = "none";
       } else {
         slides.classList.remove("is-static");
-        scenes.forEach(function (scene) { scene.removeAttribute("tabindex"); });
+        scenes.forEach(function (scene) { scene.removeAttribute("tabindex"); scene.removeAttribute("inert"); });
         if (progress) progress.style.display = "";
         var hud2 = stage.querySelector(".ind-cine-hud");
         if (hud2) hud2.style.display = "";
