@@ -174,7 +174,7 @@
     "dockForging": "آهنگری‌شده",
     "dockTubesheet": "صفحه لوله",
     "atlasKicker": "تیتانیوم در صنایع",
-    "appStackHint": "کارت بالایی را بکشید تا کنار برود",
+    "appStackHint": "کارت‌ها را با دکمه‌ها و نشانگرها مرور کنید",
     "appStackReset": "بازنشانی استک",
 
     "intellEyebrow": "هوش فنی",
@@ -902,7 +902,7 @@
     "dockForging": "Forging",
     "dockTubesheet": "Tubesheet",
     "atlasKicker": "TITANIUM IN INDUSTRY",
-    "appStackHint": "Drag the top card to peel it away",
+    "appStackHint": "Browse with arrows and dots",
     "appStackReset": "Reset stack",
 
     "intellEyebrow": "Technical Intelligence",
