@@ -64,7 +64,7 @@ Interactive applications viewer + industry player (3D).
   than derived from data — preserve, do not silently extend here.
 
 **Broken links / retired imagery:** hero uses a single scene render
-(images/hero/scene-wide.webp) — consistent; no retired imagery remains. The
+(images/hero/scene-premium.webp) — consistent; no retired imagery remains in the UI. The legacy render script (scripts/render-hero-images.cjs) still regenerates scene-wide.webp for the live-scene harness; that artifact is not referenced by the site. The
 24 × JSON keys for retired hero text (tiTitle/tiProducts/tiScroll/tiSkip) are
 no-ops and remain for back-compat.
 

@@ -136,20 +136,47 @@
     }
     updateArrows();
 
-    /* ---------- subtle parallax on scroll ---------- */
-    if (!reduced) {
-      var targetMedia = 0, targetCopy = 0, curMedia = 0, curCopy = 0, queued = false, rafIdle = 0;
-      function tick() {
-        curMedia += (targetMedia - curMedia) * 0.12;
-        curCopy += (targetCopy - curCopy) * 0.12;
-        var mediaEl = stage.querySelector(".hero-media");
-        var copyEl = stage.querySelector(".ti-copy");
-        if (mediaEl) mediaEl.style.transform = "translate3d(0," + (-curMedia).toFixed(2) + "px,0)";
-        if (copyEl) copyEl.style.transform = "translate3d(0," + (-curCopy).toFixed(2) + "px,0)";
-        var live = Math.abs(curMedia - targetMedia) > 0.15 || Math.abs(curCopy - targetCopy) > 0.15;
-        if (live) rafIdle = requestAnimationFrame(tick);
-        else rafIdle = 0;
+    /* ---------- 3D tilt + scroll parallax (one rAF loop, pointer-fine, non-reduced) ---------- */
+    var mediaEl = stage.querySelector(".hero-media");
+    var copyEl = stage.querySelector(".ti-copy");
+    var finePointer = window.matchMedia("(pointer: fine)").matches && !reduced;
+    var tiltTarget = { rx: 0, ry: 0 }, tiltCur = { rx: 0, ry: 0 };
+    var targetMedia = 0, targetCopy = 0, curMedia = 0, curCopy = 0;
+    var queued = false, rafIdle = 0;
+
+    function tick() {
+      tiltCur.rx += (tiltTarget.rx - tiltCur.rx) * 0.09;
+      tiltCur.ry += (tiltTarget.ry - tiltCur.ry) * 0.09;
+      curMedia += (targetMedia - curMedia) * 0.12;
+      curCopy += (targetCopy - curCopy) * 0.12;
+      if (mediaEl) {
+        mediaEl.style.transform = "perspective(1100px) rotateX(" + tiltCur.rx.toFixed(3) + "deg) rotateY(" + tiltCur.ry.toFixed(3) + "deg) translate3d(0," + (-curMedia).toFixed(2) + "px,0)";
       }
+      if (copyEl) copyEl.style.transform = "translate3d(0," + (-curCopy).toFixed(2) + "px,0)";
+      var live = Math.abs(tiltTarget.rx - tiltCur.rx) > 0.02 || Math.abs(tiltTarget.ry - tiltCur.ry) > 0.02 || Math.abs(curMedia - targetMedia) > 0.15 || Math.abs(curCopy - targetCopy) > 0.15;
+      if (live) rafIdle = requestAnimationFrame(tick);
+      else rafIdle = 0;
+    }
+    function ensureTick() {
+      if (!rafIdle) rafIdle = requestAnimationFrame(tick);
+    }
+
+    if (finePointer && mediaEl) {
+      stage.addEventListener("pointermove", function (e) {
+        var r = mediaEl.getBoundingClientRect();
+        if (!r.width) return;
+        var px = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+        var py = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+        tiltTarget.ry = Math.max(-1, Math.min(1, px)) * 5.2;
+        tiltTarget.rx = Math.max(-1, Math.min(1, py)) * -4.2;
+        ensureTick();
+      }, { passive: true });
+      stage.addEventListener("pointerleave", function () {
+        tiltTarget.rx = 0; tiltTarget.ry = 0;
+        ensureTick();
+      }, { passive: true });
+    }
+    if (!reduced) {
       function onScroll() {
         if (queued) return;
         queued = true;
@@ -159,7 +186,7 @@
           var p = Math.min(1, window.scrollY / max);
           targetMedia = p * 46;
           targetCopy = p * 18;
-          if (!rafIdle) rafIdle = requestAnimationFrame(tick);
+          ensureTick();
         });
       }
       window.addEventListener("scroll", onScroll, { passive: true });
