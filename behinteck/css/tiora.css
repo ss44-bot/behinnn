@@ -1,0 +1,306 @@
+/* ==========================================================================
+   TIORA — Industrial Material Intelligence layer
+   Brushed aluminum · ice-blue glass · precision grid
+   New design system for the next-generation homepage.
+   Scoped under .tiora-* so existing pages keep their existing look.
+   ========================================================================== */
+
+:root {
+  --ice-50: #f6fafd;
+  --ice-100: #eaf2fa;
+  --ice-200: #d7e4f2;
+  --ice-300: #b7cde2;
+  --glass: rgba(255, 255, 255, .66);
+  --glass-2: rgba(255, 255, 255, .48);
+  --hairline: rgba(24, 54, 86, .12);
+  --hairline-strong: rgba(24, 54, 86, .2);
+  --brushed: linear-gradient(112deg, #fdfdfe 0%, #eef3f9 26%, #d8e2ee 49%, #f4f8fc 74%, #e3ebf5 100%);
+  --steel: #3d5673;
+  --navy-900: #0a1b31;
+  --navy-700: #14294a;
+  --title: #122740;
+}
+
+/* ---------- shared ---------- */
+.tiora-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 700 10.5px/1.4 var(--ff-mono); letter-spacing: .18em; text-transform: uppercase;
+  color: #2f5f8a; padding: 7px 13px; border-radius: 100px;
+  border: 1px solid rgba(58, 110, 160, .28); background: rgba(87, 199, 255, .08);
+  white-space: nowrap;
+}
+.tiora-section-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 34px; max-width: 60ch; }
+.tiora-section-head h2 { font: 800 clamp(1.7rem, 2.9vw, 2.4rem)/1.16 var(--ff-fa); color: var(--title); margin: 0; letter-spacing: -.015em; text-wrap: balance; }
+.tiora-section-head p { font: 500 15px/1.75 var(--ff-fa); color: #4d627c; margin: 0; }
+
+/* ---------- marquee standards strip ---------- */
+.tiora-std-strip {
+  position: relative; overflow: hidden; border-block: 1px solid var(--hairline);
+  background: linear-gradient(180deg, #fafdff 0%, #eef4fa 100%);
+  padding: 16px 0;
+}
+.tiora-std-strip::before, .tiora-std-strip::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 92px; z-index: 2; pointer-events: none;
+}
+.tiora-std-strip::before { right: 0; background: linear-gradient(270deg, #fafdff 18%, rgba(250,253,255,0)); }
+.tiora-std-strip::after { left: 0; background: linear-gradient(90deg, #fafdff 18%, rgba(250,253,255,0)); }
+[dir="ltr"] .tiora-std-strip::before { background: linear-gradient(90deg, #fafdff 18%, rgba(250,253,255,0)); }
+[dir="ltr"] .tiora-std-strip::after { background: linear-gradient(270deg, #fafdff 18%, rgba(250,253,255,0)); }
+@keyframes tiora-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- entry paths ---------- */
+.tiora-paths { position: relative; }
+.tiora-paths-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tiora-path {
+  position: relative; display: flex; flex-direction: column; gap: 14px; overflow: hidden;
+  border: 1px solid var(--hairline); border-radius: 22px; padding: 26px 24px;
+  background: var(--brushed);
+  box-shadow: 0 14px 36px -22px rgba(18, 41, 71, .4), inset 0 1px 0 #ffffff;
+  text-decoration: none; color: inherit;
+  transition: transform .34s ease, box-shadow .34s ease, border-color .34s ease;
+}
+.tiora-path:hover { transform: translateY(-5px); border-color: rgba(39, 127, 193, .45); box-shadow: 0 28px 52px -22px rgba(18, 41, 71, .45), inset 0 1px 0 #ffffff; }
+.tiora-path-icon {
+  width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+  color: var(--navy-700); background: rgba(255, 255, 255, .78);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+.tiora-path h3 { font: 800 19px/1.2 var(--ff-fa); color: var(--title); margin: 0; letter-spacing: -.01em; }
+.tiora-path p { font: 500 12.5px/1.7 var(--ff-en); color: var(--steel); margin: 0; }
+.tiora-path-cta {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: auto;
+  font: 700 10.5px/1 var(--ff-mono); letter-spacing: .16em; text-transform: uppercase; color: #1a4e7e;
+}
+.tiora-path:hover .tiora-path-cta svg { transform: translateX(-4px); }
+[dir="ltr"] .tiora-path:hover .tiora-path-cta svg { transform: translateX(4px); }
+.tiora-path-cta svg { width: 14px; height: 14px; transition: transform .3s ease; }
+.tiora-path::after {
+  content: ""; position: absolute; top: -40%; right: -60%; width: 60%; height: 180%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .5) 46%, transparent 60%);
+  transform: rotate(-18deg); opacity: 0; transition: opacity .4s ease, transform .9s ease;
+  pointer-events: none;
+}
+.tiora-path:hover::after { opacity: 1; transform: rotate(-18deg) translateX(-90%); }
+
+/* ---------- resources ---------- */
+.tiora-resources { padding-block: 8px 60px; }
+.tiora-resource-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tiora-resource {
+  position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 148px;
+  padding: 22px 20px; border-radius: 20px; text-decoration: none; color: inherit;
+  background: linear-gradient(168deg, #ffffff 0%, #f4f8fc 100%);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 12px 30px -20px rgba(18, 41, 71, .45);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.tiora-resource:hover { transform: translateY(-4px); border-color: rgba(39, 127, 193, .42); box-shadow: 0 24px 46px -22px rgba(18, 41, 71, .45); }
+.tiora-resource .ro-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: #1d6594; background: linear-gradient(152deg, #e7f1fb, #d2e4f5); border: 1px solid rgba(39, 127, 193, .28); box-shadow: inset 0 1px 0 #ffffff; }
+.tiora-resource h3 { font: 800 14.5px/1.35 var(--ff-fa); color: var(--title); margin: 0; }
+.tiora-resource p { font: 500 12px/1.6 var(--ff-en); color: var(--steel); margin: 0; }
+.tiora-resource .ro-link { margin-top: auto; font: 700 10px/1 var(--ff-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent-deep); }
+
+/* ---------- mega menu ---------- */
+.tiora-mega {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+  width: max(560px, 100vw - 68px); max-width: 1080px;
+  padding: 28px 30px; border-radius: 24px;
+  background: linear-gradient(168deg, rgba(255, 255, 255, .96) 0%, rgba(243, 248, 253, .94) 100%);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 34px 60px -30px rgba(4, 14, 28, .55), inset 0 1px 0 #ffffff;
+  backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+.tiora-mega-head { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--hairline); padding-bottom: 16px; }
+.tiora-mega-head h3 { font: 800 19px/1.25 var(--ff-fa); color: var(--title); margin: 0; }
+.tiora-mega-head p { font: 500 12.5px/1.6 var(--ff-en); color: var(--steel); margin: 6px 0 0; }
+.tiora-mega-cta { display: inline-flex; align-items: center; gap: 8px; flex: none; font: 700 12px/1 var(--ff-en); text-decoration: none; color: #06223a; background: linear-gradient(112deg, #57c7ff, #2f92d6); padding: 12px 18px; border-radius: 100px; box-shadow: 0 8px 20px -8px rgba(39, 150, 235, .6); transition: transform .26s ease; }
+.tiora-mega-cta:hover { transform: translateY(-2px); }
+.tiora-mega-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tiora-mega-item { display: flex; flex-direction: column; gap: 7px; padding: 13px 12px; border-radius: 14px; border: 1px solid transparent; text-decoration: none; color: inherit; transition: background .24s ease, border-color .24s ease, transform .24s ease; }
+.tiora-mega-item:hover { background: rgba(87, 199, 255, .09); border-color: rgba(39, 127, 193, .32); transform: translateY(-2px); }
+.tiora-mega-item .ti-id { font: 800 9.5px/1 var(--ff-mono); letter-spacing: .16em; color: #2f5f8a; }
+.tiora-mega-item .ti-name { font: 800 13px/1.3 var(--ff-fa); color: var(--title); }
+.tiora-mega-item .ti-count { font: 600 10.5px/1.4 var(--ff-en); color: var(--steel); }
+
+/* ---------- families page ---------- */
+.tiora-families { padding: 28px 0 90px; }
+.tiora-family-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; overflow: hidden;
+  border: 1px solid var(--hairline); border-radius: 26px; background: linear-gradient(170deg, #ffffff 0%, #f3f7fc 96%);
+  box-shadow: 0 22px 48px -26px rgba(18, 41, 71, .4);
+  text-decoration: none; color: inherit; transition: transform .34s ease, box-shadow .34s ease, border-color .34s ease;
+}
+.tiora-family-card:hover { transform: translateY(-5px); border-color: rgba(39, 127, 193, .42); box-shadow: 0 34px 60px -26px rgba(18, 41, 71, .48); }
+.tiora-family-media img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 45%; transition: transform 1.2s cubic-bezier(.2, .65, .2, 1); }
+.tiora-family-card:hover .tiora-family-media img { transform: scale(1.06); }
+.tiora-family-body { display: flex; flex-direction: column; gap: 12px; padding: 26px 24px; }
+.tiora-family-tag { display: inline-flex; align-items: center; gap: 8px; font: 800 9.5px/1 var(--ff-mono); letter-spacing: .2em; color: var(--accent-deep); }
+.tiora-family-tag::before { content: ""; width: 22px; height: 1.6px; background: linear-gradient(90deg, #57c7ff, #2f92d6); }
+.tiora-family-title { font: 800 clamp(1.35rem, 1.9vw, 1.7rem)/1.24 var(--ff-fa); color: var(--title); margin: 0; letter-spacing: -.015em; }
+.tiora-family-leads { font: 500 13px/1.7 var(--ff-en); color: var(--steel); margin: 0; }
+.tiora-family-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 2px; }
+.tiora-family-fact { padding: 10px 12px; border-radius: 12px; background: rgba(87, 199, 255, .07); border: 1px solid rgba(39, 127, 193, .16); }
+.tiora-family-fact b { display: block; font: 800 15px/1.2 var(--ff-mono); color: #134171; letter-spacing: .02em; }
+.tiora-family-fact span { font: 600 9.5px/1.5 var(--ff-mono); letter-spacing: .12em; color: var(--steel); text-transform: uppercase; }
+.tiora-family-stds { display: flex; flex-wrap: wrap; gap: 6px; }
+.tiora-family-stds span { font: 700 10.5px/1 var(--ff-mono); letter-spacing: .05em; color: #21496f; padding: 5px 9px; border-radius: 8px; background: #fff; border: 1px solid var(--hairline); }
+.tiora-family-more { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; font: 700 10.5px/1 var(--ff-mono); letter-spacing: .16em; text-transform: uppercase; color: #1a4e7e; }
+.tiora-family-more svg { width: 14px; height: 14px; transition: transform .3s ease; }
+.tiora-family-card:hover .tiora-family-more svg { transform: translateX(4px); }
+[dir="rtl"] .tiora-family-card:hover .tiora-family-more svg { transform: translateX(-4px); }
+
+/* responsive */
+@media (max-width: 1020px) {
+  .tiora-paths-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiora-resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiora-mega { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .tiora-paths-grid { grid-template-columns: 1fr; }
+  .tiora-resource-grid { grid-template-columns: 1fr; }
+  .tiora-mega { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 22px 18px; }
+  .tiora-mega-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiora-family-card { grid-template-columns: 1fr; }
+  .tiora-family-media img { aspect-ratio: 16 / 9; }
+  .tiora-family-facts { grid-template-columns: 1fr; }
+}
+
+/* ---------- families page ---------- */
+.tiora-families-page .page-head {
+  background: linear-gradient(160deg, #f6fafd 0%, #e9f1f9 62%, #dfeaf6 100%);
+}
+.tiora-families-page .page-head h1,
+.tiora-families-page .tiora-families-title {
+  font: 800 clamp(1.8rem, 3.4vw, 2.7rem)/1.15 var(--ff-fa);
+  color: var(--title); letter-spacing: -.02em; margin: 18px 0 0;
+}
+.tiora-families-page .page-head .lead { max-width: 62ch; }
+.tiora-family-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+.tiora-family-stats .tiora-family-fact b { font-size: 24px; }
+.family-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.tiora-family-active { border-color: rgba(39, 127, 193, .6) !important; box-shadow: 0 34px 60px -24px rgba(18, 41, 71, .55), 0 0 0 3px rgba(87, 199, 255, .28) !important; }
+.tiora-family-cta-wrap { display: flex; align-items: center; gap: 14px; margin-top: 30px; }
+.tiora-families-page .family-grid .tiora-family-card { grid-template-columns: minmax(0, 1fr); }
+.tiora-families-page .tiora-family-media img { aspect-ratio: 16 / 9; }
+@media (max-width: 760px) {
+  .family-grid { grid-template-columns: 1fr; }
+  .tiora-family-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiora-families-page .tiora-family-stats .tiora-family-fact b { font-size: 20px; }
+}
+
+/* ---------- header mega-menu (family grid) ---------- */
+#mainNav .nav-families > .caret { display: none; }
+#mainNav .nav-families .families-drop {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0; right: auto;
+  width: min(620px, calc(100vw - 48px));
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+  border-radius: 18px;
+  border: 1px solid var(--hairline-strong);
+  background: linear-gradient(166deg, rgba(255,255,255,.97) 0%, rgba(243,248,253,.95) 100%);
+  box-shadow: 0 26px 58px -22px rgba(10, 31, 56, .5);
+  padding: 16px;
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  z-index: 40;
+}
+#mainNav .nav-families:hover .families-drop,
+#mainNav .nav-families:focus-within .families-drop {
+  opacity: 1; visibility: visible; transform: translateY(0);
+}
+.families-drop-inner { display: flex; flex-direction: column; gap: 10px; }
+.families-drop-title { font: 800 11px/1.5 var(--ff-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--steel); margin: 0 0 2px; padding-inline: 4px; }
+.families-drop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.families-drop-grid a {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
+  padding: 10px 11px; border-radius: 12px; text-decoration: none; color: inherit;
+  border: 1px solid transparent;
+  transition: background .22s ease, border-color .22s ease, transform .22s ease;
+}
+.families-drop-grid a:hover, .families-drop-grid a:focus-visible { background: rgba(87, 199, 255, .1); border-color: rgba(39, 127, 193, .3); transform: translateY(-1px); }
+.families-drop-grid a .fam-tag { font: 800 8.5px/1 var(--ff-mono); letter-spacing: .14em; color: #20507e; padding: 4px 6px; border-radius: 6px; background: #0b2543; color: #cfeeff; }
+.families-drop-grid a .fam-name { font: 700 13px/1.4 var(--ff-fa); color: var(--title); }
+.families-drop-grid a .fam-count { font: 800 11px/1 var(--ff-mono); color: var(--steel); min-width: 22px; text-align: center; padding: 4px 6px; border-radius: 8px; background: #eaf1f8; }
+@media (max-width: 1180px) {
+  #mainNav .nav-families .families-drop { position: static; opacity: 1; visibility: visible; transform: none; width: 100%; border: 0; box-shadow: none; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 4px 10px 10px; }
+  .families-drop-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- homepage TIORA sections ---------- */
+.tiora-std-strip { background: linear-gradient(180deg, #f8fbfe 0%, #eef4fa 100%); }
+.tiora-std-strip:hover .tiora-std-track, .tiora-std-strip:focus-within .tiora-std-track { animation-play-state: paused; }
+.tiora-std-track { display: flex; gap: 46px; width: max-content; animation: tiora-marquee 38s linear infinite; will-change: transform; }
+.tiora-std-item { display: inline-flex; align-items: center; gap: 10px; font: 800 13px/1 var(--ff-mono); letter-spacing: .08em; color: #24466b; white-space: nowrap; }
+.tiora-std-item svg { width: 13px; height: 13px; color: var(--accent-blue); flex: none; }
+.tiora-std-dot { width: 5px; height: 5px; border-radius: 50%; background: #b7cde2; flex: none; align-self: center; }
+@media (prefers-reduced-motion: reduce) { .tiora-std-track { animation: none !important; } }
+
+.tiora-families-intro { padding-block: 76px 60px; }
+.tiora-family-intro-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tiora-mini-family {
+  display: flex; flex-direction: column; gap: 0; overflow: hidden; text-decoration: none; color: inherit;
+  border: 1px solid var(--hairline); border-radius: 18px; background: #ffffff;
+  box-shadow: 0 14px 30px -20px rgba(18, 41, 71, .4);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.tiora-mini-family:hover { transform: translateY(-4px); border-color: rgba(39, 127, 193, .45); box-shadow: 0 26px 44px -20px rgba(18, 41, 71, .45); }
+.tiora-mini-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
+.tiora-mini-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: transform .9s cubic-bezier(.2,.65,.2,1); }
+.tiora-mini-family:hover .tiora-mini-media img { transform: scale(1.07); }
+.tiora-mini-body { display: flex; flex-direction: column; gap: 5px; padding: 13px 14px 15px; }
+.tiora-mini-tag { font: 800 8.5px/1 var(--ff-mono); letter-spacing: .18em; color: #1a4e7e; }
+.tiora-mini-name { font: 800 14px/1.35 var(--ff-fa); color: var(--title); }
+.tiora-mini-meta { font: 600 10px/1.5 var(--ff-mono); letter-spacing: .06em; color: var(--steel); }
+.tiora-family-intro-cta { margin-top: 22px; }
+
+.tiora-paths-section { padding-block: 70px; background: linear-gradient(178deg, #f6fafd 0%, #edf3fa 70%, #e9f1f9 100%); border-block: 1px solid var(--hairline); }
+.tiora-resources-section { padding-block: 74px 80px; }
+
+@media (max-width: 1100px) { .tiora-family-intro-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .tiora-family-intro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .tiora-family-intro-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1181px) {
+  .tiora-families-intro { padding-block: 56px 44px; }
+  .tiora-paths-section { padding-block: 48px; }
+  .tiora-resources-section { padding-block: 52px 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tiora-mini-family, .tiora-path, .tiora-resource { transition: none !important; transform: none !important; }
+}
+
+/* ---------- category detail intro ---------- */
+.tiora-cat-intro { display: block; }
+.tiora-cat-intro-inner {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 26px 26px 22px; margin-bottom: 18px;
+  border: 1px solid var(--hairline); border-radius: 20px;
+  background: linear-gradient(168deg, #ffffff 0%, #f2f7fc 100%);
+  box-shadow: 0 16px 38px -24px rgba(18, 41, 71, .42), inset 0 1px 0 #ffffff;
+}
+.tiora-cat-intro-inner h2 { font: 800 clamp(1.35rem, 1.9vw, 1.7rem)/1.2 var(--ff-fa); color: var(--title); margin: 0; letter-spacing: -.015em; }
+.tiora-cat-intro-inner > p { font: 500 13.5px/1.7 var(--ff-en); color: var(--steel); margin: 0; }
+.tiora-cat-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.tiora-cat-fact { padding: 10px 12px; border-radius: 12px; background: rgba(87, 199, 255, .06); border: 1px solid rgba(39, 127, 193, .15); }
+.tiora-cat-fact b { display: block; font: 800 15px/1.35 var(--ff-mono); color: #134171; letter-spacing: .02em; }
+.tiora-cat-fact span { font: 600 9.5px/1.5 var(--ff-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--steel); }
+.tiora-cat-stds { display: flex; flex-wrap: wrap; gap: 6px; }
+.tiora-cat-stds span { font: 700 10.5px/1 var(--ff-mono); letter-spacing: .05em; color: #21496f; padding: 5px 9px; border-radius: 8px; background: #fff; border: 1px solid var(--hairline); }
+@media (max-width: 860px) {
+  .tiora-cat-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- product detail family link ---------- */
+.tiora-family-link {
+  display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+  font: 700 10px/1.5 var(--ff-mono); letter-spacing: .14em; text-transform: uppercase;
+  color: #1a4e7e; background: rgba(87, 199, 255, .1); border: 1px solid rgba(39, 127, 193, .24);
+  padding: 7px 12px; border-radius: 100px; text-decoration: none; margin-bottom: 14px;
+  transition: background .24s ease, transform .24s ease;
+}
+.tiora-family-link:hover { background: rgba(87, 199, 255, .2); transform: translateY(-1px); }
+.tiora-family-link svg { width: 12px; height: 12px; }

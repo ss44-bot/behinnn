@@ -134,6 +134,38 @@
     })
   )
     category.value = initial;
+  function introBar(c) {
+    var bar = document.getElementById("familyIntroBar");
+    if (!bar) return;
+    var family = c === "all" ? null : D.families.find(function (f) { return f.name === c; });
+    var prods = c === "all" ? D.products.slice() : (family
+      ? family.products.map(function (id) { return D.products.find(function (p) { return p.id === id; }); }).filter(Boolean)
+      : D.products.filter(function (p) { return p.legacy_cat === c || p.cat === c; }));
+    var standards = new Set();
+    prods.forEach(function (p) {
+      var s = (D.standards || []).find(function (st) { return (st.products || []).indexOf(p.id) >= 0; });
+      if (s) standards.add(s.code);
+    });
+    var grades = new Set();
+    prods.forEach(function (p) { (p.grades || []).forEach(function (g) { grades.add(g); }); });
+    var dims = prods.map(function (p) { return p.dims; }).filter(Boolean);
+    var name = family ? (fa ? family.fa : family.name) : (fa ? "همهٔ محصولات" : "All products");
+    var tag = family ? family.tag : (fa ? "نمای کلی" : "Catalog overview");
+    var sub = fa ? "نمای کلی خانوادهٔ محصولات" : "Product family overview";
+    bar.innerHTML =
+      '<div class="tiora-cat-intro-inner">' +
+      '<span class="tiora-chip">' + esc(tag) + "</span>" +
+      "<h2>" + esc(name) + "</h2>" +
+      '<p>' + esc(sub) + " · " + esc(fa ? "محصولات" : "products") + ": " + prods.length + "</p>" +
+      '<div class="tiora-cat-facts">' +
+        '<div class="tiora-cat-fact"><b>' + prods.length + '</b><span>' + esc(fa ? "محصول" : "Products") + "</span></div>" +
+        '<div class="tiora-cat-fact"><b>' + grades.size + '</b><span>' + esc(fa ? "گرید مرجع" : "Reference grades") + "</span></div>" +
+        '<div class="tiora-cat-fact"><b>' + standards.size + '</b><span>' + esc(fa ? "استاندارد مرجع" : "Reference standards") + "</span></div>" +
+        (dims.length ? '<div class="tiora-cat-fact"><b>' + esc(dims.slice(0, 2).join(" · ")) + '</b><span>' + esc(fa ? "بازهٔ سایز" : "Size range") + "</span></div>" : "") +
+      "</div>" +
+      (standards.size ? '<div class="tiora-cat-stds">' + Array.from(standards).map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("") + "</div>" : "") +
+      "</div>";
+  }
   var text = {
     diameter: ["قطر", "Diameter"],
     length: ["طول", "Length"],
@@ -318,6 +350,7 @@
       " / " +
       D.products.length +
       t("resultsSuffix");
+    introBar(c);
     document.getElementById("noResults").style.display = list.length
       ? "none"
       : "block";
