@@ -1,3 +1,24 @@
+/* Scrolled state: thin glass bar with a silver border beneath the pill. */
+html[data-theme="light"] .site-header {
+  transition: background .4s ease, box-shadow .4s ease, border-color .4s ease;
+}
+html[data-theme="light"] .site-header.scrolled {
+  background: rgba(250, 251, 253, .86);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border-bottom: 1px solid #b9c8d9;
+  box-shadow: 0 10px 34px -12px rgba(23, 52, 84, .32);
+}
+html[data-theme="light"] .site-header.scrolled .header-inner {
+  background: linear-gradient(110deg, rgba(252, 253, 255, .96), rgba(255, 255, 255, .98));
+  border-color: #cdd8e6;
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 30px -14px rgba(23, 52, 84, .45);
+}
+/* Keep the header's initial (floating, transparent) state airy. */
+html[data-theme="light"] .site-header:not(.scrolled).ti-in {
+  background: transparent;
+}
+
 /* Floating navigation. Preserve the sticky header's full layout height. */
 @media screen {
   html[data-theme="light"] .site-header {
@@ -59,7 +80,7 @@
   .site-header .brand-name span { color: #2363a9; }
   html[data-theme="light"] .site-header .brand-sub {
     color: #495f77;
-    font: 500 11px/1.35 var(--ff-en);
+    font: 700 11px/1.35 var(--ff-en);
     text-transform: none;
     letter-spacing: 0;
   }
@@ -229,4 +250,91 @@
   .site-header .quote-arrow svg,.site-header .lang-toggle svg { transition: transform .3s ease; }
   .site-header .btn-rfq:hover .quote-arrow svg { transform: rotate(45deg); }
   .site-header .lang-toggle:hover svg { transform: rotate(25deg); }
+}
+
+/* ============ MEGA MENU MOTION (motion.dev reference: sliding indicator,
+   spring-driven dropdown, staggered column reveals) ============ */
+@media screen and (min-width: 1181px) {
+  .site-header .main-nav.highlighted::before {
+    transition: transform .46s cubic-bezier(.22, 1.18, .32, 1),
+                width .46s cubic-bezier(.22, 1.18, .32, 1),
+                opacity .18s ease;
+  }
+  #mainNav .nav-drop {
+    min-width: 0;
+    width: max-content;
+    max-width: min(520px, calc(100vw - 96px));
+    padding: 12px;
+    gap: 2px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .965);
+    backdrop-filter: blur(18px) saturate(1.15);
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+    border: 1px solid var(--edge);
+    box-shadow: 0 26px 60px -20px #0b31584a, inset 0 0 0 1px rgba(23, 52, 84, .05);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(.95);
+    transform-origin: top left;
+    transition: opacity .22s ease,
+                transform .4s cubic-bezier(.22, 1.22, .36, 1),
+                visibility .22s;
+  }
+  #mainNav .nav-drop::before {
+    content: ""; position: absolute; inset: -12px 0 auto; height: 12px;
+  }
+  #mainNav .nav-item:is(:hover, :focus-within, [open]) > .nav-drop {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  #mainNav .nav-drop a {
+    --stagger: calc(var(--i, 0) * 42ms);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 42px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 0;
+    background: transparent;
+    color: #24354a;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(7px) scale(.96);
+    transition: opacity .26s ease var(--stagger),
+                transform .36s cubic-bezier(.22, 1.15, .36, 1) var(--stagger),
+                background-color .16s ease, color .16s ease;
+  }
+  #mainNav .nav-item:is(:hover, :focus-within, [open]) > .nav-drop a {
+    opacity: 1;
+    transform: none;
+  }
+  #mainNav .nav-drop a:is(:hover, :focus-visible) { background: #e8f1fd; color: #0c4b96; }
+  #mainNav .nav-drop a.active { background: #e9f2fe; color: #0e4b98; }
+  #mainNav .nav-item:last-child .nav-drop { inset-inline: auto 0; }
+  #mainNav:has(.nav-item:hover) > .nav-item:not(:hover):not(:focus-within) .nav-drop {
+    visibility: hidden; opacity: 0; transition-delay: 0ms;
+  }
+  #mainNav:has(.nav-item:focus-within) > .nav-item:not(:focus-within):not(:hover) .nav-drop {
+    visibility: hidden; opacity: 0; transition-delay: 0ms;
+  }
+}
+@media screen and (max-width: 1180px) {
+  /* mobile menu: dropdown children stay static (no spring cascade) */
+  #mainNav .nav-drop { transform: none; }
+  #mainNav .nav-drop a { opacity: 1; transform: none; transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .main-nav.highlighted::before,
+  #mainNav .nav-drop,
+  #mainNav .nav-drop a {
+    transition: none !important;
+  }
+  #mainNav .nav-drop a { opacity: 1 !important; transform: none !important; }
 }

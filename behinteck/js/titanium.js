@@ -1,167 +1,175 @@
-const stage = document.querySelector('.ti-stage');
-const pin = stage.querySelector('.ti-pin');
-const host = stage.querySelector('.ti-object');
-const poster = host.querySelector('img');
-const caption = stage.querySelector('.ti-caption');
-const nav = stage.querySelector('.ti-nav');
-const steps = stage.querySelector('.ti-steps');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const products = [
-  ['شمش','Ingot','M2 9l5-4 13 2 2 8-5 4-15-3z M2 9l14 3 4-5 M16 12l1 7',
-    [['INGOT-001','شمش تیتانیوم','Titanium ingot']]],
-  ['میلگرد','Bars','M4 13l10-9c4-3 9 2 6 6L10 20 M4 13a4.6 4.6 0 1 0 6 7 4.6 4.6 0 1 0-6-7',
-    [['BAR-001','میلگرد صیقلی','Polished bars']]],
-  ['ورق','Sheet','M2 8l12-5 8 4-12 6z M2 12l8 5 12-6 M2 16l8 5 12-6',
-    [['SHEET-001','ورق','Sheet'],['PLATE-001','پلیت','Plate']]],
-  ['لوله','Tube','M4 13l10-9c4-3 9 2 6 6L10 20 M4 13a4.6 4.6 0 1 0 6 7 4.6 4.6 0 1 0-6-7 M5 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
-    [['PIPE-001','لوله','Pipe'],['TUBE-001','تیوب','Tube']]],
-  ['سیم','Wire','M5 6a7 2.5 0 1 0 14 0 7 2.5 0 1 0-14 0 M7 8v9 M17 8v9 M7 11q5 2 10 0 M7 14q5 2 10 0 M5 18q7 5 14 0',
-    [['WIRE-001','سیم تیتانیومی','Titanium wire']]],
-  ['فورج','Forged','M2 10a10 5 0 1 0 20 0 10 5 0 1 0-20 0 M2 10v5a10 5 0 0 0 20 0v-5 M7 10a5 2 0 1 0 10 0 5 2 0 1 0-10 0',
-    [['FORG-001','رینگ','Ring'],['FORG-002','دیسک فورج','Forged disc']]]
-];
-const last = products.length - 1;
-const clamp = (x, max) => Math.min(max, Math.max(0,x));
-let draw, selected = -1, progress = 0, target = 0, visible = true;
-let frame = 0, start = 0, distance = 0, yaw = 0, pitch = 0, light = 0;
-let drag = null, turn = 0, settleTimer, previousFrame, introEnd = 0;
+/* ==========================================================================
+   BEHINTECH — hero stage
+   Cinematic entrance choreography · quick-access dock · header scroll state
+   · subtle parallax. Lightweight, static-image based by design.
+   Reduced motion: static poster, no motion.
+   ========================================================================== */
+(function () {
+  "use strict";
 
-function show(index){
-  if(index === selected) return;
-  selected = index;
-  const lang = document.documentElement.lang === 'fa' ? 1 : 2;
-  const names = products[index][3];
-  poster.alt = names.map(item=>item[lang]).join(' / ');
-  if(!draw) poster.src = index ? 'images/ti-form-'+index+'.webp' : 'images/ti-render.png?v=journey1';
-  caption.replaceChildren();
-  const counter = document.createElement('span');
-  counter.dir = 'ltr';
-  counter.textContent = '0'+(index+1)+' / 06';
-  caption.append(counter);
-  for(const item of names){
-    const link = document.createElement('a');
-    link.href = 'product.html?id=TI-'+item[0];
-    link.textContent = item[lang];
-    caption.append(link);
-  }
-  Array.from(steps.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
-}
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function update(time){
-  frame=0;
-  if(!visible) return;
-  const diff=target-progress;
-  const dt=previousFrame ? Math.min(time-previousFrame,80) : 16;
-  previousFrame=time;
-  progress=Math.abs(diff)<.002 || reduced.matches ? target : progress+diff*(1-Math.exp(-dt/92));
-  show(Math.round(progress));
-  const intro=reduced.matches ? 0 : clamp((introEnd-time)/1150,1)**2;
-  if(draw){
-    draw(progress,turn+yaw+.32*intro,pitch+.09*intro,light-.55*intro);
-    poster.hidden=true;
-  }
-  if(progress!==target || intro) request();
-  else previousFrame=0;
-}
-function request(){
-  if(!frame && visible) frame=requestAnimationFrame(update);
-}
-function scroll(){
-  if(!distance || !visible) return;
-  const next=clamp((scrollY-start)/distance*last,last);
-  if(next===target) return;
-  target=next;
-  // Finish the reveal without taking control of the visitor's scroll position.
-  clearTimeout(settleTimer);
-  settleTimer=setTimeout(()=>{
-    target=Math.round(target);
-    request();
-  },160);
-  request();
-}
-function measure(){
-  if(reduced.matches){
-    clearTimeout(settleTimer);
-    target=Math.round(target);
-  }
-  nav.querySelector('.ti-foot span').hidden=reduced.matches;
-  const top=Math.min(stage.offsetTop,innerHeight-pin.offsetHeight);
-  pin.style.setProperty('--pin',top+'px');
-  start=stage.getBoundingClientRect().top+scrollY-top;
-  distance=reduced.matches ? 0 : stage.clientHeight-pin.offsetHeight;
-  scroll();
-  request();
-}
-function choose(i){
-  if(!distance){
-    target=i;
-    request();
-    return;
-  }
-  const y=start+distance*i/last;
-  if(window.BEHINTECK_LENIS) window.BEHINTECK_LENIS.scrollTo(y,{duration:.72});
-  else window.scrollTo({top:y,behavior:'smooth'});
-}
+  /* staggered reveal order: [selector, baseMs, stepMs for multiple elements] */
+  var STAGE_REVEAL = [
+    [".ti-eyebrow", 90],
+    [".ti-line", 260, 170],
+    [".ti-desc", 580],
+    [".ti-actions", 700],
+    [".ti-bg", 130],
+    [".ti-indicators", 800],
+    [".hero-media", 900],
+    [".ti-dock-wrap", 1320]
+  ];
 
-function init(){
-  const fa=document.documentElement.lang==='fa';
-  for(const [i,product] of products.entries()){
-    const button=document.createElement('button');
-    button.type='button';
-    button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="'+product[2]+'"/></svg>';
-    button.append(product[fa?0:1]);
-    button.onclick=()=>choose(i);
-    steps.append(button);
-  }
-  nav.hidden=false;
-  stage.classList.add('is-ready');
-  show(0);
-  measure();
-  const size=new ResizeObserver(measure);
-  size.observe(pin);
-  size.observe(stage);
-  new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;
-    stage.classList.toggle('in-frame',visible);
-    if(visible){scroll();request();}
-  }).observe(pin);
-  addEventListener('scroll',scroll,{passive:true});
-  addEventListener('resize',measure);
-  reduced.addEventListener('change',measure);
-  loadModel().catch(()=>{draw=null;poster.hidden=false;});
-}
+  function init() {
+    var stage = document.querySelector(".ti-stage");
+    if (!stage) return;
 
-async function loadModel(){
-  const canvas=document.createElement('canvas');
-  const context=canvas.getContext('webgl2',{alpha:true,antialias:true});
-  if(!context) return;
-  const {studio}=await import('./titanium-studio.js?v=journey1');
-  draw=studio(canvas,context);
-  canvas.setAttribute('aria-hidden','true');
-  canvas.addEventListener('webglcontextlost',()=>{
-    draw=null;
-    canvas.remove();
-    poster.hidden=false;
-    selected=-1;
-    show(Math.round(progress));
-  });
-  canvas.onpointerdown=e=>{
-    drag=[e.clientX,turn];
-    canvas.setPointerCapture(e.pointerId);
-  };
-  canvas.onlostpointercapture=()=>{drag=null};
-  canvas.onpointermove=e=>{
-    if(drag) turn=drag[1]+(e.clientX-drag[0])*.009;
-    if(!reduced.matches && e.pointerType==='mouse'){
-      light=(e.offsetX/canvas.clientWidth-.5)*.8;
-      yaw=light*.34;
-      pitch=(e.offsetY/canvas.clientHeight-.5)*.34;
+    var media = stage.querySelector(".hero-media");
+    // Read the direction lazily: the markup defaults to RTL (site.js applies the
+    // saved/last language on DOMContentLoaded), so a value captured at parse
+    // time would be stale.
+    var isRTL = function () { return document.documentElement.getAttribute("dir") === "rtl"; };
+
+    /* ---------- header: transparent floating → glass on scroll ---------- */
+    var onHeaderScroll = function () {
+      var header = document.querySelector(".site-header");
+      if (!header) return;
+      header.classList.toggle("scrolled", window.scrollY > 24);
+    };
+    onHeaderScroll();
+    window.addEventListener("scroll", onHeaderScroll, { passive: true });
+
+    /* ---------- floating buttons hidden while the hero is in view ---------- */
+    var inFrame = false;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        inFrame = entries[0].isIntersecting;
+        stage.classList.toggle("in-frame", inFrame);
+      }, { rootMargin: "-18% 0px 0px 0px" }).observe(stage);
+    } else {
+      stage.classList.add("in-frame"); inFrame = true;
     }
-    request();
-  };
-  canvas.onpointerleave=()=>{yaw=pitch=light=0;request()};
-  host.append(canvas);
-  if(!reduced.matches && visible && !progress) introEnd=performance.now()+1150;
-  request();
-}
-document.addEventListener('DOMContentLoaded',init,{once:true});
+
+    /* ---------- entrance choreography ----------
+       The header is injected by site.js on DOMContentLoaded, which can run
+       after this module — wait briefly for it, then reveal the whole hero. */
+    var waitTries = 0;
+    function revealAll() {
+      stage.classList.add("ti-ready");
+      STAGE_REVEAL.forEach(function (entry) {
+        var selector = entry[0], base = entry[1] || 0, step = entry[2] || 0;
+        stage.querySelectorAll(selector).forEach(function (el, i) {
+          setTimeout(function () { el.classList.add("ti-in"); }, base + step * i);
+        });
+      });
+      if (!reduced && media) {
+        setTimeout(function () {
+          media.classList.add("ti-sweep");
+          setTimeout(function () { media.classList.remove("ti-sweep"); }, 1700);
+        }, 1900);
+      }
+    }
+    if (reduced) {
+      // Static fallback: everything at once, no animation.
+      stage.classList.add("ti-ready", "ti-reduced");
+      stage.querySelectorAll(".ti-eyebrow, .ti-line, .ti-desc, .ti-actions, .ti-indicators, .hero-media, .ti-dock-wrap").forEach(function (el) { el.classList.add("ti-in"); });
+      revealAll();
+      (function waitHeader() {
+        var header = document.querySelector(".site-header");
+        if (header) { header.classList.add("ti-in"); return; }
+        setTimeout(waitHeader, 80);
+      })();
+    } else {
+      // Only hide content while the animation will actually run, so a broken
+      // script or a browser with no JS leaves the content fully visible.
+      document.documentElement.classList.add("ti-anim");
+      (function waitHeaderAndReveal() {
+        var header = document.querySelector(".site-header");
+        if (!header) {
+          if (waitTries++ < 40) { setTimeout(waitHeaderAndReveal, 50); return; }
+          // site.js never injected — reveal anyway rather than staying hidden.
+          revealAll();
+          return;
+        }
+        header.classList.add("ti-in");
+        revealAll();
+      })();
+    }
+
+    /* ---------- dock: 6 items + RTL-aware scroll controls ---------- */
+    var track = stage.querySelector("#tiDockTrack");
+    var btnPrev = stage.querySelector(".ti-dock-prev");
+    var btnNext = stage.querySelector(".ti-dock-next");
+    function trackPos() {
+      var s = track.scrollLeft || 0;
+      return isRTL() ? -Math.min(0, s) : s; // 0 → max, magnitude from the reading start
+    }
+    function updateArrows() {
+      if (!track) return;
+      var max = Math.max(0, track.scrollWidth - track.clientWidth);
+      var pos = Math.min(Math.abs(trackPos()), max);
+      var atStart = pos <= 1;
+      var atEnd = Math.abs(max - pos) <= 1;
+      if (btnPrev) {
+        btnPrev.toggleAttribute("disabled", atStart);
+        btnPrev.setAttribute("aria-disabled", String(atStart));
+      }
+      if (btnNext) {
+        btnNext.toggleAttribute("disabled", atEnd);
+        btnNext.setAttribute("aria-disabled", String(atEnd));
+      }
+    }
+    function scrollBy(dir) {
+      if (!track) return;
+      var step = Math.max(80, track.clientWidth * 0.72);
+      var delta = isRTL() ? (dir === "next" ? -step : step) : (dir === "next" ? step : -step);
+      track.scrollBy({ left: delta, behavior: reduced ? "auto" : "smooth" });
+    }
+    if (btnPrev) btnPrev.addEventListener("click", function () { scrollBy("prev"); });
+    if (btnNext) btnNext.addEventListener("click", function () { scrollBy("next"); });
+    if (track) {
+      track.addEventListener("scroll", updateArrows, { passive: true });
+      window.addEventListener("resize", updateArrows, { passive: true });
+      setTimeout(updateArrows, 900);
+      setTimeout(updateArrows, 2200);
+    }
+    updateArrows();
+
+    /* ---------- subtle parallax on scroll ---------- */
+    if (!reduced) {
+      var targetMedia = 0, targetCopy = 0, curMedia = 0, curCopy = 0, queued = false, rafIdle = 0;
+      function tick() {
+        curMedia += (targetMedia - curMedia) * 0.12;
+        curCopy += (targetCopy - curCopy) * 0.12;
+        var mediaEl = stage.querySelector(".hero-media");
+        var copyEl = stage.querySelector(".ti-copy");
+        if (mediaEl) mediaEl.style.transform = "translate3d(0," + (-curMedia).toFixed(2) + "px,0)";
+        if (copyEl) copyEl.style.transform = "translate3d(0," + (-curCopy).toFixed(2) + "px,0)";
+        var live = Math.abs(curMedia - targetMedia) > 0.15 || Math.abs(curCopy - targetCopy) > 0.15;
+        if (live) rafIdle = requestAnimationFrame(tick);
+        else rafIdle = 0;
+      }
+      function onScroll() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () {
+          queued = false;
+          var max = stage.offsetHeight || 1;
+          var p = Math.min(1, window.scrollY / max);
+          targetMedia = p * 46;
+          targetCopy = p * 18;
+          if (!rafIdle) rafIdle = requestAnimationFrame(tick);
+        });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

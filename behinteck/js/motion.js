@@ -49,6 +49,11 @@
           if (delay) el.style.transitionDelay = (parseInt(delay, 10) || 0) + "ms";
           el.classList.add("is-visible");
           io.unobserve(el);
+          // clear the reveal delay after it has played so hover transitions stay snappy
+          if (delay) {
+            var clearAfter = (parseInt(delay, 10) || 0) + 900;
+            setTimeout(function () { el.style.transitionDelay = ""; }, clearAfter);
+          }
         }
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });

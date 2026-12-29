@@ -41,8 +41,13 @@ test("all remaining routes run in fa/en with no sensitive content, retired links
   const files = fs
     .readdirSync(path.join(__dirname, "../behinteck"))
     .filter((x) => x.endsWith(".html"));
-  const bad =
-    /aerospace|aviation|military|nuclear|هوافضا|هوانوردی|نظامی|نفت و گاز|پتروشیمی/i;
+  // Master brief (2026-12-22) explicitly requires the Aerospace application
+  // family (compressor components, structural fittings, fasteners) as an
+  // industry-family showcase. Aerospace/aircraft family wording is therefore
+  // deliberately NOT banned. Military, nuclear, oil & gas and
+  // petrochemical markets remain banned — the atlas and the catalogue must
+  // never claim to serve or supply them.
+  const bad = /military|nuclear|نظامی|نفت و گاز|پتروشیمی/i;
   for (const lang of ["fa", "en"]) {
     await language(page, lang);
     for (const file of files) {
@@ -320,88 +325,120 @@ test("all technical product and application details render without broken IDs", 
   await ctx.close();
 });
 
-test("exclusive homepage hero loads with separate, padded text on mobile and both language directions", async () => {
+test("homepage hero keeps copy, media and dock laid out in both languages and directions", async () => {
   const { ctx, page, errors } = await open();
   for (const lang of ["fa", "en"]) {
     await language(page, lang);
     for (const width of [320, 390, 760, 1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto(BASE + "/index.html");
-      const photo = page.locator(".ti-object img");
-      assert.equal(
-        await photo.getAttribute("src"),
-        "images/ti-render.png?v=journey1",
-      );
-      await photo.evaluate((im) => im.decode());
+      const poster = page.locator(".hero-poster");
+      assert.equal(await poster.getAttribute("src"), "images/hero/scene-wide.webp");
+      await poster.evaluate((im) => im.decode());
       const box = await page.locator(".ti-copy").boundingBox();
       assert.ok(
         box.x >= 17 && box.x + box.width <= width - 17,
         `${lang} ${width}: text margins`,
       );
+      const headline = await page.locator(".ti-h1").innerText();
+      assert.ok(headline.trim().length > 10, `${lang} ${width}: headline`);
+      for (const selector of [".ti-eyebrow", ".ti-desc", ".ti-actions", ".ti-indicators"]) {
+        assert.equal(await page.locator(selector).count(), 1, `${lang} ${width}: ${selector}`);
+      }
       if (width <= 850) {
-        const image = await page.locator(".ti-view").boundingBox();
+        const image = await page.locator(".hero-media").boundingBox();
         assert.ok(
           box.y + box.height <= image.y + 1,
-          `${lang} ${width}: model below text`,
+          `${lang} ${width}: media below text`,
         );
       }
-      assert.equal(await page.locator(".hero-media.parallax").count(), 0);
-      assert.equal(await photo.evaluate((im) => im.naturalWidth), 960);
+      assert.equal(await page.locator(".ti-object").count(), 0);
     }
   }
   assert.deepEqual(errors, []);
   await ctx.close();
 });
 
-test("titanium journey follows scroll in both directions and keeps every product accessible without WebGL", async () => {
-  const { ctx, page, errors } = await open({
-    viewport: { width: 390, height: 844 },
-    reducedMotion: "no-preference",
-  });
-  await page.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (type, options) {
-      return type === "webgl2" ? null : original.call(this, type, options);
-    };
-  });
+test("quick-access dock shows six items with lazy thumbnails and working scroll controls", async () => {
+  const { ctx, page, errors } = await open({ viewport: { width: 390, height: 844 } });
   await page.goto(BASE + "/index.html");
-  const controls = page.locator(".ti-steps button");
-  assert.equal(await controls.count(), 6);
-  const ids = [
-    ["INGOT-001"], ["BAR-001"], ["SHEET-001", "PLATE-001"],
-    ["PIPE-001", "TUBE-001"], ["WIRE-001"], ["FORG-001", "FORG-002"],
-  ];
-  for (const i of [0, 1, 2, 3, 4, 5, 2, 0]) {
-    await page.locator(".ti-pin").evaluate((pin, index) => {
-      const stage = pin.parentElement;
-      const start = stage.offsetTop - parseFloat(getComputedStyle(pin).top);
-      const travel = stage.clientHeight - pin.offsetHeight;
-      scrollTo({ top: start + travel * index / 5, behavior: "instant" });
-    }, i);
-    await page.waitForFunction(
-      (index) => document.querySelectorAll(".ti-steps button")[index].ariaPressed === "true",
-      i,
-    );
-    const photo = page.locator(".ti-object img");
-    await photo.evaluate((img) => img.decode());
-    assert.ok(await photo.isVisible());
-    assert.deepEqual(
-      await page.locator(".ti-caption a").evaluateAll((links) => links.map((a) => a.search)),
-      ids[i].map((id) => "?id=TI-" + id),
-    );
-    const nav = await page.locator(".ti-nav").boundingBox();
-    assert.ok(nav.y > 0 && nav.y + nav.height <= 844);
+  const items = page.locator(".ti-dock-item");
+  assert.equal(await items.count(), 6);
+  const hrefs = [];
+  for (const i of [0, 1, 2, 3, 4, 5]) hrefs.push(await items.nth(i).getAttribute("href"));
+  assert.deepEqual(hrefs, [
+    "products.html?category=Bar%20%26%20Billet",
+    "products.html?category=Sheet%2C%20Plate%20%26%20Coil",
+    "products.html?category=Pipe%20%2F%20Tube",
+    "products.html?category=Wire%20%26%20Welding%20Filler",
+    "products.html?category=Forging%20%26%20Casting",
+    "rfq.html",
+  ]);
+  for (let i = 0; i < 6; i++) {
+    assert.equal(await items.nth(i).locator("img").getAttribute("loading"), "lazy");
+    assert.equal(await items.nth(i).locator("img").getAttribute("alt").then((a) => a.length > 0), true);
   }
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.waitForFunction(() => {
-    const pin = document.querySelector(".ti-pin");
-    return pin.parentElement.clientHeight === pin.offsetHeight &&
-      document.querySelector(".ti-foot span").hidden;
-  });
-  const beforeClick = await page.evaluate(() => scrollY);
-  await controls.nth(4).click();
-  await page.waitForSelector('.ti-caption a[href$="TI-WIRE-001"]');
-  assert.equal(await page.evaluate(() => scrollY), beforeClick);
+  const track = page.locator("#tiDockTrack");
+  const next = page.locator(".ti-dock-next");
+  const prev = page.locator(".ti-dock-prev");
+  // In the default (fa, RTL) context, the first item is in view, so the
+  // reading-direction next control is enabled and the back control disabled.
+  assert.equal(await prev.isEnabled(), false);
+  assert.equal(await next.isEnabled(), true);
+  const rtlScrollStart = await track.evaluate((el) => el.scrollLeft);
+  await next.click();
+  await page.waitForFunction((v) => Math.abs(document.querySelector("#tiDockTrack").scrollLeft - v) >= 30, rtlScrollStart, { timeout: 5000 });
+  // keep going until the reading-end boundary: next disables, prev enables
+  for (let i = 0; i < 5; i++) {
+    if (await next.isDisabled()) break;
+    await next.click();
+    await page.waitForTimeout(350);
+  }
+  await assert.doesNotReject(
+    page.waitForFunction(() => document.querySelector(".ti-dock-next").disabled === true, { timeout: 5000 }),
+  );
+  assert.equal(await prev.isEnabled(), true);
+  // items in view decode their lazy images (560px wide, except tubesheet 560x400)
+  const imgCount = await track.locator("img").count();
+  for (let i = 0; i < 4; i++) {
+    const w = await track.locator("img").nth(i).evaluate((im) => new Promise((resolve) => {
+      if (im.complete && im.naturalWidth > 0) return resolve(im.naturalWidth);
+      im.addEventListener("load", () => resolve(im.naturalWidth), { once: true });
+      im.addEventListener("error", () => resolve(0), { once: true });
+    }));
+    assert.ok(w > 0, `dock image ${i} decoded`);
+  }
+  await language(page, "en");
+  await page.goto(BASE + "/index.html");
+  const trackEn = page.locator("#tiDockTrack");
+  const nextEn = page.locator(".ti-dock-next");
+  const prevEn = page.locator(".ti-dock-prev");
+  assert.equal(await prevEn.isEnabled(), false);
+  assert.equal(await nextEn.isEnabled(), true);
+  const startEn = await trackEn.evaluate((el) => el.scrollLeft);
+  for (let i = 0; i < 6; i++) {
+    if (await nextEn.isDisabled()) break;
+    await nextEn.click();
+    const sl = await trackEn.evaluate((el) => el.scrollLeft);
+    if (Math.abs(sl - startEn) > 20) break;
+    await page.waitForTimeout(1000);
+  }
+  const endEn = await trackEn.evaluate((el) => el.scrollLeft);
+  assert.ok(Math.abs(endEn - startEn) > 20, "LTR track scrolls right");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("english hero renders the same entrance copy in LTR", async () => {
+  const { ctx, page, errors } = await open();
+  await language(page, "en");
+  await page.goto(BASE + "/index.html");
+  assert.equal(await page.evaluate(() => document.documentElement.dir), "ltr");
+  assert.match(await page.locator(".ti-h1").innerText(), /Engineering/);
+  assert.match(await page.locator(".ti-btn-primary").innerText(), /Explore Our Products/);
+  assert.match(await page.locator(".ti-btn-ghost").innerText(), /Request a Quote/);
+  assert.match(await page.locator(".ti-scroll a").innerText(), /Scroll/i);
+  assert.match(await page.locator(".ti-dock-title").innerText(), /Quick Access/);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -472,8 +509,8 @@ test("daylight application images and CTA photos load without retired imagery or
       1,
     );
     assert.equal(
-      await page.locator(".ti-object img").getAttribute("src"),
-      "images/ti-render.png?v=journey1",
+      await page.locator(".hero-poster").getAttribute("src"),
+      "images/hero/scene-wide.webp",
     );
     for (const file of [
       "index.html",
@@ -521,11 +558,15 @@ test("navy replaces turquoise accents while page surfaces and photography stay l
           .evaluate((el) => getComputedStyle(el).backgroundColor),
         navy,
       );
-      assert.equal(
+      assert.match(
         await page
-          .locator(".ti-copy h1 em")
-          .evaluate((el) => getComputedStyle(el).color),
-        "rgb(20, 91, 206)",
+          .locator(".ti-h1 em")
+          .evaluate((el) => getComputedStyle(el).backgroundImage),
+        /linear-gradient/,
+      );
+      assert.equal(
+        await page.locator(".ti-h1").innerText().then((text) => text.length) > 10,
+        true,
       );
       assert.equal(
         await page
@@ -540,8 +581,8 @@ test("navy replaces turquoise accents while page surfaces and photography stay l
         "rgb(241, 244, 248)",
       );
       assert.equal(
-        await page.locator(".ti-object img").getAttribute("src"),
-        "images/ti-render.png?v=journey1",
+        await page.locator(".hero-poster").getAttribute("src"),
+        "images/hero/scene-wide.webp",
       );
       assert.equal(
         await page

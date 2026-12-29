@@ -8,7 +8,7 @@
 <meta content="تیتانیوم و آلیاژهای خاص؛ اشکال عرضه، گریدها، مقایسه محصولات و استعلام قیمت." data-i18n-content="homeDesc" name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Manrope:wght@500;600;700;800&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
 <link href="css/style.css" rel="stylesheet"/>
 <script defer="" src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
@@ -17,10 +17,14 @@
 <script defer="" src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
 <link href="css/catalog-tools.css?v=lab2" rel="stylesheet"/>
-<link rel="stylesheet" href="css/header.css?v=metal1"/>
-<link rel="stylesheet" href="css/titanium.css?v=journey1"/>
-<link rel="stylesheet" href="css/applications.css?v=explore2"/>
-<link rel="stylesheet" href="css/industry-player.css?v=inline4"/>
+<link rel="stylesheet" href="css/header.css?v=metal3"/>
+<link rel="stylesheet" href="css/titanium.css?v=hero2"/>
+<link rel="stylesheet" href="css/atlas.css?v=atlas2"/>
+<link rel="stylesheet" href="css/actions.css?v=motion1"/>
+<link rel="stylesheet" href="css/process.css?v=process1"/>
+<link rel="stylesheet" href="css/landing.css?v=landing2"/>
+<link rel="stylesheet" href="css/showcase.css?v=showcase1"/>
+<link rel="stylesheet" href="css/cinematic.css?v=cine1"/>
 <script type="module" src="js/weight-quick.js?v=lab2"></script>
 </head>
 <body>
@@ -28,28 +32,159 @@
 <div id="header-slot"></div>
 <!-- ============ HERO ============ -->
 <section class="ti-stage" id="titanium">
-<div class="ti-pin">
+<div class="ti-bg" aria-hidden="true"><span class="ti-bg-orbit"></span><span class="ti-bg-orbit ti-bg-orbit--2"></span><span class="ti-bg-grid"></span></div>
 <div class="wrap ti-layout">
 <div class="ti-copy">
-<div class="ti-label" dir="ltr">BEHINTECH &nbsp; / &nbsp; MATERIALS</div>
-<h1><span data-i18n="tiTitle">تیتانیوم</span><em data-i18n="tiSubtitle">و آلیاژهای خاص</em></h1>
-<p data-i18n="tiIntro">گریدها را مقایسه کنید، مشخصات فنی را بررسی کنید و برای تأمین آلیاژ مورد نیازتان استعلام بگیرید.</p>
+<p class="ti-eyebrow"><span class="ti-eyebrow-rule" aria-hidden="true"></span><span data-i18n="heroEyebrow">TITANIUM &amp; SPECIALTY ALLOYS</span></p>
+<h1 class="ti-h1">
+<span class="ti-line" data-i18n="heroH1a">Engineering</span>
+<span class="ti-line" data-i18n-html="heroH1b">a Stronger <em>Tomorrow</em></span>
+</h1>
+<p class="ti-desc" data-i18n="heroDesc">Your sourcing partner for titanium and advanced materials, connecting technical requirements with suitable material solutions.</p>
 <div class="ti-actions">
-<a href="products.html"><span data-i18n="tiProducts">مشاهده محصولات</span> <b aria-hidden="true">←</b></a>
-<a href="rfq.html" data-i18n="heroSubmit">ارسال استعلام</a>
+<a class="ti-btn ti-btn-primary" href="products.html"><span data-i18n="heroCtaPrimary">Explore Our Products</span><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="ti-btn ti-btn-ghost" href="rfq.html"><span data-i18n="heroCtaSecondary">Request a Quote</span><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7.5 8.5 6.2 8.5-6.2"/></svg></a>
+</div>
+<ul class="ti-indicators" aria-label="Our strengths">
+<li><span class="ti-hex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span data-i18n="heroIndicator1">Technical Intelligence</span></li>
+<li><span class="ti-hex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></span><span data-i18n="heroIndicator2">Material Selection</span></li>
+<li><span class="ti-hex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18z"/></svg></span><span data-i18n="heroIndicator3">Global Sourcing</span></li>
+<li><span class="ti-hex" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6.2A1.2 1.2 0 0 0 5 3.2v17.6A1.2 1.2 0 0 0 6.2 22h11.6a1.2 1.2 0 0 0 1.2-1.2V7.2L14 2z"/><path d="M14 2v5.2H19"/><path d="M9 13h6M9 17h6"/></svg></span><span data-i18n="heroIndicator4">Documentation Support</span></li>
+</ul>
+</div>
+<div class="hero-media">
+<span class="hero-sweep" aria-hidden="true"></span>
+<img class="hero-poster" src="images/hero/scene-wide.webp" alt="" width="1440" height="992" loading="eager" fetchpriority="high"/>
+<span class="hero-note" aria-hidden="true"><span class="hero-note-accent"></span><span class="hero-note-body"><b>Ti</b><span data-i18n="heroNote">Exceptional Strength&#8211;Weight Ratio</span></span></span>
 </div>
 </div>
-<div class="ti-view">
-<div class="ti-object">
-<img src="images/ti-render.png?v=journey1" alt="شمش تیتانیوم / Titanium ingot" fetchpriority="high"/>
+<div class="wrap ti-dock-wrap">
+<nav class="ti-dock" aria-label="Quick Access">
+<div class="ti-dock-head">
+<span class="ti-dock-title" data-i18n="dockHead">Quick Access</span>
+<span class="ti-dock-sub" data-i18n="dockSub">Explore our titanium solutions</span>
 </div>
-<div class="ti-symbol" dir="ltr"><small>22</small>Ti<small>47.867</small></div>
-<div class="ti-caption"><span dir="ltr">01 / 06</span><a href="product.html?id=TI-INGOT-001">شمش تیتانیوم</a></div>
+<div class="ti-dock-track" id="tiDockTrack" tabindex="0" role="list" aria-label="Titanium product categories">
+<a class="ti-dock-item" role="listitem" href="products.html?category=Bar%20%26%20Billet"><img src="images/hero/dock-bar.webp" alt="Titanium bar" width="560" height="400" loading="lazy"/><span class="ti-dock-name" data-i18n="dockBar">Titanium Bar</span><svg aria-hidden="true" class="ti-dock-arrow" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="ti-dock-item" role="listitem" href="products.html?category=Sheet%2C%20Plate%20%26%20Coil"><img src="images/hero/dock-sheet.webp" alt="Titanium sheet and plate" width="560" height="400" loading="lazy"/><span class="ti-dock-name" data-i18n="dockSheet">Sheet &amp; Plate</span><svg aria-hidden="true" class="ti-dock-arrow" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="ti-dock-item" role="listitem" href="products.html?category=Pipe%20%2F%20Tube"><img src="images/hero/dock-tube.webp" alt="Titanium tube and pipe" width="560" height="400" loading="lazy"/><span class="ti-dock-name" data-i18n="dockTube">Tube &amp; Pipe</span><svg aria-hidden="true" class="ti-dock-arrow" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="ti-dock-item" role="listitem" href="products.html?category=Wire%20%26%20Welding%20Filler"><img src="images/hero/dock-wire.webp" alt="Titanium wire" width="560" height="400" loading="lazy"/><span class="ti-dock-name" data-i18n="dockWire">Wire</span><svg aria-hidden="true" class="ti-dock-arrow" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="ti-dock-item" role="listitem" href="products.html?category=Forging%20%26%20Casting"><img src="images/hero/dock-forging.webp" alt="Titanium forging" width="560" height="400" loading="lazy"/><span class="ti-dock-name" data-i18n="dockForging">Forging</span><svg aria-hidden="true" class="ti-dock-arrow" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="ti-dock-item" role="listitem" href="rfq.html" title="Not yet in range &#8212; request an RFQ"><img src="images/hero/dock-tubesheet.webp" alt="Titanium tubesheet" width="560" height="400" loading="lazy"/><span class="ti-dock-name" data-i18n="dockTubesheet">Tubesheet</span><svg aria-hidden="true" class="ti-dock-arrow" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div class="ti-dock-arrows">
+<button class="ti-dock-prev" type="button" aria-label="Previous"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+<button class="ti-dock-next" type="button" aria-label="Next"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+</nav>
+<p class="ti-scroll"><span class="ti-mouse" aria-hidden="true"></span><a href="#applications" data-i18n="heroScroll">Scroll to Discover</a></p>
+</div>
+</section>
+<!-- ============ SECTOR MARQUEE (auto-scrolling) ============ -->
+<div class="sector-strip" aria-hidden="true">
+<div class="sector-track">
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>هوافضا</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>پزشکی و آزمایشگاهی</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>آب‌شیرین‌کن</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>دریایی</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>انرژی و نیرو</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>خودرو</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>ماشین‌آلات صنعتی</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>معماری</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>هوافضا</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>پزشکی و آزمایشگاهی</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>آب‌شیرین‌کن</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>دریایی</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>انرژی و نیرو</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>خودرو</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>ماشین‌آلات صنعتی</span><span class="sector-dot" aria-hidden="true"></span>
+<span class="sector-chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>معماری</span><span class="sector-dot" aria-hidden="true"></span>
 </div>
 </div>
-<div class="ti-nav wrap" hidden>
-<div class="ti-steps"></div>
-<div class="ti-foot"><span data-i18n="tiScroll">برای دیدن محصولات اسکرول کنید</span><a href="#applications" data-i18n="tiSkip">رفتن به کاربردها ↓</a></div>
+<!-- ============ MANUFACTURING & ENGINEERING PROCESS (reference pattern) ============ -->
+<section class="process-section" id="process" aria-labelledby="processHeading">
+<div class="wrap">
+<div class="process-intro">
+<div class="process-copy" data-aos="fade-right">
+<span class="eyebrow process-eyebrow" data-i18n="processEyebrow">MANUFACTURING &amp; ENGINEERING</span>
+<h2 class="process-title" id="processHeading" data-i18n="processHead">From raw material to high-performance product</h2>
+<p class="process-lead" data-i18n="processLead">A controlled chain turns billet into finished form — every stage documented, inspected and linked to the applicable specification.</p>
+<div class="process-cta">
+<a class="btn btn-primary magnetic ripple" href="manufacturing.html"><span data-i18n="processCta">Explore Manufacturing</span> <span class="arrow">→</span></a>
+<a class="btn btn-outline" href="rfq.html"><span data-i18n="processCta2">Request a Quote</span></a>
+</div>
+</div>
+<figure class="process-visual" data-aos="fade-left">
+<img decoding="async" loading="lazy" src="images/process-forging.jpg" alt="پرس آهنگری با شمش داغ تیتانیوم" width="2720" height="1530"/>
+<span class="process-visual-tag"><span class="process-visual-dot" aria-hidden="true"></span><span data-i18n="processTag">Process · Heat-forming stage</span></span>
+</figure>
+</div>
+<div class="process-track">
+<span class="process-line" data-aos="fade" aria-hidden="true"></span>
+<ol class="process-seq">
+<li class="process-step" data-aos="fade-up" data-aos-delay="0">
+<span class="step-num">01</span>
+<span class="step-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c1.9 4.7 5.4 5.9 5.4 10a5.4 5.4 0 0 1-10.8 0c0-2.1 1.6-3.7 2.1-5.2.5 1.1 1.4 1.6 2 2.1-.5-2.9-.6-4.6 1.3-6.9Z"/><path d="M9.5 20.5a2.6 2.6 0 0 0 5 0"/></svg></span>
+<h3 data-i18n="ps1t">Melting</h3>
+<p data-i18n="ps1d">Verified melting with chemistry control</p>
+</li>
+<li class="process-step" data-aos="fade-up" data-aos-delay="90">
+<span class="step-num">02</span>
+<span class="step-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 3.6 20.4 9.4 17 12.8 11.2 7z"/><path d="M10.4 7.6 3.8 14.2a2 2 0 0 0 0 2.8l1.2 1.2a2 2 0 0 0 2.8 0l6.6-6.6"/><path d="M3.5 20.5h17"/></svg></span>
+<h3 data-i18n="ps2t">Forging</h3>
+<p data-i18n="ps2d">Near-net shaping, grain flow</p>
+</li>
+<li class="process-step" data-aos="fade-up" data-aos-delay="180">
+<span class="step-num">03</span>
+<span class="step-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.6" cy="12" r="3.6"/><circle cx="17.4" cy="12" r="3.6"/><path d="M6.6 8.4h10.8M6.6 15.6h10.8"/></svg></span>
+<h3 data-i18n="ps3t">Rolling</h3>
+<p data-i18n="ps3d">Plate, sheet and bar dimensions</p>
+</li>
+<li class="process-step" data-aos="fade-up" data-aos-delay="270">
+<span class="step-num">04</span>
+<span class="step-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.6v3.2M12 18.2v3.2M2.6 12h3.2M18.2 12h3.2M5.4 5.4l2.3 2.3M16.3 16.3l2.3 2.3M18.6 5.4l-2.3 2.3M7.7 16.3l-2.3 2.3"/></svg></span>
+<h3 data-i18n="ps4t">Machining</h3>
+<p data-i18n="ps4d">Tolerance-critical finishing</p>
+</li>
+<li class="process-step" data-aos="fade-up" data-aos-delay="360">
+<span class="step-num">05</span>
+<span class="step-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.2" cy="10.2" r="6.2"/><path d="M14.8 14.8 21 21"/><path d="M7.7 10.2l1.9 1.9 3.4-3.9"/></svg></span>
+<h3 data-i18n="ps5t">Inspection</h3>
+<p data-i18n="ps5d">PMI · ultrasonic · MTC 3.1 documentation</p>
+</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ============ TITANIUM APPLICATION ATLAS — CARD STACK ============ -->
+<section class="app-stack" id="atlas" aria-labelledby="atlasTitle">
+<div class="app-stack-bg" aria-hidden="true"></div>
+<div class="wrap">
+<div class="app-stack-head">
+<div class="app-stack-head-text">
+<span class="atlas-kicker" data-i18n="atlasKicker">TITANIUM IN INDUSTRY</span>
+<h2 id="atlasTitle" data-i18n="atlasHead">One Metal, Eight Industries</h2>
+<p class="lead mt-2" data-i18n="atlasLead">Titanium across eight demanding industries &#8212; from compressor blades to bone plates. All renders are illustrative; component-level use must be verified per project.</p>
+</div>
+<div class="app-stack-legend" role="list">
+<span class="app-stack-badge app-stack-badge--ok" role="listitem"><span class="dot"></span><span data-i18n="atlasVerified">Verified application</span></span>
+<span class="app-stack-badge" role="listitem"><span class="dot"></span><span data-i18n="atlasIllustrative">Illustrative render</span></span>
+</div>
+</div>
+<div class="app-stack-stage" data-state="idle" role="region" aria-roledescription="carousel" aria-label="Titanium applications">
+<span class="app-stack-hint" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 4 12l4 6M16 6l4 6-4 6"/></svg><span data-i18n="appStackHint">Drag the top card to peel it away</span></span>
+<div class="app-stack-stack" id="atlasStack"></div>
+</div>
+<div class="app-stack-hud">
+<div class="app-stack-dots" role="group" aria-label="Applications"></div>
+<div class="app-stack-counter" aria-live="polite" aria-atomic="true"><b>01</b><span>/ 08</span></div>
+<div class="app-stack-controls">
+<button type="button" class="app-stack-btn app-stack-btn--prev" aria-label="Previous"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" class="app-stack-btn app-stack-btn--reset" aria-label="Reset stack"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.3L3 8"/><path d="M3 3v5h5"/></svg></button>
+<button type="button" class="app-stack-btn app-stack-btn--next" aria-label="Next"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="app-stack-btn app-stack-btn--auto" aria-label="Pause auto-play"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v14M17 5v14"/></svg></button>
+</div>
 </div>
 </div>
 </section>
@@ -74,38 +209,56 @@
 </div>
 </div>
 </section>
-<section id="applications" hidden aria-labelledby="app-title">
+<!-- ============ TITANIUM IN ACTION (lightweight motion cards) ============ -->
+<section class="act-band" id="applications" aria-labelledby="actHeading">
 <div class="wrap">
-<div class="app-heading">
-<div><span class="app-kicker" dir="ltr">APPLICATIONS</span><h2 id="app-title"></h2></div>
-<div class="app-options"></div>
+<div class="act-head split-head">
+<div class="section-head">
+<span class="eyebrow" data-i18n="applications">کاربردها</span>
+<h2 id="actHeading" class="mt-2" data-i18n="actHead">تیتانیوم در عمل</h2>
+<p class="lead mt-2" data-i18n="actLead">سه کاربرد شاخص از تیتانیوم — هرکدام با مشخصات و توضیح فنی متناسب با کاربرد آن‌ها.</p>
 </div>
-<div class="app-body">
-<div class="app-view">
-<div class="app-stage" dir="ltr">
-<img alt="" decoding="async" loading="lazy"/>
-<canvas aria-hidden="true"></canvas>
-<div class="app-pins"></div>
+<a class="btn magnetic ripple btn-gradient" data-i18n-html="indViewAll" href="industries.html">مشاهده همه صنایع <span class="arrow">→</span></a>
 </div>
-<div class="app-controls">
-<button type="button" class="app-toggle">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-<span></span></button>
-<input type="range" dir="ltr" min="0" max="100" value="100" hidden/>
-<button type="button" class="app-reset" hidden>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
-</button>
+<div class="act-grid">
+<a class="act-card" data-aos="fade-up" data-aos-delay="0" href="product.html?id=TI-FORG-002">
+<figure class="act-media">
+<img alt="دیسک فورج تیتانیوم — قطعات روتور کمپرسور" decoding="async" loading="lazy" src="images/products/ti-forg-002.jpg"/>
+<span class="act-badge"><span class="dot" aria-hidden="true"></span>کمپرسور</span>
+</figure>
+<span class="act-body">
+<span class="act-code">TI-FORG-002</span>
+<span class="act-title">روتور کمپرسور</span>
+<span class="act-desc">دیسک، گشتاور محور را به پره‌ها منتقل می‌کند. در طبقات خنک‌تر کمپرسور، نسبت بالای استحکام به وزن تیتانیوم به کاهش جرم روتور کمک می‌کند.</span>
+<span class="act-link">مشخصات دیسک فورج <span class="arrow">→</span></span>
+</span>
+</a>
+<a class="act-card" data-aos="fade-up" data-aos-delay="110" href="product.html?id=TI-POW-001">
+<figure class="act-media">
+<img alt="پودر کروی آلیاژ تیتانیوم — مواد پودر پزشکی" decoding="async" loading="lazy" src="images/products/ti-pow-001.jpg"/>
+<span class="act-badge"><span class="dot" aria-hidden="true"></span>پزشکی</span>
+</figure>
+<span class="act-body">
+<span class="act-code">TI-POW-001</span>
+<span class="act-title">مفصل مصنوعی لگن</span>
+<span class="act-desc">پوستهٔ بیرونی این مدل از آلیاژ تیتانیوم ساخته شده است. چاپ سه‌بعدی پودر می‌تواند سطحی متخلخل بسازد که به رشد استخوان در منافذ کمک می‌کند.</span>
+<span class="act-link">مشخصات پودر <span class="arrow">→</span></span>
+</span>
+</a>
+<a class="act-card" data-aos="fade-up" data-aos-delay="220" href="product.html?id=TI-FAST-001">
+<figure class="act-media">
+<img alt="پیچ تیتانیومی با رزوه — اتصال کمک‌فنر" decoding="async" loading="lazy" src="images/products/ti-fast-001.jpg"/>
+<span class="act-badge"><span class="dot" aria-hidden="true"></span>خودرو</span>
+</figure>
+<span class="act-body">
+<span class="act-code">TI-FAST-001</span>
+<span class="act-title">اتصال کمک‌فنر</span>
+<span class="act-desc">پیچی که از بوش کمک‌فنر عبور می‌کند. در تعلیق مسابقه‌ای، تیتانیوم می‌تواند وزن اتصال را کم کند؛ بار و عمر خستگی باید جداگانه بررسی شوند.</span>
+<span class="act-link">مشخصات پیچ <span class="arrow">→</span></span>
+</span>
+</a>
 </div>
-<div class="app-tip"></div>
-</div>
-<div class="app-info">
-<small dir="ltr"></small><h3></h3>
-<div class="app-parts"></div>
-<p aria-live="polite"></p>
-<div class="app-order"><strong></strong><div></div></div>
-<a><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
-</div>
-</div>
+<p class="act-note" data-aos="fade-up" data-aos-delay="330" data-i18n="actNote">مدل‌ها نمونه‌های شماتیک گویا هستند؛ انتخاب نهایی تابع مشخصات هر سفارش است.</p>
 </div>
 </section>
 <!-- ============ MATERIAL FAMILIES ============ -->
@@ -118,6 +271,14 @@
 <p class="lead mt-2" data-i18n="famLead">دسته‌های آلیاژ پرمیوم ما را برای کاربردهای صنعتی کاوش کنید.</p>
 </div>
 <a class="btn magnetic ripple btn-outline" data-i18n-html="matViewAll" href="materials.html">مشاهده همه آلیاژ <span class="arrow">→</span></a>
+</div>
+<div class="shape-strip" aria-label="Cross-section shapes">
+<span class="shape-strip-label" data-i18n="shapeLabel">Cross-sections</span>
+<a class="shape-thumb" href="products.html"><svg width="18" height="18" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="#dfe6ec" stroke="#697784" stroke-width="1.6"/><circle cx="17" cy="17" r="6" fill="#fff" stroke="#8a97a3" stroke-width="1.2" stroke-dasharray="2.5 2"/></svg><span data-i18n="shapeRound">Round</span></a>
+<a class="shape-thumb" href="products.html"><svg width="18" height="18" viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="6" width="22" height="22" fill="#dfe6ec" stroke="#697784" stroke-width="1.6"/><rect x="12" y="12" width="10" height="10" fill="#fff" stroke="#8a97a3" stroke-width="1.2" stroke-dasharray="2.5 2"/></svg><span data-i18n="shapeSquare">Square</span></a>
+<a class="shape-thumb" href="products.html"><svg width="18" height="18" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="11" width="26" height="12" fill="#dfe6ec" stroke="#697784" stroke-width="1.6"/></svg><span data-i18n="shapeFlat">Flat</span></a>
+<a class="shape-thumb" href="products.html"><svg width="18" height="18" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4 28.5 10.5v13L17 30 5.5 23.5v-13Z" fill="#dfe6ec" stroke="#697784" stroke-width="1.6"/><path d="M17 11 22.5 14v6L17 23l-5.5-3v-6Z" fill="#fff" stroke="#8a97a3" stroke-width="1.2" stroke-dasharray="2.5 2"/></svg><span data-i18n="shapeHex">Hex</span></a>
+<a class="shape-thumb shape-thumb--cta" href="calculator.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7.5h8M8 12h3M13 12h3M8 17h3M13 17h3"/></svg><span data-i18n="shapeCalc">3D calculator</span></a>
 </div>
 <div class="fam-grid">
 <a class="fam-card" data-aos="fade-up" href="material-titanium.html">
@@ -139,19 +300,294 @@
 </div>
 </div>
 </section>
-<!-- ============ STATS BAND ============ -->
-<!-- ============ TECHNICAL INTELLIGENCE ============ -->
-<!-- ============ INDUSTRIES ============ -->
-<section class="section" id="industriesHome">
-<div class="wrap">
-<div class="split-head">
+<!-- ============ INDUSTRIES — CINEMATIC AUTO SLIDESHOW ============ -->
+<section class="ind-cine" id="industriesHome" aria-labelledby="indHomeHeading">
+<div class="wrap ind-cine-head">
 <div class="section-head">
 <span class="eyebrow">Industries</span>
-<h2 class="mt-2" data-i18n="indHomeHead">آلیاژ در صنایع کلیدی</h2>
+<h2 class="mt-2" id="indHomeHeading" data-i18n="indHomeHead">آلیاژ در صنایع کلیدی</h2>
+<p class="lead mt-2" data-i18n="indCineLead">تیتانیوم در عمل؛ از پزشکی تا تصفیه — تصاویر به‌آرامی زوم می‌شوند و هر صحنهٔ صنعتی به‌طور متوالی اجرا می‌شود.</p>
 </div>
-<a class="btn magnetic ripple btn-outline" data-i18n-html="indViewAll" href="industries.html">مشاهده همه صنایع <span class="arrow">→</span></a>
+<a class="btn magnetic ripple btn-gradient" data-i18n-html="indViewAll" href="industries.html">مشاهده همه صنایع <span class="arrow">→</span></a>
 </div>
-<div class="fam-grid"><a class="fam-card" href="industry.html?id=IND-006"><img alt="تجهیزات پزشکی و آزمایشگاهی" loading="lazy" src="images/lab-medical.jpg"/><span class="fc-label">تجهیزات پزشکی و آزمایشگاهی<span>→</span></span></a><a class="fam-card" href="industry.html?id=IND-013"><img alt="تصفیه آب" loading="lazy" src="images/water-treatment-day.jpg"/><span class="fc-label">تصفیه آب<span>→</span></span></a><a class="fam-card" href="industry.html?id=IND-008"><img alt="ساخت قطعات عمومی" loading="lazy" src="images/material-mill.jpg"/><span class="fc-label">ساخت قطعات عمومی<span>→</span></span></a><a class="fam-card" href="industry.html?id=IND-019"><img alt="معماری و کالاهای مصرفی" loading="lazy" src="images/mat-stainless.jpg"/><span class="fc-label">معماری و کالاهای مصرفی<span>→</span></span></a></div>
+<div class="ind-cine-stage" id="indCineStage" role="region" aria-roledescription="carousel" aria-label="Industries">
+<div class="ind-cine-slides" id="indCineSlides">
+<article class="ind-cine-scene" data-active="true" data-industry="IND-006">
+<div class="ind-cine-media"><img src="images/atlas/atlas-medical.webp" alt="تجهیزات پزشکی و آزمایشگاهی" decoding="async" loading="eager"/></div>
+<div class="ind-cine-scrim" aria-hidden="true"></div>
+<div class="ind-cine-copy">
+<span class="ind-cine-kicker">IND-006 · INDUSTRY</span>
+<h3 class="ind-cine-title">تجهیزات پزشکی و آزمایشگاهی</h3>
+<p class="ind-cine-desc">انتخاب آلیاژ برای قطعات تجهیزات پزشکی و آزمایشگاهی؛ انطباق نهایی و الزامات هر کاربرد باید جداگانه تأیید شود.</p>
+<div class="ind-cine-chips"><span class="ind-cine-chip">GRD-004 · GRD-009</span><span class="ind-cine-chip">ASTM F67 · F136</span></div>
+<a class="ind-cine-cta" href="industry.html?id=IND-006"><span data-i18n="atlasExplore">کاوش در کاربرد</span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+</div>
+</article>
+<article class="ind-cine-scene" data-active="false" data-industry="IND-008" inert>
+<div class="ind-cine-media"><img src="images/aerospace.jpg" alt="ساخت قطعات عمومی" decoding="async" loading="lazy"/></div>
+<div class="ind-cine-scrim" aria-hidden="true"></div>
+<div class="ind-cine-copy">
+<span class="ind-cine-kicker">IND-008 · INDUSTRY</span>
+<h3 class="ind-cine-title">ساخت قطعات عمومی</h3>
+<p class="ind-cine-desc">خوراک اولیهٔ تراشکاری CNC، پیچ‌ومهره، سیم و قطعات صنعتی عمومی برای تولیدکنندگان هر مقیاس.</p>
+<div class="ind-cine-chips"><span class="ind-cine-chip">GRD-001 · GRD-002 · GRD-005</span><span class="ind-cine-chip">ASTM B348 · B863</span></div>
+<a class="ind-cine-cta" href="industry.html?id=IND-008"><span data-i18n="atlasExplore">کاوش در کاربرد</span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+</div>
+</article>
+<article class="ind-cine-scene" data-active="false" data-industry="IND-013" inert>
+<div class="ind-cine-media"><img src="images/water-treatment-day.jpg" alt="آب‌شیرین‌کن و آب" decoding="async" loading="lazy"/></div>
+<div class="ind-cine-scrim" aria-hidden="true"></div>
+<div class="ind-cine-copy">
+<span class="ind-cine-kicker">IND-013 · INDUSTRY</span>
+<h3 class="ind-cine-title">آب‌شیرین‌کن و آب</h3>
+<p class="ind-cine-desc">آب‌شیرین‌کن و آب — دما، سرعت جریان، رسوب و خوردگی شیاری باید بررسی شوند؛ دامنهٔ طراحی باید تأیید شود.</p>
+<div class="ind-cine-chips"><span class="ind-cine-chip">تیوب کندانسور</span><span class="ind-cine-chip">تیوب تبخیرکننده</span><span class="ind-cine-chip">پایپ و اتصالات</span></div>
+<a class="ind-cine-cta" href="industry.html?id=IND-013"><span data-i18n="atlasExplore">کاوش در کاربرد</span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+</div>
+</article>
+<article class="ind-cine-scene" data-active="false" data-industry="IND-019" inert>
+<div class="ind-cine-media"><img src="images/mat-stainless.jpg" alt="معماری و کالاهای مصرفی" decoding="async" loading="lazy"/></div>
+<div class="ind-cine-scrim" aria-hidden="true"></div>
+<div class="ind-cine-copy">
+<span class="ind-cine-kicker">IND-019 · INDUSTRY</span>
+<h3 class="ind-cine-title">معماری و کالاهای مصرفی</h3>
+<p class="ind-cine-desc">معماری و کالاهای مصرفی — پرداخت، شکل‌دهی، آبکاری رنگی و هزینه؛ شرایط پرداخت و محیط خوردگی مهم است.</p>
+<div class="ind-cine-chips"><span class="ind-cine-chip">ورق و نوار</span><span class="ind-cine-chip">روکش و توری</span><span class="ind-cine-chip">قطعات تزئینی</span></div>
+<a class="ind-cine-cta" href="industry.html?id=IND-019"><span data-i18n="atlasExplore">کاوش در کاربرد</span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+</div>
+</article>
+<article class="ind-cine-scene" data-active="false" data-industry="IND-020" inert>
+<div class="ind-cine-media"><img src="images/ind-chemical.jpg" alt="الکتروشیمی و تصفیه آب" decoding="async" loading="lazy"/></div>
+<div class="ind-cine-scrim" aria-hidden="true"></div>
+<div class="ind-cine-copy">
+<span class="ind-cine-kicker">IND-020 · INDUSTRY</span>
+<h3 class="ind-cine-title">الکتروشیمی و تصفیه آب</h3>
+<p class="ind-cine-desc">الکتروشیمی و تصفیه آب — پوشش شیمیایی، بار جریان، چگالی جریان و عمر؛ سیستم پوشش محصول مهندسی مجزا است.</p>
+<div class="ind-cine-chips"><span class="ind-cine-chip">آند</span><span class="ind-cine-chip">توری و سبد</span><span class="ind-cine-chip">الکترود پوشش‌دار</span></div>
+<a class="ind-cine-cta" href="industry.html?id=IND-020"><span data-i18n="atlasExplore">کاوش در کاربرد</span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+</div>
+</article>
+</div>
+<div class="ind-cine-hud">
+<div class="ind-cine-counter" aria-live="polite" aria-atomic="true"><b>01</b><span>/ 05</span></div>
+<div class="ind-cine-controls">
+<button class="ind-cine-btn" type="button" data-dir="prev" aria-label="Previous"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button class="ind-cine-btn" type="button" data-dir="next" aria-label="Next"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="ind-cine-auto" type="button" aria-label="Pause auto-play"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v14M17 5v14"/></svg></button>
+</div>
+</div>
+<div class="ind-cine-progress" aria-hidden="true"><i></i></div>
+</div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS — CONTINUOUS MARQUEE ============ -->
+<section class="prod-marquee" id="featuredProducts" aria-labelledby="prodHeading">
+<div class="wrap prod-marquee-head">
+<div class="section-head">
+<span class="eyebrow" data-i18n="prodHead">Featured Products</span>
+<h2 id="prodHeading" class="mt-2" data-i18n="prodHeading">محصولات شاخص تیتانیوم</h2>
+<p class="lead" data-i18n="prodLead">برخی از محصولات شاخص — روی هر کارت کلیک کنید تا جزئیات آن نمایش داده شود.</p>
+</div>
+<a class="btn magnetic ripple btn-outline" href="products.html" data-i18n-html="prodViewAll">مشاهده همه محصولات <span class="arrow">→</span></a>
+</div>
+<div class="prod-strip" id="prodStrip" role="region" aria-label="محصولات شاخص">
+<div class="prod-strip-track" id="prodStripTrack">
+<button class="prod-item" type="button" data-product="TI-BAR-001" aria-haspopup="dialog" aria-label="میلگرد گرد تیتانیوم">
+<span class="prod-item-media"><img src="images/products/ti-bar-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">میلگرد گرد تیتانیوم</span>
+<span class="prod-item-code">TI-BAR-001 · ASTM B348</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-SHEET-001" aria-haspopup="dialog" aria-label="ورق تیتانیوم">
+<span class="prod-item-media"><img src="images/products/ti-sheet-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">ورق تیتانیوم</span>
+<span class="prod-item-code">TI-SHEET-001 · ASTM B265</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-PIPE-001" aria-haspopup="dialog" aria-label="لوله بدون درز تیتانیوم">
+<span class="prod-item-media"><img src="images/products/ti-pipe-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">لوله بدون درز تیتانیوم</span>
+<span class="prod-item-code">TI-PIPE-001 · ASTM B861</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-FORG-002" aria-haspopup="dialog" aria-label="دیسک فورج تیتانیوم">
+<span class="prod-item-media"><img src="images/products/ti-forg-002.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">دیسک فورج تیتانیوم</span>
+<span class="prod-item-code">TI-FORG-002 · ASTM B381</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-FAST-001" aria-haspopup="dialog" aria-label="پیچ تیتانیومی">
+<span class="prod-item-media"><img src="images/products/ti-fast-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">پیچ تیتانیومی</span>
+<span class="prod-item-code">TI-FAST-001 · ASTM F468+</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-POW-001" aria-haspopup="dialog" aria-label="پودر کروی آلیاژ تیتانیوم">
+<span class="prod-item-media"><img src="images/products/ti-pow-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">پودر کروی آلیاژ تیتانیوم</span>
+<span class="prod-item-code">TI-POW-001 · ASTM F2924/F3001</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-WIRE-001" aria-haspopup="dialog" aria-label="سیم تیتانیوم">
+<span class="prod-item-media"><img src="images/products/ti-wire-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">سیم تیتانیوم</span>
+<span class="prod-item-code">TI-WIRE-001 · ASTM B863</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-NITI-001" aria-haspopup="dialog" aria-label="نیکل-تیتانیوم نایتینول">
+<span class="prod-item-media"><img src="images/products/ti-niti-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">نیکل-تیتانیوم نایتینول</span>
+<span class="prod-item-code">TI-NITI-001 · ASTM F2063</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-MESH-001" aria-haspopup="dialog" aria-label="توری تیتانیومی">
+<span class="prod-item-media"><img src="images/products/ti-mesh-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">توری تیتانیومی</span>
+<span class="prod-item-code">TI-MESH-001 · Drawing / spec</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-CLAD-001" aria-haspopup="dialog" aria-label="ورق فولاد روکش‌دار تیتانیوم">
+<span class="prod-item-media"><img src="images/products/ti-clad-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">ورق فولاد روکش‌دار تیتانیوم</span>
+<span class="prod-item-code">TI-CLAD-001 · Project spec</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-BAR-001" aria-haspopup="dialog" aria-label="میلگرد گرد تیتانیوم" inert>
+<span class="prod-item-media"><img src="images/products/ti-bar-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">میلگرد گرد تیتانیوم</span>
+<span class="prod-item-code">TI-BAR-001 · ASTM B348</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-SHEET-001" aria-haspopup="dialog" aria-label="ورق تیتانیوم" inert>
+<span class="prod-item-media"><img src="images/products/ti-sheet-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">ورق تیتانیوم</span>
+<span class="prod-item-code">TI-SHEET-001 · ASTM B265</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-PIPE-001" aria-haspopup="dialog" aria-label="لوله بدون درز تیتانیوم" inert>
+<span class="prod-item-media"><img src="images/products/ti-pipe-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">لوله بدون درز تیتانیوم</span>
+<span class="prod-item-code">TI-PIPE-001 · ASTM B861</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-FORG-002" aria-haspopup="dialog" aria-label="دیسک فورج تیتانیوم" inert>
+<span class="prod-item-media"><img src="images/products/ti-forg-002.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">دیسک فورج تیتانیوم</span>
+<span class="prod-item-code">TI-FORG-002 · ASTM B381</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-FAST-001" aria-haspopup="dialog" aria-label="پیچ تیتانیومی" inert>
+<span class="prod-item-media"><img src="images/products/ti-fast-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">پیچ تیتانیومی</span>
+<span class="prod-item-code">TI-FAST-001 · ASTM F468+</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-POW-001" aria-haspopup="dialog" aria-label="پودر کروی آلیاژ تیتانیوم" inert>
+<span class="prod-item-media"><img src="images/products/ti-pow-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">پودر کروی آلیاژ تیتانیوم</span>
+<span class="prod-item-code">TI-POW-001 · ASTM F2924/F3001</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-WIRE-001" aria-haspopup="dialog" aria-label="سیم تیتانیوم" inert>
+<span class="prod-item-media"><img src="images/products/ti-wire-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">سیم تیتانیوم</span>
+<span class="prod-item-code">TI-WIRE-001 · ASTM B863</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-NITI-001" aria-haspopup="dialog" aria-label="نیکل-تیتانیوم نایتینول" inert>
+<span class="prod-item-media"><img src="images/products/ti-niti-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">نیکل-تیتانیوم نایتینول</span>
+<span class="prod-item-code">TI-NITI-001 · ASTM F2063</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-MESH-001" aria-haspopup="dialog" aria-label="توری تیتانیومی" inert>
+<span class="prod-item-media"><img src="images/products/ti-mesh-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">توری تیتانیومی</span>
+<span class="prod-item-code">TI-MESH-001 · Drawing / spec</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+<button class="prod-item" type="button" data-product="TI-CLAD-001" aria-haspopup="dialog" aria-label="ورق فولاد روکش‌دار تیتانیوم" inert>
+<span class="prod-item-media"><img src="images/products/ti-clad-001.jpg" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>
+<span class="prod-item-copy">
+<span class="prod-item-name">ورق فولاد روکش‌دار تیتانیوم</span>
+<span class="prod-item-code">TI-CLAD-001 · Project spec</span>
+<span class="prod-item-arrow"><span data-i18n="prodItemDetails">جزئیات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+</span>
+</button>
+</div>
+</div>
+</section>
+
+<!-- ============ TECHNICAL INTELLIGENCE + DATA (prototype merge) ============ -->
+<section class="ti-intell" aria-labelledby="intellTitle">
+<div class="wrap">
+<div class="ti-intell-grid">
+<div class="ti-intell-copy">
+<span class="eyebrow" data-i18n="intellEyebrow">Technical Intelligence</span>
+<h2 id="intellTitle" data-i18n="intellTitle">Titanium Technical Data at Your Fingertips</h2>
+<p class="lead mt-2" data-i18n="intellLead">Nine titanium grades across eight alloy families, 42 products and nine ASTM standards — chemistry, mechanics and applications with publication-grade references.</p>
+<a class="btn btn-primary ti-intell-btn" href="grades-standards.html" data-i18n-html="intellBtn">Browse Technical Data <span class="arrow">→</span></a>
+</div>
+<figure class="ti-tile" role="img" aria-label="Ti — Titanium, atomic number 22">
+<span class="ti-tile-num">22</span>
+<span class="ti-tile-sym">Ti</span>
+<span class="ti-tile-name">Titanium</span>
+<span class="ti-tile-weight">47.867</span>
+</figure>
+</div>
+<div class="ti-pills" role="list" aria-label="Specification coverage">
+<span class="ti-pills-label" data-i18n="intellPills">Specification coverage</span>
+<span class="ti-pill" role="listitem"><span class="dot"></span>ASTM B348</span>
+<span class="ti-pill" role="listitem"><span class="dot"></span>ASTM B265</span>
+<span class="ti-pill" role="listitem"><span class="dot"></span>ASTM B381</span>
+<span class="ti-pill" role="listitem"><span class="dot"></span>ASTM B338</span>
+<span class="ti-pill" role="listitem"><span class="dot"></span>ASTM B861</span>
+<span class="ti-pill" role="listitem"><span class="dot"></span>ASTM B863</span>
+</div>
+<div class="ti-stats">
+<div class="ti-stat"><span class="counter" data-to="9">0</span><small data-i18n="intellStatGrades">Titanium grades</small></div>
+<div class="ti-stat"><span class="counter" data-to="42">0</span><small data-i18n="intellStatProducts">Products</small></div>
+<div class="ti-stat"><span class="counter" data-to="8">0</span><small data-i18n="intellStatFamilies">Alloy families</small></div>
+<div class="ti-stat"><span class="counter" data-to="9">0</span><small data-i18n="intellStatStandards">ASTM standards</small></div>
+</div>
 </div>
 </section>
 <!-- ============ CTA BAND ============ -->
@@ -168,13 +604,32 @@
 </div>
 </div>
 </section>
+
+<dialog class="prod-modal" id="productModal" aria-labelledby="prodModalName" data-lenis-prevent aria-modal="true">
+<button class="prod-modal-close" type="button" id="prodModalClose" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<div class="prod-modal-media">
+<img id="prodModalImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""/>
+<span class="prod-modal-id" id="prodModalId"></span>
+</div>
+<div class="prod-modal-body">
+<span class="prod-modal-eyebrow" id="prodModalEyebrow"></span>
+<h3 class="prod-modal-name" id="prodModalName"></h3>
+<div class="prod-modal-std"><small id="prodModalStdKicker"></small><span id="prodModalStd"></span></div>
+<p class="prod-modal-desc" id="prodModalDesc"></p>
+<div class="prod-modal-foot">
+<a class="prod-modal-cta" id="prodModalLink" href="#"><span id="prodModalCtaText"></span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+</div>
+<p class="prod-modal-note" id="prodModalNote"></p>
+</div>
+</dialog>
+
 <div id="footer-slot"></div>
 <button aria-label="Back to top" class="back-to-top" id="backToTop" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"></path></svg></button>
 <script defer src="js/public-api.js"></script>
 <script src="js/data.js"></script><script src="js/datasets.js"></script><script defer="" src="js/site.js?v=metal1"></script>
-<script type="module" src="js/titanium.js?v=journey1"></script>
+<script type="module" src="js/titanium.js?v=hero2"></script>
 <script defer="" src="js/motion.js"></script>
-<script defer src="js/applications.js?v=explore1"></script>
-<script defer src="js/industry-player.js?v=lathe5"></script>
+<script defer src="js/showcase.js?v=showcase2"></script>
+<script defer src="js/atlas.js?v=atlas2"></script>
 <script defer="True" src="js/catalog-tools.js?v=lab2"></script></body>
 </html>

@@ -332,28 +332,52 @@ test("newsletter needs a receipt and keeps the address on incomplete responses",
   } finally { await context.close(); }
 });
 
-test("industry viewer preserves the industry links and resets zoom on mobile", async () => {
+test("cinematic industries slideshow preserves every industry link and is static under reduced motion", async () => {
   const { context, page, errors } = await open("fa");
   try {
-    await page.addInitScript(() => {
-      const original = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function(type, ...args) {
-        return type.startsWith("webgl") ? null : original.call(this, type, ...args);
-      };
-    });
     await page.goto(BASE + "/index.html");
-    const dialog = page.locator("#industry-player");
-    for (const card of await page.locator("#industriesHome .fam-card").all()) {
-      await card.click();
-      await dialog.locator("img").evaluate(el => el.decode());
-      assert.equal(await dialog.locator("a").evaluate(el => el.href), await card.evaluate(el => el.href));
-      const zoom = dialog.locator(".ip-zoom button");
-      assert.equal(await zoom.nth(1).innerText(), "1×");
-      await zoom.last().click();
-      assert.equal(await zoom.nth(1).innerText(), "1.25×");
-      await page.keyboard.press("Escape");
-      await dialog.waitFor({ state: "hidden" });
+    const scenes = page.locator("#industriesHome .ind-cine-scene");
+    assert.equal(await scenes.count(), 5);
+    const hrefs = await scenes.evaluateAll((items) =>
+      items.map((scene) => {
+        const cta = scene.querySelector(".ind-cine-cta");
+        return { href: cta.getAttribute("href"), industry: scene.getAttribute("data-industry") };
+      }),
+    );
+    // every scene links to its own industry page
+    for (const { href, industry } of hrefs) {
+      assert.ok(href, "scene CTA href missing");
+      assert.equal(href, `industry.html?id=${industry}`);
     }
+    // reduced motion: all scenes visible, static grid, HUD hidden
+    await page.waitForSelector("#indCineStage .ind-cine-slides.is-static");
+    for (const scene of await scenes.all()) {
+      assert.equal(await scene.getAttribute("data-active"), "true");
+      assert.equal(await scene.getAttribute("inert"), null);
+    }
+    assert.equal(await page.locator("#indCineStage .ind-cine-hud").isHidden(), true);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test("cinematic industries slideshow advances automatically and pauses on hover", async () => {
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    reducedMotion: "no-preference",
+  });
+  await context.route(/https:\/\/(fonts|cdn|cdnjs)/, (route) => route.abort());
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  try {
+    await page.goto(BASE + "/index.html");
+    await page.waitForSelector("#indCineStage .ind-cine-scene[data-active='true']");
+    assert.equal(await page.locator("#indCineStage .ind-cine-scene[data-active='true']").count(), 1);
+    assert.equal(await page.locator("#indCineStage .ind-cine-scene:not([data-active='true'])[inert]").count(), 4);
+    const counter = await page.locator("#indCineStage .ind-cine-counter b").innerText();
+    await page.hover("#indCineStage");
+    await page.waitForTimeout(1200);
+    assert.equal(await page.locator("#indCineStage .ind-cine-counter b").innerText(), counter);
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });
