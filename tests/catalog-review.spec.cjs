@@ -333,7 +333,7 @@ test("homepage hero keeps copy, media and dock laid out in both languages and di
       await page.setViewportSize({ width, height: 1000 });
       await page.goto(BASE + "/index.html");
       const poster = page.locator(".hero-poster");
-      assert.equal(await poster.getAttribute("src"), "images/hero/scene-wide.webp");
+      assert.equal(await poster.getAttribute("src"), "images/hero/scene-premium.webp");
       await poster.evaluate((im) => im.decode());
       const box = await page.locator(".ti-copy").boundingBox();
       assert.ok(
@@ -510,7 +510,7 @@ test("daylight application images and CTA photos load without retired imagery or
     );
     assert.equal(
       await page.locator(".hero-poster").getAttribute("src"),
-      "images/hero/scene-wide.webp",
+      "images/hero/scene-premium.webp",
     );
     for (const file of [
       "index.html",
@@ -582,7 +582,7 @@ test("navy replaces turquoise accents while page surfaces and photography stay l
       );
       assert.equal(
         await page.locator(".hero-poster").getAttribute("src"),
-        "images/hero/scene-wide.webp",
+        "images/hero/scene-premium.webp",
       );
       assert.equal(
         await page
