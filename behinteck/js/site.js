@@ -16,12 +16,21 @@
     "actNote": "مدل‌ها نمونه‌های شماتیک گویا هستند؛ انتخاب نهایی تابع مشخصات هر سفارش است.",
     "indToggleAuto": "توقف نمایش خودکار",
     "indToggleAutoStart": "اجرای نمایش خودکار",
-    "sectorStripLabel": "صنایع و کاربردها",
-
     "products": "محصولات",
     "navFamilies": "خانواده‌ها",
     "navFamiliesAll": "نمای کلی همهٔ خانواده‌ها",
     "familyH1": "خانواده‌های محصولات",
+    "alloyTag": "مواد",
+    "alloyHead": "پنج خانوادهٔ آلیاژ، یک منبع استاندارد واحد",
+    "alloyLead": "تیتانیوم محور اصلی این صفحه است — کالای اصلی انتخاب می‌شود. برای هر خانواده، شکل عرضه، گرید و دامنهٔ استاندارد بررسی می‌شود.",
+    "alloyTagTi": "محور اصلی",
+    "alloyTagAlu": "سبک و شکل‌پذیر",
+    "alloyTagNickel": "محیط‌های سخت",
+    "alloyTagSs": "مقاوم در برابر خوردگی",
+    "alloyTagCopper": "رسانای بالا",
+    "alloyVerified": "تأیید شده",
+    "alloyAllMaterials": "همهٔ آلیاژها",
+    "alloySpecAll": "نمای کلی خانواده‌ها",
     "tioraFamiliesTag": "خانواده‌های محصولات",
     "tioraFamiliesHead": "هشت خانواده، یک منبع مشخصات",
     "tioraFamiliesLead": "بازه ابعادی، اشکال مقطع، گریدهای قابل انتخاب و استانداردهای مرتبط هر خانواده — همهٔ دادهٔ واقعی کاتالوگ.",
@@ -264,8 +273,28 @@
     "prodLead": "برخی از محصولات شاخص — روی هر کارت کلیک کنید تا جزئیات آن نمایش داده شود.",
     "prodViewAll": "مشاهده همه محصولات <span class=\"arrow\">→</span>",
     "prodItemDetails": "جزئیات",
+    "prodStripLabel": "محصولات شاخص",
     "prodModalView": "مشاهده محصول",
     "prodModalClose": "بستن",
+    "indCineTitleMedical": "تجهیزات پزشکی و آزمایشگاهی",
+    "indCineTitleGeneral": "ساخت قطعات عمومی",
+    "indCineTitleDesal": "آب‌شیرین‌کن و آب",
+    "indCineTitleArch": "معماری و کالاهای مصرفی",
+    "indCineTitleElectro": "الکتروشیمی و تصفیه آب",
+    "indCineDescMedical": "انتخاب آلیاژ برای قطعات تجهیزات پزشکی و آزمایشگاهی؛ انطباق نهایی و الزامات هر کاربرد باید جداگانه تأیید شود.",
+    "indCineDescGeneral": "خوراک اولیهٔ تراشکاری CNC، پیچ‌و‌مهره، سیم و قطعات صنعتی عمومی برای تولیدکنندگان هر مقیاس.",
+    "indCineDescDesal": "آب‌شیرین‌کن و آب — دما، سرعت جریان، رسوب و خوردگی شیاری باید بررسی شوند؛ دامنهٔ طراحی باید تأیید شود.",
+    "indCineDescArch": "معماری و کالاهای مصرفی — پرداخت، شکل‌دهی، آبکاری رنگی و هزینه؛ شرایط پرداخت و محیط خوردگی مهم است.",
+    "indCineDescElectro": "الکتروشیمی و تصفیه آب — پوشش شیمیایی، بار جریان، چگالی جریان و عمر؛ سیستم پوشش محصول مهندسی مجزا است.",
+    "indCineChipCondenser": "تیوب کندانسور",
+    "indCineChipEvap": "تیوب تبخیرکننده",
+    "indCineChipPipe": "پایپ و اتصالات",
+    "indCineChipSheet": "ورق و نوار",
+    "indCineChipCladding": "روکش و توری",
+    "indCineChipDecor": "قطعات تزئینی",
+    "indCineChipAnode": "آند",
+    "indCineChipMesh": "توری و سبد",
+    "indCineChipElectrode": "الکترود پوشش‌دار",
     "indAero": "تجهیزات و ساخت قطعات عمومی",
     "indOil": "تجهیزات و ساخت قطعات عمومی",
     "indChem": "تجهیزات و ساخت قطعات عمومی",
@@ -544,7 +573,7 @@
     "rfqDesc": "ارسال استعلام خرید آلیاژ در سه مرحله: مشخصات، بازبینی و ارسال — با پیوست فایل فنی.",
     "rfqDetailsPh": "شکل محصول، ابعاد، استاندارد، گواهی‌ها، زمان تحویل و…",
     "navSuppliers": "نمایه تأمین‌کننده",
-    "matLead": "چهار خانوادهٔ اصلی آلیاژها در BEHINTECH با پوشش کامل اشکال، گریدها و استانداردهای بین‌المللی.",
+    "matLead": "پنج خانوادهٔ اصلی آلیاژها در BEHINTECH با پوشش کامل اشکال، گریدها و استانداردهای بین‌المللی.",
     "matTiDesc": "تیتانیوم خالص و آلیاژهای آن؛ عرضه به شکل میلگرد، ورق، لوله و فرم‌های ویژه با مشخصات موردنیاز سفارش.",
     "matAlDesc": "آلیاژهای آلومینیوم ۶xxx و ۷xxx با استحکام بالا برای ساختار و حمل‌ونقل.",
     "matNiDesc": "اینکانل، هاستلی و مونل برای محیط‌های خورنده و دمای بالا.",
@@ -736,6 +765,9 @@
     "toolDownloadCatalog": "دانلود کاتالوگ PDF",
     "toolDownloadSheet": "دانلود دیتاشیت این محصول",
     "toolQuickActions": "دانلودها و مقایسه محصول",
+    "toolProdCount": "محصول",
+    "toolFamilyCount": "خانواده محصولات",
+    "toolStdCount": "استاندارد ASTM",
     "toolBrowse": "انتخاب محصولات"
   },
   "en": {
@@ -744,12 +776,21 @@
     "actNote": "Schematic examples for illustration; final selection follows order-specific requirements.",
     "indToggleAuto": "Pause auto-play",
     "indToggleAutoStart": "Resume auto-play",
-    "sectorStripLabel": "Sectors & applications",
-
     "products": "Products",
     "navFamilies": "Families",
     "navFamiliesAll": "All product families",
     "familyH1": "Product Families",
+    "alloyTag": "Materials",
+    "alloyHead": "Five alloy families, one specification source",
+    "alloyLead": "Titanium is our anchor product — the primary material we supply. For every family, the supply form, grades and the reference standard are checked.",
+    "alloyTagTi": "Anchor product",
+    "alloyTagAlu": "Light & formable",
+    "alloyTagNickel": "Harsh environments",
+    "alloyTagSs": "Corrosion resistant",
+    "alloyTagCopper": "High conductivity",
+    "alloyVerified": "Verified",
+    "alloyAllMaterials": "All alloys",
+    "alloySpecAll": "View all families",
     "tioraFamiliesTag": "Product Families",
     "tioraFamiliesHead": "Eight families, one specification source",
     "tioraFamiliesLead": "Dimensions range, cross-section shapes, selectable grades and related standards for each family — all real catalog data.",
@@ -992,8 +1033,28 @@
     "prodLead": "Some featured titanium products — click a card to see its details.",
     "prodViewAll": "View All Products <span class=\"arrow\">→</span>",
     "prodItemDetails": "Details",
+    "prodStripLabel": "Featured products",
     "prodModalView": "View product",
     "prodModalClose": "Close",
+    "indCineTitleMedical": "Medical & Laboratory Equipment",
+    "indCineTitleGeneral": "General Manufacturing",
+    "indCineTitleDesal": "Desalination & Water",
+    "indCineTitleArch": "Architecture & Consumer Goods",
+    "indCineTitleElectro": "Electrochemical / Water Treatment",
+    "indCineDescMedical": "Materials selection for medical and laboratory equipment; suitability and regulatory requirements must be verified for each application.",
+    "indCineDescGeneral": "CNC machining stock, fasteners, wire and general industrial components for manufacturers of every scale.",
+    "indCineDescDesal": "Desalination & water — seawater temperature, velocity, deposits and crevice corrosion must be verified; the design envelope must be confirmed.",
+    "indCineDescArch": "Architecture & consumer goods — finish, forming, color/anodizing and cost; finish and corrosion environment matter.",
+    "indCineDescElectro": "Electrochemical / water treatment — coating chemistry, loading, current density and lifetime; the coating system is a separate engineered product.",
+    "indCineChipCondenser": "Condenser tube",
+    "indCineChipEvap": "Evaporator tube",
+    "indCineChipPipe": "Pipes & fittings",
+    "indCineChipSheet": "Sheet & strip",
+    "indCineChipCladding": "Cladding & mesh",
+    "indCineChipDecor": "Decorative parts",
+    "indCineChipAnode": "Anode",
+    "indCineChipMesh": "Mesh & basket",
+    "indCineChipElectrode": "Coated electrode",
     "indAero": "Equipment and general component manufacturing",
     "indOil": "Equipment and general component manufacturing",
     "indChem": "Chemical",
@@ -1272,7 +1333,7 @@
     "rfqDesc": "Submit a material inquiry in three steps: specifications, review and submit — with technical file attachments.",
     "rfqDetailsPh": "Product form, dimensions, standard, certificates, delivery time…",
     "navSuppliers": "Supplier Profile",
-    "matLead": "BEHINTECH's core alloy families with full coverage of forms, grades and international standards.",
+    "matLead": "BEHINTECH's five core alloy families — full coverage of forms, grades and international standards.",
     "matTiDesc": "Commercially pure titanium and alloys in bar, sheet, tube and special forms to order-specific requirements.",
     "matAlDesc": "High-strength 6xxx and 7xxx aluminium alloys for structures and transportation.",
     "matNiDesc": "Inconel, Hastelloy and Monel for corrosive and high-temperature environments.",
@@ -1464,6 +1525,9 @@
     "toolDownloadCatalog": "Download catalog PDF",
     "toolDownloadSheet": "Download this datasheet",
     "toolQuickActions": "Product downloads and comparison",
+    "toolProdCount": "Products",
+    "toolFamilyCount": "Product families",
+    "toolStdCount": "ASTM standards",
     "toolBrowse": "Choose products"
   }
 };
@@ -1628,60 +1692,89 @@
     restore();
   }
 
-  function injectLayout() {
-    var headSlot = document.getElementById("header-slot");
-    var footSlot = document.getElementById("footer-slot");
-    if (headSlot) headSlot.outerHTML = headerHTML();
-    if (footSlot) footSlot.outerHTML = footerHTML();
+  function closeMenu(restoreFocus) {
+    document.body.classList.remove("menu-open");
+    var menuBtn = document.getElementById("menuBtn");
+    if (menuBtn) {
+      menuBtn.setAttribute("aria-expanded", "false");
+      if (restoreFocus) menuBtn.focus();
+    }
+  }
+
+  function closeCreator() {
+    var m = document.getElementById("creatorModal");
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    document.body.classList.remove("modal-open");
+    var creatorBtn = document.getElementById("creatorBtn");
+    if (creatorBtn) creatorBtn.focus({ preventScroll: true });
+  }
+
+  /* Document-level listeners — bound exactly once. */
+  var documentLevelBound = false;
+  function bindDocumentOnce() {
+    if (documentLevelBound) return;
+    documentLevelBound = true;
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".site-header")) closeMenu(false);
+      if (e.target.closest("[data-cm-close]")) closeCreator();
+      var d = document.querySelector(".downloads-nav");
+      if (d && !d.contains(e.target)) d.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("menu-open")) {
+        var d = document.querySelector(".downloads-nav");
+        if (d && d.open) return;
+        closeMenu(true);
+      }
+      var d2 = document.querySelector(".downloads-nav");
+      if (d2 && d2.open && e.key === "Escape") {
+        d2.open = false;
+        var summary = d2.querySelector("summary");
+        if (summary) summary.focus();
+      }
+      var m = document.getElementById("creatorModal");
+      if (!m || m.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeCreator(); }
+      if (e.key === "Tab") {
+        var stops = m.querySelectorAll("button, a[href]");
+        var first = stops[0], last = stops[stops.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !m.contains(document.activeElement))) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !m.contains(document.activeElement))) {
+          e.preventDefault(); first.focus();
+        }
+      }
+    });
+    window.matchMedia("(min-width: 1181px)").addEventListener("change", function (e) {
+      if (e.matches) closeMenu(false);
+    });
+  }
+
+  /* Per-render bindings — freshly re-bound on every header/footer render. */
+  function bindHeader() {
     var nav = document.getElementById("mainNav");
     if (nav) initNavHighlight(nav);
 
     var toggle = document.getElementById("langToggle");
     if (toggle) toggle.addEventListener("click", function () {
       lang = lang === "fa" ? "en" : "fa";
-      try { localStorage.setItem("bh-lang", lang); }
-      catch { applyLang(); return; }
+      try { localStorage.setItem("bh-lang", lang); } catch {}
+      renderLayout();
       applyLang();
-      location.reload();
+      if (window.BEHINTECK_SHOWCASE_REFRESH) window.BEHINTECK_SHOWCASE_REFRESH();
     });
+
     var menuBtn = document.getElementById("menuBtn");
-    if (menuBtn) menuBtn.setAttribute("aria-label", lang === "fa" ? "فهرست ناوبری" : "Navigation menu");
-    function closeMenu(restoreFocus) {
-      document.body.classList.remove("menu-open");
-      if (menuBtn) {
-        menuBtn.setAttribute("aria-expanded", "false");
-        if (restoreFocus) menuBtn.focus();
-      }
+    if (menuBtn) {
+      menuBtn.setAttribute("aria-label", lang === "fa" ? "فهرست ناوبری" : "Navigation menu");
+      menuBtn.addEventListener("click", function () {
+        var open = document.body.classList.toggle("menu-open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
     }
-    if (menuBtn) menuBtn.addEventListener("click", function () {
-      var open = document.body.classList.toggle("menu-open");
-      menuBtn.setAttribute("aria-expanded", String(open));
-    });
-    document.addEventListener("click", function (e) {
-      if (!e.target.closest(".site-header")) closeMenu(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && document.body.classList.contains("menu-open")) {
-        // Close an expanded downloads submenu first, then the whole mobile menu.
-        if (downloadsMenu && downloadsMenu.open) return;
-        closeMenu(true);
-      }
-    });
-    window.matchMedia("(min-width: 1181px)").addEventListener("change", function (e) {
-      if (e.matches) closeMenu(false);
-    });
     var downloadsMenu = document.querySelector(".downloads-nav");
-    if (downloadsMenu) {
-      document.addEventListener("click", function (e) {
-        if (!downloadsMenu.contains(e.target)) downloadsMenu.open = false;
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && downloadsMenu.open) {
-          downloadsMenu.open = false;
-          downloadsMenu.querySelector("summary").focus();
-        }
-      });
-    }
+
     var navLinks = document.querySelectorAll(".main-nav a");
     navLinks.forEach(function (a) {
       a.addEventListener("click", function () {
@@ -1695,6 +1788,28 @@
       e.preventDefault();
       if (window.BEHINTECH_API) window.BEHINTECH_API.subscribe(nl);
     });
+    var creatorBtn = document.getElementById("creatorBtn");
+    if (creatorBtn) creatorBtn.addEventListener("click", function () {
+      var m = document.getElementById("creatorModal");
+      if (!m) return;
+      m.hidden = false;
+      document.body.classList.add("modal-open");
+      var x = m.querySelector(".cm-close");
+      if (x) x.focus();
+    });
+  }
+
+  function renderLayout() {
+    var header = document.querySelector(".site-header");
+    if (header) header.outerHTML = headerHTML();
+    else { var headSlot = document.getElementById("header-slot"); if (headSlot) headSlot.outerHTML = headerHTML(); }
+    var footer = document.querySelector(".site-footer");
+    if (footer) footer.outerHTML = footerHTML();
+    else { var footSlot = document.getElementById("footer-slot"); if (footSlot) footSlot.outerHTML = footerHTML(); }
+    bindHeader();
+  }
+
+  function ensureStaticBits() {
     if (!document.getElementById("mobileRfq")) {
       var mr = document.createElement("a");
       mr.className = "mobile-rfq";
@@ -1704,7 +1819,6 @@
       mr.textContent = t("getQuote");
       document.body.appendChild(mr);
     }
-
     if (!document.getElementById("creatorModal")) {
       var cm = document.createElement("div");
       cm.className = "creator-modal";
@@ -1724,39 +1838,12 @@
         '</div></div>';
       document.body.appendChild(cm);
     }
-    var creatorBtn = document.getElementById("creatorBtn");
-    if (creatorBtn) creatorBtn.addEventListener("click", function () {
-      var m = document.getElementById("creatorModal");
-      if (!m) return;
-      m.hidden = false;
-      document.body.classList.add("modal-open");
-      var x = m.querySelector(".cm-close");
-      if (x) x.focus();
-    });
-    function closeCreator() {
-      var m = document.getElementById("creatorModal");
-      if (!m || m.hidden) return;
-      m.hidden = true;
-      document.body.classList.remove("modal-open");
-      if (creatorBtn) creatorBtn.focus({ preventScroll: true });
-    }
-    document.addEventListener("click", function (e) {
-      if (e.target.closest("[data-cm-close]")) closeCreator();
-    });
-    document.addEventListener("keydown", function (e) {
-      var m = document.getElementById("creatorModal");
-      if (!m || m.hidden) return;
-      if (e.key === "Escape") { e.preventDefault(); closeCreator(); }
-      if (e.key === "Tab") {
-        var stops = m.querySelectorAll("button, a[href]");
-        var first = stops[0], last = stops[stops.length - 1];
-        if (e.shiftKey && (document.activeElement === first || !m.contains(document.activeElement))) {
-          e.preventDefault(); last.focus();
-        } else if (!e.shiftKey && (document.activeElement === last || !m.contains(document.activeElement))) {
-          e.preventDefault(); first.focus();
-        }
-      }
-    });
+  }
+
+  function injectLayout() {
+    bindDocumentOnce();
+    renderLayout();
+    ensureStaticBits();
   }
 
   function applyLang() {
@@ -1782,6 +1869,8 @@
     }
     var md = document.querySelector('meta[name="description"][data-i18n-content]');
     if (md) md.setAttribute("content", t(md.getAttribute("data-i18n-content")));
+    var ariaEls = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < ariaEls.length; a++) { ariaEls[a].setAttribute("aria-label", t(ariaEls[a].getAttribute("data-i18n-aria"))); }
   }
 
   /* ---------- helpers ---------- */

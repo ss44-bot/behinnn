@@ -15,18 +15,7 @@
 
   function count(n) { return Number(n || 0).toLocaleString(fa ? "fa-IR" : "en-US"); }
 
-  /* 1 — spec / standard marquee */
-  var track = document.getElementById("tioraStdTrack");
-  if (track && D.standards) {
-    var items = D.standards
-      .map(function (s) {
-        return '<span class="tiora-std-item"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 8 4.5v9.5l-8 4.5-8-4.5V7l8-4.5z"/></svg>' + esc(s.code) + "</span>";
-      })
-      .join('<span class="tiora-std-dot" aria-hidden="true"></span>');
-    track.innerHTML = items + '<span class="tiora-std-dot" aria-hidden="true"></span>' + items;
-  }
-
-  /* 2 — product-family intro */
+  /* 1 — product-family intro */
   var grid = document.getElementById("tioraFamilyIntro");
   if (grid) {
     var standards = D.standards || [];

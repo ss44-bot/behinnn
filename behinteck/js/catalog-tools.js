@@ -506,6 +506,15 @@
         "</a></div></article>"
       );
     }
+    var cover = document.getElementById("catalogCover");
+    if (cover) {
+      var prod = document.getElementById("coverProducts");
+      var fam = document.getElementById("coverFamilies");
+      var std = document.getElementById("coverStandards");
+      if (prod) prod.textContent = (D.products || []).length;
+      if (fam) fam.textContent = (D.families || []).length;
+      if (std) std.textContent = (D.standards || []).length;
+    }
     var docApp = document.getElementById("documentApp");
     if (docApp) {
       var id = new URLSearchParams(location.search).get("id"),
