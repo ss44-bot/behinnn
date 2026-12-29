@@ -1,45 +1,61 @@
 /* ==========================================================================
-   BEHINTECH — Premium Industrial Design System
+   BEHINTECH — Light Industrial Design System
    Titanium & Specialty Alloys B2B Platform
    ----------------------------------------------------------------
-   Palette
-   -- Industrial Navy   #173454
-   -- Deep Graphite     #252C34
-   -- Titanium Silver  #AEB8C2
-   -- Steel Grey        #697784
-   -- Technical White  #F4F6F8
-   -- Pure White        #FFFFFF
-   Typography: Sora / Manrope (EN) · Vazirmatn / Estedad (FA)
+   Surfaces   light #F7F9FB · white cards · pale-blue bands
+   Palette    navy #173454 · charcoal #252B32 · silver #C7CDD4
+              pale blue #EAF1F7 · soft grey #EEF1F4
+   Typography  DM Sans / Manrope (EN) · Vazirmatn (FA) · JetBrains Mono (labels)
    ========================================================================== */
 
 :root {
-  --navy:        #0B111C;   /* deep page navy (v2 — mockup dark system) */
-  --navy-deep:   #05080E;
-  --navy-soft:   #141D2E;
-  --graphite:    #0D1219;
-  --graphite-2:  #141B26;
-  --titanium:    #AEB8C2;
-  --titanium-d:  #8D97A3;
-  --steel:       #697784;
-  --techwhite:   #F4F6F8;
+  /* industrial navy — primary identity */
+  --navy:        #173454;
+  --navy-deep:   #0F2438;
+  --navy-soft:   #243A5E;
+  --navy-pale:   #EAF1F7;   /* pale blue surface */
+
+  /* charcoal + graphite — text & deliberate dark bands */
+  --charcoal:    #252B32;
+  --graphite:    #1C232D;
+  --txt:         #1E2630;
+  --txt-soft:    #46535F;
+  --txt-mute:    #66788D;
+  --steel:       #5A6B7D;
+
+  /* metallic silver family */
+  --titanium:    #C7CDD4;
+  --titanium-d:  #AEB8C2;
+  --soft-grey:   #EEF1F4;
+  --techwhite:   #F7F9FB;
   --white:       #FFFFFF;
-  --accent:      #173454;   /* industrial navy — primary accent */
-  --accent-text: #173454;   /* navy text on light backgrounds (WCAG AA) */
-  --line:        rgba(174, 184, 194, .30);
-  --line-dark:   rgba(255, 255, 255, .12);
-  --txt:         #1A2129;
-  --txt-soft:    #4A5561;
-  --txt-mute:    var(--steel);
-  --txt-inv:     #EEF2F7;
-  --txt-inv-mute: rgba(238, 242, 247, .64);
-  --ff-en: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
-  --ff-fa: "Vazirmatn", "Inter", "Segoe UI", sans-serif;
+
+  /* accents */
+  --accent:      #173454;
+  --accent-text: #173454;
+  --accent-blue: #287FC1;   /* brand blue — interactive accent on light */
+  --accent-cyan: #57C7FF;   /* pale cyan — energy accent */
+  --accent-deep: #14568C;
+
+  /* lines + radii */
+  --line:        rgba(23, 52, 84, .14);
+  --line-strong: rgba(23, 52, 84, .24);
+  --line-dark:   rgba(255, 255, 255, .16);
+
+  /* inverse text on dark bands */
+  --txt-inv:      #F2F6FB;
+  --txt-inv-mute: rgba(232, 238, 246, .72);
+
+  /* type */
+  --ff-en: "DM Sans", "Manrope", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ff-fa: "Vazirmatn", "DM Sans", "Segoe UI", sans-serif;
   --ff-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia", Consolas, monospace;
-  --radius: 12px;
+
+  --radius: 14px;
   --wrap: 1240px;
   --header-h: 74px;
-  --shadow-1: 0 1px 0 rgba(0, 0, 0, .2), 0 8px 24px -12px rgba(0, 0, 0, .5);
-  --shadow-2: 0 2px 0 rgba(0, 0, 0, .3), 0 20px 48px -24px rgba(0, 0, 0, .65);
+  --shadow-1: 0 1px 2px rgba(23, 52, 84, .05), 0 12px 28px -14px rgba(23, 52, 84, .22);
+  --shadow-2: 0 2px 6px rgba(23, 52, 84, .06), 0 28px 54px -28px rgba(23, 52, 84, .34);
 }
 
 /* ---------- reset ---------- */
@@ -47,11 +63,13 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--ff-en);
-  color: var(--txt-inv);
-  background: #0A0E15;
-  line-height: 1.65;
+  color: var(--txt);
+  background: var(--techwhite);
+  line-height: 1.7;
   font-size: 16px;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 [lang="fa"] body, body.rtl { font-family: var(--ff-fa); }
 img { max-width: 100%; display: block; }
@@ -65,7 +83,7 @@ table { border-collapse: collapse; width: 100%; }
 /* ---------- layout ---------- */
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
 .section { padding: 92px 0; position: relative; }
-.section.dark { background: var(--graphite); color: var(--txt-inv); }
+.section.dark { background: var(--navy); color: var(--txt-inv); }
 .section.navy { background: var(--navy); color: var(--txt-inv); }
 .section.white { background: var(--white); color: var(--txt); }
 .section.tight { padding: 56px 0; }
@@ -90,8 +108,8 @@ table { border-collapse: collapse; width: 100%; }
 }
 .tagline-row .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: inline-block; }
 
-h1, h2, h3, h4 { line-height: 1.18; letter-spacing: -.015em; font-weight: 700; }
-h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); }
+h1, h2, h3, h4 { line-height: 1.22; font-weight: 700; letter-spacing: -.02em; }
+h1 { font-size: clamp(2.15rem, 4.6vw, 3.35rem); letter-spacing: -.028em; font-weight: 800; }
 h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
 h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
 h4 { font-size: 1.05rem; }
@@ -184,19 +202,19 @@ body.menu-open .menu-btn span::after { top: 0; transform: rotate(-45deg); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   font-weight: 700; font-size: .95rem;
-  padding: 13px 26px; border-radius: var(--radius);
+  padding: 14px 28px; border-radius: 14px;
   border: 1.5px solid transparent;
-  cursor: pointer; transition: all .2s ease;
-  letter-spacing: .02em; white-space: nowrap;
+  cursor: pointer; transition: all .22s cubic-bezier(.2,.7,.2,1);
+  letter-spacing: .01em; white-space: nowrap;
 }
 .btn .arrow { transition: transform .2s; font-size: .85em; }
 .btn:hover .arrow { transform: translateX(4px); }
-.btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
-.btn-primary:hover { background: var(--navy-soft); border-color: var(--navy-soft); }
+.btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 10px 22px -12px rgba(23,52,84,.5); }
+.btn-primary:hover { background: var(--navy-deep); border-color: var(--navy-deep); transform: translateY(-2px); box-shadow: 0 14px 26px -12px rgba(23,52,84,.55); }
 .btn-gold { background: var(--accent); color: #1A2129; border-color: var(--accent); }
 .btn-gold:hover { filter: brightness(1.08); }
 .btn-outline { border-color: var(--navy); color: var(--navy); background: transparent; }
-.btn-outline:hover { background: var(--navy); color: #fff; }
+.btn-outline:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
 .btn-outline-light { border-color: var(--titanium); color: var(--txt-inv); background: transparent; }
 .btn-outline-light:hover { background: rgba(255,255,255,.08); }
 .btn-ghost-light { color: var(--txt-inv); border-color: var(--line-dark); }
@@ -1130,12 +1148,8 @@ h1.title-shine::after, h2.title-shine::after {
 
 /* ---------- buttons: pill shape, red primary ---------- */
 .btn { border-radius: 999px; font-weight: 600; letter-spacing: .01em; }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn-primary:hover { background: #0f2438; border-color: #0f2438; color: #fff; }
 .btn-gold { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn-gold:hover { background: #0f2438; border-color: #0f2438; color: #fff; filter: none; }
-.btn-outline { border-color: rgba(255, 255, 255, .45); color: #fff; background: transparent; }
-.btn-outline:hover { background: rgba(255, 255, 255, .1); border-color: #fff; color: #fff; }
 .section.white .btn-outline, .section.white .btn-outline:hover {
   border-color: #0F141B; color: #0F141B; background: transparent;
 }
@@ -1383,12 +1397,20 @@ html[data-theme="light"] .hero-spec .hs-num small { color: var(--steel); }
 html[data-theme="light"] .hero .btn-outline-light { border-color: rgba(22, 40, 63, .5); color: #173454; }
 html[data-theme="light"] .hero .btn-outline-light:hover { background: rgba(22, 40, 63, .08); border-color: #173454; color: #173454; }
 
-/* page head (inner pages) */
+/* page head (inner pages) — airy branded plume of silver-blue gradient */
 html[data-theme="light"] .page-head {
-  background: #FFFFFF; color: var(--txt);
+  background:
+    radial-gradient(90% 150% at 88% -40%, rgba(87, 199, 255, .14), transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, #F4F8FC 100%);
+  color: var(--txt);
   border-bottom-color: var(--line);
 }
-html[data-theme="light"] .page-head h1 { color: #10151C; }
+html[data-theme="light"] .page-head::after {
+  content: ""; position: absolute; left: 12%; right: 12%; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-blue) 35%, var(--accent-cyan) 50%, var(--accent-blue) 65%, transparent);
+  opacity: .8;
+}
+html[data-theme="light"] .page-head h1 { color: var(--navy); }
 html[data-theme="light"] .page-head .btn-outline-light { border-color: rgba(22, 40, 63, .5); color: #173454; }
 html[data-theme="light"] .page-head .btn-outline-light:hover { background: rgba(22, 40, 63, .08); border-color: #173454; color: #173454; }
 html[data-theme="light"] .breadcrumb { color: var(--steel); }
@@ -1857,3 +1879,60 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 480px) {
   .cm-card { padding: 30px 18px 24px; }
 }
+
+/* ==========================================================================
+   Persian-first typographic safety net
+   Persian script is connected: letter-spacing breaks letter joins and
+   text-transform/uppercase do nothing but bloat the look. Keep all tracked
+   mono labels EN-only; Persian copy stays clean, tight, and human.
+   ========================================================================== */
+[lang="fa"] :not([dir="ltr"]) {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+[lang="fa"] .eyebrow,
+[lang="fa"] .tagline-row,
+[lang="fa"] .brand-sub,
+[lang="fa"] .section-head h3,
+[lang="fa"] .section-head .eyebrow,
+[lang="fa"] .page-head h1,
+[lang="fa"] .doc-meta,
+[lang="fa"] .footer-news h5,
+[lang="fa"] .sb-label,
+[lang="fa"] .app-kicker,
+[lang="fa"] .atlas-kicker,
+[lang="fa"] .split-head h3,
+[lang="fa"] .ti-eyebrow,
+[lang="fa"] .ti-dock-sub,
+[lang="fa"] .ti-tile-name,
+[lang="fa"] .ti-scroll a,
+[lang="fa"] .trust-item h4,
+[lang="fa"] h1, [lang="fa"] h2, [lang="fa"] h3, [lang="fa"] h4,
+[lang="fa"] .section-head, [lang="fa"] .ti-intell .eyebrow,
+[lang="fa"] .process-eyebrow, [lang="fa"] .process-step-num,
+[lang="fa"] .shape-strip-label {
+  font-family: var(--ff-fa) !important;
+}
+[lang="fa"] h1, [lang="fa"] h2 { line-height: 1.38 !important; }
+[lang="fa"] .lead { line-height: 1.9; }
+
+/* Vazirmatn for every Persian label/body-copy container explicitly styled with the Latin face. */
+[lang="fa"] .ti-h1, [lang="fa"] .ti-h1 em, [lang="fa"] .ti-desc, [lang="fa"] .ti-dock-title,
+[lang="fa"] .ti-dock-name, [lang="fa"] .ti-indicators span, [lang="fa"] .shape-thumb span,
+[lang="fa"] .fam-card .fc-label, [lang="fa"] .process-title, [lang="fa"] .process-lead,
+[lang="fa"] .process-step h3, [lang="fa"] .process-step p, [lang="fa"] .cta-copy h2,
+[lang="fa"] .cta-copy .lead, [lang="fa"] .trust-item p, [lang="fa"] .ti-intell h2,
+[lang="fa"] .ti-intell .lead, [lang="fa"] .ti-stat small, [lang="fa"] .app-stack-head h2,
+[lang="fa"] .app-stack-head p.lead, [lang="fa"] .split-head .section-head .lead,
+[lang="fa"] .process-eyebrow, [lang="fa"] .eyebrow.process-eyebrow,
+[lang="fa"] .shape-thumb--cta, [lang="fa"] .process-visual-tag,
+[lang="fa"] .act-title, [lang="fa"] .act-desc, [lang="fa"] .act-link,
+[lang="fa"] .act-note, [lang="fa"] .act-badge, [lang="fa"] .act-head .lead,
+[lang="fa"] .act-head .section-head .lead {
+  font-family: var(--ff-fa) !important;
+}
+[lang="fa"] .act-desc { line-height: 1.85 !important; }
+[lang="fa"] .act-title { line-height: 1.45 !important; }
+[lang="fa"] .ti-h1 { line-height: 1.4 !important; }
+[lang="fa"] .ti-desc { line-height: 1.85; }
+[lang="fa"] .process-visual-tag { white-space: normal; }
