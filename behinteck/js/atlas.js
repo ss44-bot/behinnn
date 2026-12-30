@@ -1,9 +1,8 @@
 /* ==========================================================================
-   BEHINTECK — Titanium Application Atlas (card stack)
-   Swipeable stack of 8 industry reference cards (colour-matched background).
-   No autoplay, no video — cards are peelable via pointer / keyboard / buttons.
-   Respects prefers-reduced-motion (no physics, arrows + dots only).
-   Assets: images/atlas/*.webp — verified via docs/atlas-assets.md
+   BEHINTECK — Titanium Application Atlas (simple fade/slide carousel)
+   8 industry reference cards — one at a time, smooth directional slide.
+   No peel/drag. Sober TIORA palette. Reduced-motion: instant switch.
+   Assets: images/atlas/*.webp
    ========================================================================== */
 (function () {
   "use strict";
@@ -15,8 +14,6 @@
   try { lang = localStorage.getItem("bh-lang") === "en" ? "en" : "fa"; }
   catch (e) { lang = "fa"; }
   var t = function (fa, en) { return lang === "fa" ? fa : en; };
-
-  var SVGNS = "http://www.w3.org/2000/svg";
 
   /* ---------- data (illustrative renders unless marked verified) ---------- */
   var CARDS = [
@@ -36,8 +33,7 @@
       alt: t(
         "پروانه کمپرسور تیتانیوم روی پس‌زمینه روشن استودیویی",
         "Rendered titanium aerospace compressor blade on a light studio background"
-      ),
-      tint: "#2f7fc4", tintDeep: "#1d5a92", bg: "#e8eff7", glow: "rgba(47,127,196,.30)"
+      )
     },
     {
       id: "ATLAS-02",
@@ -55,8 +51,7 @@
       alt: t(
         "صفحه ارتوپدی تیتانیوم با سوراخ‌های رزوه‌دار",
         "Rendered titanium orthopedic bone plate with threaded holes"
-      ),
-      tint: "#1c8a6d", tintDeep: "#11715a", bg: "#e6f3ec", glow: "rgba(28,138,109,.28)"
+      )
     },
     {
       id: "ATLAS-03",
@@ -74,8 +69,7 @@
       alt: t(
         "صفحه لوله‌بها تیتانیوم با آرایش شعاعی لوله‌های مبدل",
         "Rendered titanium tubesheet with a radial array of exchange tubes"
-      ),
-      tint: "#b45309", tintDeep: "#8a3f06", bg: "#faf1e7", glow: "rgba(180,83,9,.26)"
+      )
     },
     {
       id: "ATLAS-04",
@@ -93,8 +87,7 @@
       alt: t(
         "شافت پمپ تیتانیوم ماشین‌کاری‌شده با پروفیل پله‌ای و شیار کلیدی",
         "Rendered machined titanium pump shaft with stepped profile and keyway"
-      ),
-      tint: "#0e7090", tintDeep: "#0a5670", bg: "#e6f1f5", glow: "rgba(14,112,144,.28)"
+      )
     },
     {
       id: "ATLAS-05",
@@ -112,8 +105,7 @@
       alt: t(
         "دسته لوله‌های کندانسور تیتانیوم با دیافراگم‌های یکپارچه",
         "Rendered titanium condenser tube bundle with integral baffles"
-      ),
-      tint: "#5b4ba8", tintDeep: "#443782", bg: "#efecf7", glow: "rgba(91,74,168,.26)"
+      )
     },
     {
       id: "ATLAS-06",
@@ -131,8 +123,7 @@
       alt: t(
         "میل‌لنگ تیتانیوم با سوراخ ماشین‌کاری‌شده و انتهای تقسیم‌شده",
         "Rendered titanium connecting rod with machined bore and split big end"
-      ),
-      tint: "#a8324a", tintDeep: "#85263a", bg: "#faecef", glow: "rgba(168,50,74,.26)"
+      )
     },
     {
       id: "ATLAS-07",
@@ -150,8 +141,7 @@
       alt: t(
         "پره‌تور پمپ تیتانیوم ماشین‌کاری‌شده با پره‌های عبوری شعاعی",
         "Rendered machined titanium pump impeller with radial curved vanes"
-      ),
-      tint: "#4b5f78", tintDeep: "#394a5e", bg: "#eceff3", glow: "rgba(75,95,120,.28)"
+      )
     },
     {
       id: "ATLAS-08",
@@ -169,8 +159,7 @@
       alt: t(
         "گیره سيت دوچرخه تیتانیوم با پوشش آندایز",
         "Rendered anodized titanium bike stem clamp and fork brace"
-      ),
-      tint: "#2f7a45", tintDeep: "#245e34", bg: "#ebf3ec", glow: "rgba(47,122,69,.26)"
+      )
     }
   ];
 
@@ -200,12 +189,7 @@
 
   var count = CARDS.length;
   var front = 0;
-  var dragging = false;
-  var peeling = false;
-  var startX = 0;
-  var startY = 0;
-  var startT = 0;
-  var PEEL_THRESHOLD = 96;
+  var dir = 1;
   var cards = [];
   var dots = [];
 
@@ -217,9 +201,6 @@
     el.setAttribute("aria-roledescription", "slide");
     el.setAttribute("aria-label", (i + 1) + " / " + count + " — " + card.component);
     el.setAttribute("data-id", card.id);
-    el.style.setProperty("--card-tint", card.tint);
-    el.style.setProperty("--card-tint-deep", card.tintDeep || card.tint);
-    el.style.setProperty("--card-tint-glow", card.glow);
 
     var visual = document.createElement("div");
     visual.className = "app-card-media";
@@ -228,6 +209,7 @@
     img.alt = card.alt;
     img.width = 1080; img.height = 810;
     img.loading = "lazy";
+    img.decoding = "async";
     try { img.draggable = false; } catch (e) { /* noop */ }
     visual.appendChild(img);
 
@@ -314,7 +296,7 @@
       d.className = "app-stack-dot";
       d.setAttribute("aria-label", (i + 1) + " — " + card.component);
       d.setAttribute("aria-pressed", i === front ? "true" : "false");
-      d.addEventListener("click", function () { setFront(i, false); });
+      d.addEventListener("click", function () { setFront(i, i - front); });
       dotsWrap.appendChild(d);
       dots.push(d);
     });
@@ -327,34 +309,22 @@
       stack.appendChild(el);
     });
     buildDots();
-    total();
-  }
-
-  function total() {
     counterTotal.textContent = "/ " + String(count).padStart(2, "0");
   }
 
   /* ---------- rendering ---------- */
-  function positionOf(i) {
-    return (i - front + count) % count;
-  }
-
   function paint() {
-    var c = CARDS[front];
-    root.style.setProperty("--stack-glow", c.glow);
-    root.style.setProperty("--stack-bg", c.bg);
-    root.style.setProperty("--stack-accent", c.tint);
+    var sign = (dir > 0 ? 1 : -1) * (rtl ? -1 : 1);
+    stage.style.setProperty("--dir", (sign * 52) + "px");
 
     for (var i = 0; i < count; i++) {
-      var pos = positionOf(i);
-      var card = cards[i];
-      card.setAttribute("data-pos", String(pos));
-      var top = pos === 0;
-      card.classList.toggle("is-top", top);
-      card.setAttribute("aria-hidden", top ? "false" : "true");
-      card.querySelector("img").loading = top ? "eager" : "lazy";
-      card.querySelectorAll("a, button, [tabindex]").forEach(function (el) {
-        el.tabIndex = top ? 0 : -1;
+      var el = cards[i];
+      var top = i === front;
+      el.classList.toggle("is-top", top);
+      el.setAttribute("aria-hidden", top ? "false" : "true");
+      el.querySelector("img").loading = top ? "eager" : "lazy";
+      el.querySelectorAll("a, button, [tabindex]").forEach(function (node) {
+        node.tabIndex = top ? 0 : -1;
       });
     }
 
@@ -367,117 +337,30 @@
     stage.setAttribute("data-state", "idle");
   }
 
-  function setFront(i, allowPeel) {
-    if (peeling) return;
-    front = ((i % count) + count) % count;
+  function setFront(i, signedDelta) {
+    var next = ((i % count) + count) % count;
+    if (signedDelta !== undefined) dir = Math.sign(signedDelta) || 1;
+    else dir = ((next - front + count) % count) <= count / 2 ? 1 : -1;
+    front = next;
     paint();
   }
 
-  /* ---------- drag-to-peel (only the top card) ---------- */
-  var dragTarget = null;
-
-  function assignDragTarget() {
-    for (var i = 0; i < count; i++) {
-      if (positionOf(i) === 0) { dragTarget = cards[i]; return; }
-    }
-    dragTarget = null;
-  }
-
-  function onPointerDown(e) {
-    if (reduce.matches || peeling) return;
-    assignDragTarget();
-    if (!dragTarget) return;
-    if (e.button !== undefined && e.button !== 0) return;
-    if (e.target.closest && e.target.closest("a, button, input, textarea")) return;
-    dragging = true;
-    stage.setAttribute("data-state", "dragging");
-    startX = e.clientX;
-    startY = e.clientY;
-    startT = Date.now();
-    dragTarget.classList.add("is-dragging");
-  }
-
-  function onPointerMove(e) {
-    if (!dragging || !dragTarget) return;
-    var dx = e.clientX - startX;
-    var dy = e.clientY - startY;
-    var r = dx * 0.05;
-    dragTarget.style.transform = "translate(" + dx + "px," + (dy * 0.35) + "px) rotate(" + r + "deg)";
-  }
-
-  function onPointerUp(e) {
-    if (!dragging || !dragTarget) return;
-    dragging = false;
-    var target = dragTarget;
-    target.classList.remove("is-dragging");
-    stage.setAttribute("data-state", "idle");
-    var dx = e.clientX - startX;
-    var dy = e.clientY - startY;
-    var dt = Math.max(1, Date.now() - startT);
-    var velocity = Math.abs(dx) / dt;
-    var shouldPeel = (Math.abs(dx) > PEEL_THRESHOLD)
-      || (Math.abs(dy) > 160)
-      || (Math.abs(dx) > 56 && velocity > 0.35);
-    target.style.transform = "";
-    if (shouldPeel && !reduce.matches) {
-      peel(dx);
-    }
-  }
-
-  function onPointerCancel(e) {
-    if (!dragging || !dragTarget) return;
-    dragging = false;
-    dragTarget.classList.remove("is-dragging");
-    dragTarget.style.transform = "";
-    stage.setAttribute("data-state", "idle");
-  }
-
-  function peel(dx) {
-    if (peeling) return;
-    peeling = true;
-    stage.setAttribute("data-state", "peeling");
-    var target = null;
-    for (var i = 0; i < count; i++) {
-      if (positionOf(i) === 0) { target = cards[i]; break; }
-    }
-    if (!target) { peeling = false; stage.setAttribute("data-state", "idle"); return; }
-    var dir = rtl ? -Math.sign(dx || -1) : Math.sign(dx || 1);
-    var tw = stack.offsetWidth;
-    var offX = dir * (tw * 0.9 + 60);
-    var rot = dir * 20;
-    target.style.transition = "transform .55s cubic-bezier(.36,.66,.3,1), opacity .4s ease";
-    target.style.transform = "translate(" + offX + "px, -40px) rotate(" + rot + "deg)";
-    target.style.opacity = "0";
-    window.setTimeout(function () {
-      target.style.transition = "";
-      target.style.transform = "";
-      target.style.opacity = "";
-      peeling = false;
-      setFront(front + 1, false);
-    }, 540);
-  }
-
   /* ---------- controls ---------- */
-  prevBtn.addEventListener("click", function () { setFront(front - 1, false); reauto(); drawAutoBtn(); });
-  nextBtn.addEventListener("click", function () { setFront(front + 1, false); reauto(); drawAutoBtn(); });
-  resetBtn.addEventListener("click", function () { setFront(0, false); reauto(); drawAutoBtn(); });
-
-  stage.addEventListener("pointerdown", onPointerDown);
-  stage.addEventListener("pointermove", onPointerMove);
-  stage.addEventListener("pointerup", onPointerUp);
-  stage.addEventListener("pointercancel", onPointerCancel);
+  prevBtn.addEventListener("click", function () { setFront(front - 1, -1); reauto(); drawAutoBtn(); });
+  nextBtn.addEventListener("click", function () { setFront(front + 1, 1); reauto(); drawAutoBtn(); });
+  resetBtn.addEventListener("click", function () { setFront(0, 1); reauto(); drawAutoBtn(); });
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     if (e.target && !root.contains(e.target)) return;
     var isNext = rtl ? e.key === "ArrowLeft" : e.key === "ArrowRight";
     e.preventDefault();
-    setFront(front + (isNext ? 1 : -1), false);
+    setFront(front + (isNext ? 1 : -1), isNext ? 1 : -1);
     reauto();
     drawAutoBtn();
   });
 
-  /* ---------- autoplay (auto-advance stack) ---------- */
+  /* ---------- autoplay (auto-advance) ---------- */
   var AUTO_MS = 5200;
   var autoToggled = false, autoHovering = false, autoFocusing = false, autoTimer = null;
   function autoPaused() { return autoToggled || autoHovering || autoFocusing; }
@@ -492,8 +375,8 @@
   }
   function stopAuto() { if (autoTimer) { window.clearTimeout(autoTimer); autoTimer = null; } }
   function autoTick() {
-    if (!autoPaused() && !document.hidden && !peeling && !dragging && !reduce.matches) {
-      setFront(front + 1, false);
+    if (!autoPaused() && !document.hidden && !reduce.matches) {
+      setFront(front + 1, 1);
     }
     stopAuto();
     autoTimer = window.setTimeout(autoTick, AUTO_MS);
@@ -523,17 +406,24 @@
     if (autoBtn) autoBtn.setAttribute("aria-label", autoPaused() ? tLocal("atlasResume", "Resume auto-play") : tLocal("atlasPause", "Pause auto-play"));
   }
 
-  if (hint) hint.setAttribute("aria-label", tLocal("appStackHint", "Drag the top card to peel it away"));
+  if (hint) hint.setAttribute("aria-label", tLocal("appStackHint", "Use arrows or dots to browse"));
 
   /* ---------- init ---------- */
   if (window.ResizeObserver) {
     new ResizeObserver(sizeStage).observe(stack);
+    new ResizeObserver(sizeStage).observe(stage);
   }
-  if (window.ResizeObserver) new ResizeObserver(sizeStage).observe(stage);
   window.addEventListener("resize", sizeStage);
 
   build();
+
+  /* prevent the first-paint flash of fade-in animation */
+  stage.classList.add("no-anim");
   paint();
+  window.requestAnimationFrame(function () {
+    window.requestAnimationFrame(function () { stage.classList.remove("no-anim"); });
+  });
+
   applyLabels();
   drawAutoBtn();
   startAuto();

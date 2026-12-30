@@ -45,7 +45,7 @@ const { chromium } = require("@playwright/test");
         );
       });
       const filename =
-        (p ? p.id : "BEHINTECH-Catalog") +
+        (p ? p.id : "BEHINTECK-Catalog") +
         (lang === "en" ? "-en" : "") +
         ".pdf";
       await page.pdf({

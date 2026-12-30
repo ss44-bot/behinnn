@@ -177,7 +177,7 @@ export function orderList() {
     a.href = URL.createObjectURL(
       new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }),
     );
-    a.download = "BEHINTECH-weights.csv";
+    a.download = "BEHINTECK-weights.csv";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };

@@ -8,6 +8,7 @@ import staticFiles from "@fastify/static";
 import { readFile } from "node:fs/promises";
 import { randomBytes, randomUUID } from "node:crypto";
 import { basename } from "node:path";
+import vm from "node:vm";
 import { z } from "zod";
 import sharp from "sharp";
 import { type Database, transaction, root } from "./db.js";
@@ -181,15 +182,51 @@ export async function buildApp(db: Database, config: Config) {
     };
   });
   // Preserve the existing synchronous bilingual catalog scripts and all their consumers.
+  // The seed only carries the 8 validated public collections; the frontend-only
+  // structures (core_products, additional_products, meta) live in the static data.js
+  // alongside the full static catalog, so they are read from there and merged with
+  // the published catalog. Products are transformed from the family grouping exactly
+  // as the static data.js does at load time, so the backend deployment renders the
+  // same product family fields as the static deployment.
+  const staticDataSource = await readFile(root + "behinteck/js/data.js", "utf8");
+  const staticDataCtx = { window: {} };
+  vm.createContext(staticDataCtx);
+  vm.runInContext(staticDataSource, staticDataCtx);
+  const staticCatalog = (staticDataCtx.window as Record<string, any>).BEHINTECK || {};
+
+  const applyFamilyTransform = (catalog: any): any => {
+    if (!catalog || typeof catalog !== "object") return catalog;
+    const products = Array.isArray(catalog.products) ? catalog.products : [];
+    const families = Array.isArray(catalog.families) ? catalog.families : [];
+    for (const family of families) {
+      if (!family || !Array.isArray(family.products)) continue;
+      for (const id of family.products) {
+        const p = products.find((q: any) => q && q.id === id);
+        if (p) {
+          p.legacy_cat = p.cat;
+          p.family = family.id;
+          p.cat = family.name;
+          p.cat_fa = family.fa;
+        }
+      }
+    }
+    return catalog;
+  };
+
+  const serveDataJs = (published: any): string => {
+    const merged: Record<string, any> = Object.assign({}, published);
+    for (const key of ["core_products", "additional_products", "meta"]) {
+      if (staticCatalog[key]) merged[key] = staticCatalog[key];
+    }
+    applyFamilyTransform(merged);
+    return "window.BEHINTECK=" + JSON.stringify(merged) + ";";
+  };
+
   app.get("/js/data.js", async (_, reply) =>
     reply
       .type("application/javascript")
       .header("Cache-Control", "no-cache")
-      .send(
-        "window.BEHINTECK=" +
-          JSON.stringify(publicSafe((await cms()).published_catalog)) +
-          ";",
-      ),
+      .send(serveDataJs(publicSafe((await cms()).published_catalog) || {})),
   );
   app.get("/js/datasets.js", async (_, reply) =>
     reply

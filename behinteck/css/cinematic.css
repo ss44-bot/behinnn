@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BEHINTECH — cinematic industries slideshow + continuous product marquee
+   BEHINTECK — cinematic industries slideshow + continuous product marquee
    Full-bleed scenes · Ken Burns zoom · staggered copy entrance
    Reduced motion = static grid, no animation, FOUC-safe.
    ========================================================================== */
@@ -196,6 +196,7 @@
   .ind-cine-hud { display: none; }
   .ind-cine-progress { display: none; }
 }
+.ind-cine-stage:has(.ind-cine-slides.is-static) { height: auto; overflow: visible; background: transparent; border-block: 0; width: 100%; padding: 0 22px 44px; }
 .ind-cine-slides.is-static { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .ind-cine-slides.is-static .ind-cine-scene { position: relative; grid-area: auto; opacity: 1 !important; visibility: visible !important; transform: none !important; transition: none !important; min-height: 190px; border-radius: 20px; overflow: hidden; }
 .ind-cine-slides.is-static .ind-cine-media img { animation: none !important; transform: none !important; }
@@ -213,6 +214,10 @@
   .ind-cine-cta { margin-top: 12px; }
   .ind-cine-hud { padding-inline: 14px; bottom: 4px; }
   .ind-cine-btn, .ind-cine-auto { width: 42px; height: 42px; }
+  /* static presentation: real cards, not a clipped carousel */
+  .ind-cine-stage:has(.ind-cine-slides.is-static) { padding: 0 16px 38px; }
+  .ind-cine-slides.is-static { grid-template-columns: 1fr; gap: 12px; }
+  .ind-cine-slides.is-static .ind-cine-scene { min-height: 168px; border-radius: 18px; }
 }
 
 /* ---------------- continuous product marquee ---------------- */

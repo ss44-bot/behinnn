@@ -21,7 +21,7 @@
       "</a></div></section>";
     return;
   }
-  document.title = S.name(p) + " | BEHINTECH";
+  document.title = S.name(p) + " | BEHINTECK";
   function row(key, value) {
     return "<div><dt>" + e(key) + "</dt><dd>" + value + "</dd></div>";
   }
@@ -56,8 +56,11 @@
   var knownStandards = D.standards.filter(function (s) {
     return s.code === p.std;
   });
+  var fam = D.families ? D.families.find(function (f) { return f.id === p.family; }) : null;
   var technical =
-    '<div class="technical-panel"><div class="technical-copy"><h3>' +
+    '<div class="technical-panel"><div class="technical-copy">' +
+    (fam ? '<a class="tiora-family-link" href="families.html?family=' + e(fam.id) + '">' + e(l("خانوادهٔ محصولات", "Product family")) + " · " + e(fa ? fam.fa : fam.name) + " →</a>" : "") +
+    '<h3>' +
     l("مشخصات فنی", "Technical specifications") +
     '</h3><dl class="section-specs">' +
     plainRow(

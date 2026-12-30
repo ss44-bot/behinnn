@@ -263,7 +263,7 @@ test("draft stays private; optimistic locking, publish and version history work"
     await app.inject({ url: "/api/admin/catalog", headers: { cookie } })
   ).json();
   draft.catalog.products[0].fa = "نام آزمایشی";
-  draft.content.en.aboutTitle = "Edited | BEHINTECH";
+  draft.content.en.aboutTitle = "Edited | BEHINTECK";
   const saved = await app.inject({
     method: "PUT",
     url: "/api/admin/catalog",

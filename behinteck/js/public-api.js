@@ -136,7 +136,7 @@
       button.disabled = false;
     }
   }
-  window.BEHINTECH_API = { send: send, subscribe: subscribe, status: status };
+  window.BEHINTECK_API = { send: send, subscribe: subscribe, status: status };
   document.addEventListener("DOMContentLoaded", function () {
     if (demo) setTimeout(function () {
       document.querySelectorAll("#contactForm, #rfqForm, #nlForm").forEach(function (form) {

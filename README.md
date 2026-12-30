@@ -1,4 +1,4 @@
-# BEHINTECH
+# BEHINTECK
 
 Bilingual Persian/English alloy catalog, interactive 3D weight calculator, and an optional database-backed operations/CMS service.
 

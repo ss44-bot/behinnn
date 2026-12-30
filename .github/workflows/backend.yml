@@ -62,7 +62,7 @@ jobs:
           trap 'kill "$pid"' EXIT
           node --input-type=module -e 'for(let i=0;i<30;i++){try{if((await fetch("http://127.0.0.1:8080/")).ok)process.exit(0);}catch{} await new Promise(r=>setTimeout(r,1000));} process.exit(1);'
           NODE_PATH="$PWD/backend/node_modules" node --test tests/site-quality.spec.cjs
-      - run: docker build -t behintech:test .
+      - run: docker build -t behinteck:test .
 
       - name: Compose deployment smoke test with least-privilege runtime role
         run: |

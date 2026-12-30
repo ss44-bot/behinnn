@@ -2076,3 +2076,91 @@ html[data-theme="light"] .section.navy .btn-gold:hover {
   border-color: #e8eef5;
   color: #173454;
 }
+
+/* ==========================================================================
+   BEAUTIFY — premium sheet surface (screen)
+   Keeps the print contract: same .sheet-page structure and break rules.
+   ========================================================================== */
+.document-section { background: linear-gradient(180deg, #EDF2F8 0%, #F5F8FC 100%); padding-bottom: 56px; }
+.sheet-page {
+  background: #fff;
+  border: 1px solid #dfe7ee;
+  border-radius: 18px;
+  padding: 0 0 28px;
+  margin: 34px 0;
+  box-shadow: 0 18px 46px -24px rgba(23, 52, 84, .28);
+  overflow: hidden;
+}
+.sheet-top {
+  direction: ltr;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 20px 26px;
+  border: 0;
+  background: linear-gradient(115deg, #0e2038 0%, #173454 52%, #1f5f93 100%);
+  color: #cfe2f4;
+}
+.sheet-top strong { color: #fff; font: 800 19px/1 var(--ff-en); letter-spacing: .16em; }
+.sheet-top span { font: 600 11px/1 var(--ff-mono); letter-spacing: .1em; color: #9fc7ea; }
+.sheet-heading {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 26px; align-items: center;
+  padding: 26px 30px 6px;
+  margin: 0;
+  background: #fff;
+}
+.sheet-heading .eyebrow { color: #2f7dc4; font: 700 10.5px/1.4 var(--ff-en); letter-spacing: .22em; text-transform: uppercase; }
+.sheet-heading h2 { font: 800 clamp(1.45rem, 2.3vw, 1.9rem)/1.25 var(--ff-en); color: #173454; letter-spacing: -.01em; margin: 12px 0 10px; }
+.sheet-heading p { font-size: 13.5px; line-height: 1.85; color: #44566b; margin: 0; max-width: 46ch; }
+.sheet-heading img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid #dde5ec;
+  box-shadow: 0 10px 26px -16px rgba(23, 52, 84, .35);
+}
+.sheet-specs { display: grid; grid-template-columns: 1fr; gap: 0; padding: 18px 30px 4px; margin: 0; border-top: 1px solid #e3eaf2; }
+.sheet-specs > div {
+  display: grid; grid-template-columns: 150px 1fr; gap: 15px; align-items: baseline;
+  padding: 11px 0; border-bottom: 1px solid #e6edf3;
+  font-size: 12.5px;
+}
+.sheet-specs dt { font: 700 10.5px/1.5 var(--ff-en); letter-spacing: .14em; text-transform: uppercase; color: #6a7e94; }
+.sheet-specs dd { margin: 0; color: #26374b; font-weight: 600; }
+.sheet-page h3 {
+  padding: 14px 30px 0; margin: 0;
+  font: 800 13px/1.4 var(--ff-en); text-transform: uppercase; letter-spacing: .14em; color: #173454;
+}
+.sheet-page h3::before { content: ""; display: inline-block; width: 18px; height: 3px; background: linear-gradient(90deg, #2f92d6, #57c7ff); border-radius: 2px; margin-inline-end: 10px; vertical-align: middle; }
+.sheet-page table { margin: 12px 30px 0; width: calc(100% - 60px); border-collapse: collapse; font-size: 12px; }
+.sheet-page th, .sheet-page td { border: 1px solid #d9e3ec; padding: 9px 11px; text-align: start; }
+.sheet-page th { background: #edf3f9; color: #173454; font-weight: 700; letter-spacing: .02em; }
+.sheet-note { margin: 22px 30px 0; padding: 16px 18px; background: linear-gradient(180deg, #f2f8fd, #eef5fb); border-inline-start: 4px solid #57c7ff; border-radius: 0 12px 12px 0; font-size: 11.5px; line-height: 1.85; color: #3e526d; }
+.sheet-footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  margin: 22px 30px 0; padding-top: 14px; border-top: 1px solid #e3eaf2;
+  font-size: 10.5px; color: #6a7e94; letter-spacing: .08em; font-weight: 600;
+}
+.sheet-footer a { color: #2f7dc4; font-weight: 700; }
+
+/* catalog cover (documentApp screen-only band; also prints as the lead sheet) */
+.catalog-cover {
+  background: linear-gradient(168deg, #0e2038 0%, #173454 46%, #1f5f93 100%);
+  border-radius: 18px; overflow: hidden; margin: 30px 0 6px;
+  border: 1px solid #132a47;
+  box-shadow: 0 26px 60px -26px rgba(23, 52, 84, .55);
+}
+.catalog-cover-inner { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 28px; align-items: center; padding: clamp(26px, 4vw, 44px); }
+.catalog-cover-inner .cc-mark { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); display: grid; place-items: center; }
+.catalog-cover-inner .cc-mark b { font: 800 17px/1 var(--ff-en); color: #fff; letter-spacing: .12em; }
+.catalog-cover-inner h2 { font: 800 clamp(1.4rem, 3vw, 2rem)/1.2 var(--ff-en); color: #fff; letter-spacing: -.01em; margin: 16px 0 0; }
+.catalog-cover-inner p { color: rgba(224, 236, 249, .88); font-size: 13.5px; line-height: 1.85; margin: 12px 0 0; max-width: 46ch; }
+.catalog-cover-meta { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 20px; }
+.catalog-cover-meta div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 14px 16px; text-align: center; }
+.catalog-cover-meta b { display: block; font: 800 22px/1.1 var(--ff-mono); color: #fff; letter-spacing: -.02em; }
+.catalog-cover-meta span { display: block; margin-top: 6px; font: 600 11px/1.5 var(--ff-en); letter-spacing: .12em; text-transform: uppercase; color: #a8c8e8; }
+@media (max-width: 720px) {
+  .catalog-cover-inner { grid-template-columns: 1fr; padding: 24px; }
+  .catalog-cover-meta { grid-template-columns: 1fr; }
+}
+@media print {
+  .catalog-cover { break-after: page; page-break-after: always; border: 0; border-radius: 0; min-height: 240mm; background: #173454 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

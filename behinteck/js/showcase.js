@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BEHINTECH — auto-motion showcase
+   BEHINTECK — auto-motion showcase
    Industries cinematic auto-slideshow · applications auto-tour ·
    hero dock auto-scroll · products marquee + details modal.
    Everything pauses on hover/focus/visibilitychange and is disabled
@@ -99,7 +99,39 @@
       drawAutoBtn();
     }
 
-    if (!reduce.matches) {
+    // On narrow viewports (and reduced motion) the section shows as a static
+    // grid — a carousel would clip tall scene copy and aria-hidden inactive
+    // scenes, so we take the static presentation over there too.
+    var narrowMq = window.matchMedia("(max-width: 760px)");
+
+    function staticMode() { return reduce.matches || narrowMq.matches; }
+
+    function applyStatic() {
+      var statics = staticMode();
+      var slides = stage.querySelector(".ind-cine-slides");
+      if (statics) {
+        if (timer) timer.pause();
+        slides.classList.add("is-static");
+        scenes.forEach(function (scene) {
+          scene.setAttribute("data-active", "true");
+          scene.removeAttribute("aria-hidden"); scene.removeAttribute("tabindex"); scene.removeAttribute("inert");
+        });
+        if (progress) progress.style.display = "none";
+        var hud = stage.querySelector(".ind-cine-hud");
+        if (hud) hud.style.display = "none";
+      } else {
+        slides.classList.remove("is-static");
+        scenes.forEach(function (scene) { scene.removeAttribute("tabindex"); scene.removeAttribute("inert"); });
+        if (progress) progress.style.display = "";
+        var hud2 = stage.querySelector(".ind-cine-hud");
+        if (hud2) hud2.style.display = "";
+        if (!timer && !reduce.matches) timer = autoTimer(AUTO_MS, function () { setScene(current + 1, false); });
+        else if (timer) { timer.pause(); }
+        setScene(current < 0 ? 0 : current, false);
+      }
+    }
+
+    if (!staticMode()) {
       timer = autoTimer(AUTO_MS, function () { setScene(current + 1, false); });
     }
 
@@ -135,27 +167,9 @@
 
     setScene(0, false);
 
-    // reduced-motion: static full grid, static media, no timer
-    function applyStatic() {
-      var slides = stage.querySelector(".ind-cine-slides");
-      if (reduce.matches) {
-        if (timer) timer.pause();
-        slides.classList.add("is-static");
-        scenes.forEach(function (scene) { scene.setAttribute("data-active", "true"); scene.removeAttribute("aria-hidden"); scene.removeAttribute("tabindex"); scene.removeAttribute("inert"); });
-        if (progress) progress.style.display = "none";
-        var hud = stage.querySelector(".ind-cine-hud");
-        if (hud) hud.style.display = "none";
-      } else {
-        slides.classList.remove("is-static");
-        scenes.forEach(function (scene) { scene.removeAttribute("tabindex"); scene.removeAttribute("inert"); });
-        if (progress) progress.style.display = "";
-        var hud2 = stage.querySelector(".ind-cine-hud");
-        if (hud2) hud2.style.display = "";
-        setScene(current < 0 ? 0 : current, false);
-      }
-    }
-    if (reduce.matches) applyStatic();
+    applyStatic();
     if (reduce.addEventListener) reduce.addEventListener("change", function () { applyStatic(); });
+    if (narrowMq.addEventListener) narrowMq.addEventListener("change", function () { applyStatic(); });
   }
 
   /* ---------- applications auto-tour ---------- */
@@ -252,7 +266,7 @@
     var items = [].slice.call(document.querySelectorAll(".prod-item"));
     if (!items.length) return;
     var DATA = window.BEHINTECK && window.BEHINTECK.products ? window.BEHINTECK.products : [];
-    var langNow = lang();
+    var langNow = function () { return lang(); };
 
     var imgEl = modal.querySelector("#prodModalImg");
     var idEl = modal.querySelector("#prodModalId");
@@ -268,7 +282,7 @@
 
     function render(product) {
       if (!product) return;
-      var fa = langNow === "fa";
+      var fa = langNow() === "fa";
       var imgSrc = product.img ? "images/" + product.img : "";
       imgEl.src = imgSrc;
       imgEl.alt = product.fa || product.name || "";
@@ -294,18 +308,24 @@
       ).filter(function (el) { return !el.hasAttribute("disabled"); });
     }
 
-    items.forEach(function (item) {
-      item.addEventListener("click", function () {
-        var id = item.getAttribute("data-product");
-        var product = DATA.find(function (p) { return p.id === id; });
-        if (!product) return;
-        render(product);
-        lastTrigger = item;
-        if (typeof modal.showModal === "function") modal.showModal();
-        else modal.setAttribute("open", "");
-        if (closeBtn) closeBtn.focus();
+    function bindItemClicks() {
+      [].slice.call(document.querySelectorAll(".prod-item")).forEach(function (item) {
+        item.addEventListener("click", function () {
+          var id = item.getAttribute("data-product");
+          var product = DATA.find(function (p) { return p.id === id; });
+          if (!product) return;
+          render(product);
+          lastTrigger = item;
+          if (typeof modal.showModal === "function") modal.showModal();
+          else modal.setAttribute("open", "");
+          if (closeBtn) closeBtn.focus();
+        });
       });
-    });
+    }
+
+    bindItemClicks();
+    // expose a rebinder so a language switch can refresh the marquee items
+    modal.__bhRebindItems = bindItemClicks;
 
     modal.addEventListener("keydown", function (e) {
       if (e.key !== "Tab") return;
@@ -332,12 +352,85 @@
     });
   }
 
+  /* ---------- featured products: build the marquee from catalog data ---------- */
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function stdCode(std) {
+    if (!std) return "";
+    var m = /(ASTM\s+[A-Za-z0-9()./-]+)/i.exec(std);
+    if (m) return m[1];
+    var s = String(std).split(";")[0].trim();
+    return s.length <= 32 ? s : s.slice(0, 31).trim() + "\u2026";
+  }
+
+  var FEATURED_IDS = ["TI-BAR-001", "TI-SHEET-001", "TI-PIPE-001", "TI-FORG-002", "TI-FAST-001", "TI-POW-001", "TI-WIRE-001", "TI-NITI-001", "TI-MESH-001", "TI-CLAD-001"];
+
+  function buildFeaturedProducts() {
+    var track = document.getElementById("prodStripTrack");
+    if (!track) return;
+    var DATA = window.BEHINTECK && window.BEHINTECK.products ? window.BEHINTECK.products : null;
+    if (!DATA) return;
+    var fa = document.documentElement.lang === "fa";
+    var items = [];
+    FEATURED_IDS.forEach(function (id) {
+      var p = DATA.find(function (x) { return x.id === id; });
+      if (!p) return;
+      var name = fa ? (p.fa || p.name || id) : (p.name || p.fa || id);
+      var std = stdCode(p.std);
+      var img = p.img ? "images/" + p.img : "";
+      items.push(
+        '<button class="prod-item" type="button" data-product="' + escHtml(p.id) + '" aria-haspopup="dialog" aria-label="' + escHtml(name) + '">' +
+        '<span class="prod-item-media"><img src="' + escHtml(img) + '" alt="" loading="lazy" decoding="async" width="236" height="140"/></span>' +
+        '<span class="prod-item-copy">' +
+        '<span class="prod-item-name">' + escHtml(name) + '</span>' +
+        '<span class="prod-item-code">' + escHtml(p.id) + (std ? " · " + escHtml(std) : "") + '</span>' +
+        '<span class="prod-item-arrow"><span data-i18n="prodItemDetails">' + (fa ? "جزئیات" : "Details") + '</span><svg aria-hidden="true" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>' +
+        "</span></button>"
+      );
+    });
+    if (!items.length) return;
+    track.innerHTML = items.join("");
+  }
+
+  /* ---------- continuous product marquee: build the second loop from the first ---------- */
+  function initProdMarquee() {
+    var track = document.getElementById("prodStripTrack");
+    if (!track) return;
+    var items = [].slice.call(track.children);
+    if (!items.length) return;
+    // clones are inert so they can't receive focus, clicks or be read by screen readers
+    items.forEach(function (item) {
+      var clone = item.cloneNode(true);
+      clone.setAttribute("inert", "");
+      clone.setAttribute("aria-hidden", "true");
+      clone.setAttribute("tabindex", "-1");
+      track.appendChild(clone);
+    });
+  }
+
+  /* ---------- language-change rebuild ----------
+     The marquee content depends on the active language, so rebuild it on
+     language toggle (called from site.js applyLang). */
+  function languageRefresh() {
+    buildFeaturedProducts();
+    initProdMarquee();
+    var modal = document.getElementById("productModal");
+    if (modal && typeof modal.__bhRebindItems === "function") modal.__bhRebindItems();
+  }
+  window.BEHINTECK_SHOWCASE_REFRESH = languageRefresh;
+
   /* ---------- run ---------- */
   function init() {
     initIndustries();
     initTour();
     initDockAuto();
+    buildFeaturedProducts();
     initProductModal();
+    initProdMarquee();
   }
 
   if (document.readyState === "loading") {

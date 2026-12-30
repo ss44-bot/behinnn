@@ -439,7 +439,7 @@
       return (
         '<article class="sheet-page" id="' +
         esc(p.id) +
-        '"><div class="sheet-top"><strong>BEHINTECH</strong><span>' +
+        '"><div class="sheet-top"><strong>BEHINTECK</strong><span>' +
         esc(p.id) +
         ' · REV 01</span></div><div class="sheet-heading"><div><p class="eyebrow">' +
         esc(category(p)) +
@@ -497,7 +497,7 @@
           : "") +
         '<p class="sheet-note">' +
         esc(t("toolReference")) +
-        '</p><div class="sheet-footer">BEHINTECH · ' +
+        '</p><div class="sheet-footer">BEHINTECK · ' +
         esc(p.id) +
         '<a class="no-print" href="product.html?id=' +
         esc(p.id) +
@@ -505,6 +505,15 @@
         esc(t("viewDetail")) +
         "</a></div></article>"
       );
+    }
+    var cover = document.getElementById("catalogCover");
+    if (cover) {
+      var prod = document.getElementById("coverProducts");
+      var fam = document.getElementById("coverFamilies");
+      var std = document.getElementById("coverStandards");
+      if (prod) prod.textContent = (D.products || []).length;
+      if (fam) fam.textContent = (D.families || []).length;
+      if (std) std.textContent = (D.standards || []).length;
     }
     var docApp = document.getElementById("documentApp");
     if (docApp) {
@@ -517,11 +526,11 @@
       } else {
         var list = single ? [p] : products;
         docApp.innerHTML = list.map(documentProduct).join("");
-        if (single) document.title = label(p) + " — BEHINTECH";
+        if (single) document.title = label(p) + " — BEHINTECK";
         var pdf = document.getElementById("downloadPDF");
         pdf.href =
           "downloads/" +
-          (single ? p.id : "BEHINTECH-Catalog") +
+          (single ? p.id : "BEHINTECK-Catalog") +
           (fa ? "" : "-en") +
           ".pdf";
       }

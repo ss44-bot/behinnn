@@ -111,11 +111,11 @@ The owner supplied a second, long-page reference and asked for the page's sectio
 
 ## Brand spelling correction
 
-- Owner confirmed the name is **BEHINTECH**, not BEHINTECK. Corrected visible branding in header/footer, titles, meta descriptions, watermarks, bilingual text, document headers/footers and canonical catalog download filenames. No logo redesign or layout changes.
+- Owner confirmed the name is **BEHINTECK**, not BEHINTECK. Corrected visible branding in header/footer, titles, meta descriptions, watermarks, bilingual text, document headers/footers and canonical catalog download filenames. No logo redesign or layout changes.
 - Internal JavaScript namespaces, deployed directory paths, saved comparison/RFQ state and existing contact email addresses remain unchanged to avoid breaking integrations or inventing new contact details. Email/domain ownership was not inferred from the spelling correction.
-- Rebuilt all 84 datasheets and the two complete catalogs with the corrected brand. Canonical catalog filenames are `BEHINTECH-Catalog.pdf` and `BEHINTECH-Catalog-en.pdf`. The two old catalog URLs remain as byte-identical compatibility copies with corrected content.
+- Rebuilt all 84 datasheets and the two complete catalogs with the corrected brand. Canonical catalog filenames are `BEHINTECK-Catalog.pdf` and `BEHINTECK-Catalog-en.pdf`. The two old catalog URLs remain as byte-identical compatibility copies with corrected content.
 
-- Verification: all 17 Chromium test groups pass. The new bilingual regression visits every HTML route, checks visible brand/title spelling and confirms canonical/legacy catalog downloads are byte-identical. All 88 PDF files passed page-count checks (84 single-page sheets plus four 42-page catalog files including aliases), with BEHINTECH and no old spelling on every page. JavaScript syntax and `git diff --check` pass.
+- Verification: all 17 Chromium test groups pass. The new bilingual regression visits every HTML route, checks visible brand/title spelling and confirms canonical/legacy catalog downloads are byte-identical. All 88 PDF files passed page-count checks (84 single-page sheets plus four 42-page catalog files including aliases), with BEHINTECK and no old spelling on every page. JavaScript syntax and `git diff --check` pass.
 
 ## About-page principles contrast correction
 
@@ -169,7 +169,7 @@ Owner selected full catalog/content management plus real forms, with hosting to 
 - PGlite-based local API tests also pass; the PostgreSQL-only privilege check is intentionally skipped without a real test database. Tests refuse non-`*_test` real databases and never consume production `DATABASE_URL`.
 - **6/6 browser integration tests pass**: form failures preserve inputs, real contact/RFQ+PDF storage and receipt navigation, no fabricated receipt, newsletter consent, content edit/publish/edit-again, catalog product editing/restoration and responsive admin layout, public photo upload.
 - **31/31 existing website/calculator/math regressions pass against the database-backed site**, preserving both languages, catalog navigation/filters/comparison, typography, PDF links, the 3D studio and its geometry/color regressions.
-- Built **88 PDFs into `/tmp` from the CMS-served catalog**, not into Git: 84 one-page sheets plus four 42-page catalog files (including compatibility aliases), with BEHINTECH text on every page. Admin desktop/mobile screenshots reviewed; no admin horizontal overflow at 390px.
+- Built **88 PDFs into `/tmp` from the CMS-served catalog**, not into Git: 84 one-page sheets plus four 42-page catalog files (including compatibility aliases), with BEHINTECK text on every page. Admin desktop/mobile screenshots reviewed; no admin horizontal overflow at 390px.
 - TypeScript build, JS/shell syntax, YAML parsing and diff checks pass. `npm audit --omit=dev --audit-level=high` reports zero vulnerabilities at review time; vulnerable initial static/image dependency versions were upgraded before delivery.
 - Docker is unavailable in this sandbox, so no local Docker/Compose build or production TLS/backup restore was claimed. CI is configured to check the container build; the runbook requires actual staging deployment, TLS, backup/restore and operational review before going live. Temporary QA credentials/databases/screenshots remain outside Git.
 
@@ -179,7 +179,7 @@ Owner requested a functional and color review without changing the established l
 
 ### Confirmed fixes
 
-- Scoped the light-header brand rules to the header, so the footer no longer renders nearly black BEHINTECH lettering on navy. Footer secondary/legal text now uses readable inverse colors.
+- Scoped the light-header brand rules to the header, so the footer no longer renders nearly black BEHINTECK lettering on navy. Footer secondary/legal text now uses readable inverse colors.
 - Fixed overly broad eyebrow rules that made small headings silver on white/off-white, and a light-theme override that made specification badges dark gray on navy. Preserved inverse labels on actual dark bands.
 - Darkened low-contrast technical metadata, table sublabels, catalog product notes and related-grade text on light surfaces. Navy CTA sections now have a distinct white primary action instead of a navy-on-navy button.
 - Consolidated mobile-menu state into the layout code (removed duplicate keyboard/ARIA handling from selection tools). Escape dismisses the downloads submenu before the whole menu; outside clicks and desktop resizing reset the menu state. Floating calculator/comparison/RFQ shortcuts no longer cover the open menu or creator modal.

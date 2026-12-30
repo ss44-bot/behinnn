@@ -654,7 +654,7 @@ test("header downloads works with keyboard/touch and product actions appear abov
       assert.equal(
         await menu
           .locator(
-            `a[download][href="downloads/BEHINTECH-Catalog${suffix}.pdf"]`,
+            `a[download][href="downloads/BEHINTECK-Catalog${suffix}.pdf"]`,
           )
           .count(),
         1,
@@ -1016,7 +1016,7 @@ test("calculator floats after scrolling, closes accessibly, and fits mobile with
   await ctx.close();
 });
 
-test("BEHINTECH spelling appears consistently in visible branding and canonical downloads", async () => {
+test("BEHINTECK spelling appears consistently in visible branding and canonical downloads", async () => {
   const { ctx, page, errors } = await open();
   const routes = fs
     .readdirSync(path.join(__dirname, "../behinteck"))
@@ -1027,10 +1027,10 @@ test("BEHINTECH spelling appears consistently in visible branding and canonical 
       await page.goto(
         BASE + "/" + route + (route === "datasheet.html" ? "?id=PRD-001" : ""),
       );
-      assert.ok((await page.title()).includes("BEHINTECH"), route);
+      assert.ok((await page.title()).includes("BEHINTECK"), route);
       assert.ok(
         (await page.locator(".brand-name").allTextContents()).every(
-          (s) => s === "BEHINTECH",
+          (s) => s === "BEHINTECK",
         ),
         route,
       );
@@ -1041,13 +1041,13 @@ test("BEHINTECH spelling appears consistently in visible branding and canonical 
     }
     await page.goto(BASE + "/catalog.html");
     const href =
-      "downloads/BEHINTECH-Catalog" + (lang === "en" ? "-en" : "") + ".pdf";
+      "downloads/BEHINTECK-Catalog" + (lang === "en" ? "-en" : "") + ".pdf";
     assert.equal(await page.locator("#downloadPDF").getAttribute("href"), href);
     const pdf = await page.request.get(BASE + "/" + href);
     assert.equal(pdf.status(), 200);
     assert.equal((await pdf.body()).subarray(0, 4).toString(), "%PDF");
     const legacy = await page.request.get(
-      BASE + "/" + href.replace("BEHINTECH", "BEHINTECK"),
+      BASE + "/" + href.replace("BEHINTECK", "BEHINTECK"),
     );
     assert.equal(legacy.status(), 200);
     assert.ok((await pdf.body()).equals(await legacy.body()));
@@ -1102,7 +1102,7 @@ test('3D weight workspace computes live masses, validates geometry and is linked
     await page.goto(BASE + '/calculator.html');
     await page.waitForFunction(() => document.querySelector('#modelTotal').textContent !== '—');
     assert.equal(await page.locator('.floating-calculator').count(), 0);
-    assert.ok((await page.title()).includes('BEHINTECH'));
+    assert.ok((await page.title()).includes('BEHINTECK'));
     assert.ok(await page.locator('h1').innerText() === (lang === 'fa' ? 'ماشین‌حساب سه‌بعدی وزن' : '3D weight calculator'));
     assert.equal(await page.locator('#modelWidth').isVisible(), false);
     assert.equal(await page.locator('#modelThickness').isVisible(), false);
@@ -1236,7 +1236,7 @@ test('Precision Lab synchronizes shape cards, camera presets, dimensions, wirefr
       assert.equal(await page.locator('#modelZoomLevel').innerText(), '100%');
       assert.equal(await page.locator('#modelTotal').innerText(), total);
       const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#modelSnapshot').click()]);
-      assert.equal(download.suggestedFilename(), 'BEHINTECH-round-calculation.png');
+      assert.equal(download.suggestedFilename(), 'BEHINTECK-round-calculation.png');
       const data = fs.readFileSync(await download.path());
       assert.equal(data.subarray(1, 4).toString(), 'PNG');
       assert.equal(data.readUInt32BE(16), 1600);
