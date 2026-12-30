@@ -36,52 +36,7 @@
 <label class="field">
 <input data-i18n-ph="gsSearchPh" id="gsSearch" placeholder="جستجوی گرید… مثلاً Gr.2، 316، Inconel 625" type="search"/>
 </label>
-<div class="grid-3 mt-3" id="gsList">
-<a class="card p-4" data-aos="fade-up" data-search="grade 1 grd-001 titanium" href="grade.html?id=GRD-001">
-<strong>Grade 1</strong>
-<p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
-<span class="caption" data-i18n="viewDetail">مشاهده جزئیات</span>
-</a>
-<a class="card p-4" data-aos="fade-up" data-search="grade 2 grd-002 titanium" href="grade.html?id=GRD-002">
-<strong>Grade 2</strong>
-<p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
-<span class="caption" data-i18n="viewDetail">مشاهده جزئیات</span>
-</a>
-<a class="card p-4" data-aos="fade-up" data-search="grade 3 grd-003 titanium" href="grade.html?id=GRD-003">
-<strong>Grade 3</strong>
-<p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
-<span class="caption" data-i18n="viewDetail">مشاهده جزئیات</span>
-</a>
-<a class="card p-4" data-aos="fade-up" data-search="grade 4 grd-004 titanium" href="grade.html?id=GRD-004">
-<strong>Grade 4</strong>
-<p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
-<span class="caption" data-i18n="viewDetail">مشاهده جزئیات</span>
-</a>
-<a class="card p-4" data-aos="fade-up" data-search="grade 5 grd-005 titanium" href="grade.html?id=GRD-005">
-<strong>Grade 5</strong>
-<p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
-<span class="caption" data-i18n="viewDetail">مشاهده جزئیات</span>
-</a>
-<a class="card p-4" data-aos="fade-up" data-search="grade 7 grd-006 titanium" href="grade.html?id=GRD-006">
-<strong>Grade 7</strong>
-<p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
-<span class="caption" data-i18n="viewDetail">مشاهده جزئیات</span>
-</a>
-<a class="card p-4" data-aos="fade-up" data-search="grade 9 grd-007 titanium" href="grade.html?id=GRD-007">
-<strong>Grade 9</strong>
-<p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
-<span class="caption" data-i18n="viewDetail">مشاهده جزئیات</span>
-</a>
-<a class="card p-4" data-aos="fade-up" data-search="grade 12 grd-008 titanium" href="grade.html?id=GRD-008">
-<strong>Grade 12</strong>
-<p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
-<span class="caption" data-i18n="viewDetail">مشاهده جزئیات</span>
-</a>
-<a class="card p-4" data-aos="fade-up" data-search="grade 23 grd-009 titanium" href="grade.html?id=GRD-009">
-<strong>Grade 23</strong>
-<p class="caption mt-1" data-i18n="matTi">تیتانیوم</p>
-<span class="caption" data-i18n="viewDetail">مشاهده جزئیات</span>
-</a>
+<div class="grid-3 mt-3" id="gsList"></div>
 </div>
 <p class="mt-3" data-i18n="gsNoRes" hidden="" id="gsEmpty">موردی یافت نشد.</p>
 </div>
@@ -113,17 +68,34 @@
 <script src="js/motion.js"></script>
 <script>
 (function () {
+  var D = window.BEHINTECK;
+  if (!D || !D.grades) return;
+  var grid = document.getElementById('gsList');
   var q = document.getElementById('gsSearch');
-  if (!q) return;
-  q.addEventListener('input', function () {
-    var v = q.value.toLowerCase().trim(), any = false;
-    document.querySelectorAll('#gsList .card').forEach(function (c) {
-      var hit = !v || (c.dataset.search || '').indexOf(v) >= 0;
-      c.hidden = !hit;
-      if (hit) any = true;
+  var empty = document.getElementById('gsEmpty');
+  var t = window.BEHINTECK_I18N.t;
+  function fa() { return window.BEHINTECK_I18N && window.BEHINTECK_I18N.lang() === 'fa'; }
+  function render() {
+    var v = (q.value || '').toLowerCase().trim();
+    grid.innerHTML = '';
+    var shown = 0;
+    D.grades.forEach(function (g) {
+      var s = [g.code, g.fa, g.designation, g.uns, g.type, g.apps_en, g.apps_fa].join(' ').toLowerCase();
+      var ok = !v || s.indexOf(v) >= 0;
+      if (!ok) return;
+      shown++;
+      grid.insertAdjacentHTML('beforeend',
+        '<a class="card p-4" href="grade.html?id=' + g.id + '">' +
+        '<strong>' + (fa() ? g.fa : g.code) + '</strong>' +
+        '<p class="caption mt-1">' + (fa() ? g.designation : g.designation) + '</p>' +
+        '<span class="caption">' + g.uns + '</span>' +
+        '<span class="caption mt-2">' + (fa() ? 'مشاهده جزئیات' : 'View details') + ' →</span>' +
+        '</a>');
     });
-    document.getElementById('gsEmpty').hidden = any;
-  });
+    empty.hidden = shown > 0;
+  }
+  q.addEventListener('input', render);
+  render();
 })();
 </script>
 <script defer="True" src="js/catalog-tools.js?v=lab2"></script></body>

@@ -146,7 +146,7 @@
 [lang="fa"] .core-about-fact small, [dir="rtl"] .core-about-fact small { font-size: 12.5px; }
 
 /* process */
-.core-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 34px; counter-reset: step; }
+.core-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 34px; counter-reset: step; }
 .core-step { position: relative; background: #fff; border: 1px solid #D9E2EC; border-radius: 16px; padding: 18px 18px 20px; overflow: hidden; }
 .core-step::before { content: counter(step); counter-increment: step; position: absolute; top: 10px; inset-inline-end: 12px; font: 800 40px/1 var(--ff-mono); color: #E9EFF5; }
 .core-step .core-step-n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #E8F0F8; border: 1px solid #C9D9EA; color: #14568C; font: 800 13px/1 var(--ff-mono); }
@@ -294,7 +294,7 @@
 /* ---------------- responsive ---------------- */
 @media (max-width: 1080px) {
   .core-grid-5, .core-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .core-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .core-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .core-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fam-hero-grid, .core-hero-grid { grid-template-columns: 1fr; }
   .fam-hero-grid .fam-figure { max-width: 560px; }
