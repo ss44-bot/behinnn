@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title data-i18n-title="rfqTitle">ارسال استعلام | BEHINTECH</title>
+<title data-i18n-title="rfqTitle">ارسال استعلام | BEHINTECK</title>
 <meta content="ارسال استعلام خرید آلیاژ در سه مرحله: مشخصات، بازبینی و ارسال — با پیوست فایل فنی." data-i18n-content="rfqDesc" name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!validate()) { setStep(1); return; }
     var button = $('btnSubmit'); button.disabled = true;
     try {
-      var result = await window.BEHINTECH_API.send('rfqs', {
+      var result = await window.BEHINTECK_API.send('rfqs', {
         name: $('rfqName').value, company: $('rfqCompany').value,
         email: $('rfqEmail').value, phone: $('rfqPhone').value,
         category: cat.value, grade: grade.value, quantity: Number(qty.value), unit: unit.value,
@@ -229,11 +229,11 @@ document.addEventListener('DOMContentLoaded', function () {
         sessionStorage.setItem('rfqSubmit', JSON.stringify({ref: result.reference, stored: true, ts: Date.now()}));
       } catch {
         button.hidden = $('btnBack').hidden = true;
-        window.BEHINTECH_API.status(step2, (window.BEHINTECK_I18N.lang() === 'fa' ? 'ثبت شد. شماره پیگیری را نگه دارید ' : 'Saved. Keep this reference ') + result.reference, false);
+        window.BEHINTECK_API.status(step2, (window.BEHINTECK_I18N.lang() === 'fa' ? 'ثبت شد. شماره پیگیری را نگه دارید ' : 'Saved. Keep this reference ') + result.reference, false);
         return;
       }
       location.href = 'thank-you.html?ref=' + encodeURIComponent(result.reference);
-    } catch(error) { window.BEHINTECH_API.status(step2, error.message, true); }
+    } catch(error) { window.BEHINTECK_API.status(step2, error.message, true); }
     finally { button.disabled = false; }
   });
 

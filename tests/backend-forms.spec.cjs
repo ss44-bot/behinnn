@@ -167,8 +167,8 @@ test(
         .click();
       page.on("dialog", (d) => d.accept());
       for (const value of [
-        "Backend edited | BEHINTECH",
-        "Backend revised again | BEHINTECH",
+        "Backend edited | BEHINTECK",
+        "Backend revised again | BEHINTECK",
       ]) {
         await page.locator("#detail textarea").nth(1).fill(value);
         await page.click("#saveDraft");
@@ -187,7 +187,7 @@ test(
         assert.equal((await response.json()).content.en.aboutTitle, value);
       }
       await page.goto(BASE + "/about.html");
-      assert.equal(await page.title(), "Backend revised again | BEHINTECH");
+      assert.equal(await page.title(), "Backend revised again | BEHINTECK");
       await page.goto(BASE + "/admin/");
       await page.click("#logout");
       await page.waitForSelector("#login:visible");

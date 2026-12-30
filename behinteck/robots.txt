@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ss44-bot.github.io/behinnn/behinteck/sitemap.xml

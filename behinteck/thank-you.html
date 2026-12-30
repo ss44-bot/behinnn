@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>وضعیت استعلام | BEHINTECH</title>
+<title>وضعیت استعلام | BEHINTECK</title>
 <meta content="noindex" name="robots"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var requested = new URLSearchParams(location.search).get('ref');
   var valid = receipt && receipt.stored === true && /^RFQ-[A-F0-9]{20}$/.test(receipt.ref) && (!requested || receipt.ref === requested);
   var fa = window.BEHINTECK_I18N.lang() === 'fa', button = document.getElementById('refCode');
-  document.title = valid ? window.BEHINTECK_I18N.t('tyTitle') : (fa ? 'وضعیت استعلام' : 'Request status') + ' | BEHINTECH';
+  document.title = valid ? window.BEHINTECK_I18N.t('tyTitle') : (fa ? 'وضعیت استعلام' : 'Request status') + ' | BEHINTECK';
   document.querySelector('.ty-icon').hidden = !valid;
   document.querySelector('.ty-ref').hidden = !valid;
   document.querySelector('h1').textContent = window.BEHINTECK_I18N.t('tyHead');

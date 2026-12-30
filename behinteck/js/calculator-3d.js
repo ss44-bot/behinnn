@@ -707,7 +707,7 @@ function init() {
       context.textAlign = "left";
       context.fillStyle = "#173454";
       context.font = "bold 32px sans-serif";
-      context.fillText("BEHINTECH / PRECISION LAB", 70, 70);
+      context.fillText("BEHINTECK / PRECISION LAB", 70, 70);
       context.font = "22px sans-serif";
       context.fillText(
         shapeName(lastValues.shape) +
@@ -764,7 +764,7 @@ function init() {
         1060,
       );
       const link = document.createElement("a");
-      link.download = "BEHINTECH-" + lastValues.shape + "-calculation.png";
+      link.download = "BEHINTECK-" + lastValues.shape + "-calculation.png";
       link.href = sheet.toDataURL("image/png");
       link.click();
       status.textContent = t("calcProSnapshotDone");

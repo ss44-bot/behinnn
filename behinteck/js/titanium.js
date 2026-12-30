@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BEHINTECH — hero stage
+   BEHINTECK — hero stage
    Cinematic entrance choreography · quick-access dock · header scroll state
    · subtle parallax. Lightweight, static-image based by design.
    Reduced motion: static poster, no motion.

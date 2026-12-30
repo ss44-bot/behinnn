@@ -1,4 +1,4 @@
-# BEHINTECH — public website
+# BEHINTECK — public website
 
 Bilingual Persian/English catalog for titanium and specialty alloys. Built with HTML, CSS and vanilla JavaScript. The static fallback can be viewed with:
 

@@ -689,7 +689,7 @@ $("export").addEventListener(
     );
     const a = el("a");
     a.href = url;
-    a.download = "BEHINTECH-catalog-draft.json";
+    a.download = "BEHINTECK-catalog-draft.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }),

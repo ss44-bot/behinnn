@@ -1361,3 +1361,163 @@ window.BEHINTECK.families.forEach(function(family){
     if(p){p.legacy_cat=p.cat;p.family=family.id;p.cat=family.name;p.cat_fa=family.fa;}
   });
 });
+
+/* ----=======================================================================
+   CORE PRODUCT STRUCTURE — the five primary supply forms. Priority order is
+   fixed by the commercial brief; each form has its own identity and page.
+   Grades & standards reference only verified catalog data.
+   -------------------------------------------------------------------------- */
+window.BEHINTECK.core_products = [
+  {
+    id: "round-bar",
+    name: "Titanium Round Bar",
+    fa: "میلگرد گرد تیتانیوم",
+    short: "Round Bar",
+    short_fa: "میلگرد گرد",
+    href: "round-bar.html",
+    family: "bar-billet",
+    image: "products/ti-bar-001.jpg",
+    alt: "Titanium round bar stock",
+    alt_fa: "میلگرد گرد تیتانیوم",
+    intro_en: "Seamless or forged round-section bars for machining, welding and fabrication across industrial applications.",
+    intro_fa: "میلگرد گرد بدون‌درز یا فورج برای تراشکاری، جوشکاری و ساخت‌وساز در کاربردهای صنعتی.",
+    standard: "ASTM B348",
+    standard_title_en: "Titanium and Titanium Alloy Bars and Billets",
+    standard_title_fa: "میلگرد و شمش تیتانیوم و آلیاژهای تیتانیوم",
+    grades: ["GRD-001","GRD-002","GRD-003","GRD-004","GRD-005","GRD-006","GRD-007","GRD-008"],
+    products: ["PRD-001","TI-BAR-001","TI-BAR-002","TI-BAR-003"],
+    forms_en: ["Seamless","Forged","Rolled / annealed","Peeled / ground"],
+    forms_fa: ["بدون‌درز","فورج","نورد شده / پس‌چکشیده","تراش خورده / پرداخت شده"],
+    dims_en: "3–300 mm diameter · 3–6 m length · diameter, length, straightness, surface and condition to order",
+    dims_fa: "قطر ۳ تا ۳۰۰ میلی‌متر · طول ۳ تا ۶ متر · قطر، طول، راستی‌بودن، سطح و شرایط به‌صورت سفارشی",
+    note_en: "Specifications per order; dimensional and surface requirements confirmed with the technical team.",
+    note_fa: "مشخصات هر قطعه به‌صورت سفارشی است؛ ابعاد و نیاز سطح با تیم فنی تأیید می‌شود."
+  },
+  {
+    id: "sheet",
+    name: "Titanium Sheet",
+    fa: "ورق تیتانیوم",
+    short: "Sheet",
+    short_fa: "ورق",
+    href: "sheet.html",
+    family: "sheet-plate",
+    image: "products/ti-sheet-001.jpg",
+    alt: "Titanium sheet stock",
+    alt_fa: "ورق تیتانیوم",
+    intro_en: "Thin cold-rolled sheet for forming, cladding and heat-exchanger applications.",
+    intro_fa: "ورق نازک نوردشدهٔ سرد برای شکل‌دهی، روکش و کاربردهای مبدل حرارتی.",
+    standard: "ASTM B265",
+    standard_title_en: "Titanium and Titanium Alloy Strip, Sheet, and Plate",
+    standard_title_fa: "سیم‌نوار، ورق و صفحه تیتانیوم و آلیاژهای تیتانیوم",
+    grades: ["GRD-001","GRD-002","GRD-004","GRD-005","GRD-006","GRD-008","GRD-009"],
+    products: ["PRD-004","TI-SHEET-001"],
+    forms_en: ["Flat-rolled sheet","Cold-rolled","Sheet with defined thickness tolerance"],
+    forms_fa: ["ورق نوردشدهٔ صاف","نوردشدهٔ سرد","ورق با تلرانس ضخامت مشخص"],
+    dims_en: "0.3–8 mm · 1000×2000 mm · thickness, width, length, temper/condition and finish to order",
+    dims_fa: "۰٫۳ تا ۸ میلی‌متر · ۱۰۰۰×۲۰۰۰ میلی‌متر · ضخامت، عرض، طول، شرایط طرح و پرداخت به‌صورت سفارشی",
+    note_en: "Thickness tolerance, width and length confirmed with the technical team.",
+    note_fa: "تلرانس ضخامت، عرض و طول با تیم فنی تأیید می‌شود."
+  },
+  {
+    id: "plate",
+    name: "Titanium Plate",
+    fa: "صفحه تیتانیوم",
+    short: "Plate",
+    short_fa: "صفحه",
+    href: "plate.html",
+    family: "sheet-plate",
+    image: "products/ti-plate-001.jpg",
+    alt: "Titanium plate stock",
+    alt_fa: "صفحه تیتانیوم",
+    intro_en: "Heavy plate for pressure vessels, reactors and heat-exchanger fabrication.",
+    intro_fa: "صفحه سنگین برای مخازن فشاری، راکتورها و ساخت‌وساز مبدل حرارتی.",
+    standard: "ASTM B265",
+    standard_title_en: "Titanium and Titanium Alloy Strip, Sheet, and Plate",
+    standard_title_fa: "سیم‌نوار، ورق و صفحه تیتانیوم و آلیاژهای تیتانیوم",
+    grades: ["GRD-002","GRD-005","GRD-006","GRD-008"],
+    products: ["PRD-005","TI-PLATE-001"],
+    forms_en: ["Flat-rolled plate","Boiler plate","Pressure-vessel plate"],
+    forms_fa: ["صفحه نوردشدهٔ صاف","صفحه بویلر","صفحه مخازن فشاری"],
+    dims_en: "6–100 mm thick · thickness, width, length, condition, surface and tolerance to order",
+    dims_fa: "۶ تا ۱۰۰ میلی‌متر ضخامت · ضخامت، عرض، طول، شرایط، سطح و تلرانس به‌صورت سفارشی",
+    note_en: "Pressure-vessel and reactor applications require type and condition confirmation.",
+    note_fa: "کاربردهای مخازن فشاری و راکتور نیازمند تأیید نوع و شرایط هستند."
+  },
+  {
+    id: "tube",
+    name: "Titanium Tube",
+    fa: "تیوب تیتانیوم",
+    short: "Tube",
+    short_fa: "تیوب",
+    href: "tube.html",
+    family: "tube",
+    image: "products/ti-tube-001.jpg",
+    alt: "Titanium tube stock",
+    alt_fa: "تیوب تیتانیوم",
+    intro_en: "Seamless hydraulic and heat-exchanger tubing with tight dimensional tolerances.",
+    intro_fa: "تیوپ بدون‌درز هیدرولیکی و مبدل حرارتی با تلرانس ابعادی تنگ.",
+    standard: "ASTM B338",
+    standard_title_en: "Titanium and Titanium Alloy Tube or Pipe for Condensers and Heat Exchangers",
+    standard_title_fa: "تیوب یا پایپ تیتانیوم و آلیاژهای تیتانیوم برای کندانسورها و مبدل‌های حرارتی",
+    grades: ["GRD-001","GRD-002","GRD-003","GRD-004","GRD-005","GRD-006","GRD-007","GRD-008"],
+    products: ["PRD-006","PRD-007","TI-TUBE-001"],
+    forms_en: ["Seamless tube","Welded tube","Heat-exchanger tube"],
+    forms_fa: ["تیوپ بدون‌درز","تیوپ جوش‌داده‌شده","تیوب مبدل حرارتی"],
+    dims_en: "4–60 mm OD · 0.5–10 mm wall · OD, wall, length, tolerance, straightness and finish to order",
+    dims_fa: "قطر خارجی ۴ تا ۶۰ میلی‌متر · ضخامت ۰٫۵ تا ۱۰ میلی‌متر · قطر، ضخامت، طول، تلرانس، راستی‌بودن و پرداخت به‌صورت سفارشی",
+    note_en: "Seamless / welded; diameter tolerance, wall and length confirmed with the technical team.",
+    note_fa: "بدون‌درز / جوش‌داده‌شده؛ تلرانس قطر، ضخامت و طول با تیم فنی تأیید می‌شود."
+  },
+  {
+    id: "coil",
+    name: "Titanium Coil",
+    fa: "کویل تیتانیوم",
+    short: "Coil",
+    short_fa: "کویل",
+    href: "coil.html",
+    family: "sheet-plate",
+    image: "products/ti-coil-001.jpg",
+    alt: "Titanium coil",
+    alt_fa: "کویل تیتانیوم",
+    intro_en: "Rolled coil for forming, cladding and industrial processing. Thickness, width and coil weight to order.",
+    intro_fa: "کویل نوردشده برای شکل‌دهی، روکش و پردازش صنعتی. ضخامت، عرض و وزن کویل به‌صورت سفارشی.",
+    standard: "ASTM B265",
+    standard_title_en: "Titanium and Titanium Alloy Strip, Sheet, and Plate",
+    standard_title_fa: "سیم‌نوار، ورق و صفحه تیتانیوم و آلیاژهای تیتانیوم",
+    grades: [],
+    products: ["TI-COIL-001"],
+    forms_en: ["Rolled coil","Sheet-on-coil","Coil with defined ID/OD"],
+    forms_fa: ["کویل نوردشده","ورق روی کویل","کویل با قطر داخلی/خارجی مشخص"],
+    dims_en: "Thickness, width, coil weight, ID/OD and edge to order",
+    dims_fa: "ضخامت، عرض، وزن کویل، قطر داخلی/خارجی و لبه به‌صورت سفارشی",
+    note_en: "Grade and condition confirmed with the technical team; coil dimensions not pre-stocked.",
+    note_fa: "گرید و شرایط با تیم فنی تأیید می‌شود؛ ابعاد کویل به‌صورت پیش‌شماره‌بندی شده نیست."
+  }
+];
+
+/* Inquiry-led product guidance for the remaining (non-core) forms. */
+window.BEHINTECK.additional_products = [
+  { id: "pipe", name: "Titanium Pipe", fa: "پایپ تیتانیوم", href: "pipe.html",
+    intro_en: "Titanium seamless and welded pipe; technical details and requirements to be confirmed per order.",
+    intro_fa: "پایپ تیتانیوم بدون‌درز و جوش‌داده‌شده؛ مشخصات و نیازهای هر سفارش باید تأیید شود." },
+  { id: "wire", name: "Titanium Wire", fa: "سیم تیتانیوم", href: "wire.html",
+    intro_en: "Titanium wire and welding filler; forms and sizes confirmed per order.",
+    intro_fa: "سیم تیتانیوم و فیلر جوش؛ شکل‌ها و ابعاد به‌صورت سفارشی تأیید می‌شوند." },
+  { id: "forging", name: "Titanium Forgings", fa: "فورج تیتانیوم", href: "forging.html",
+    intro_en: "Titanium forgings and components; form and grade confirmed per order.",
+    intro_fa: "فورج تیتانیوم و قطعات؛ شکل و گرید هر سفارش تأیید می‌شود." },
+  { id: "fittings", name: "Titanium Fittings", fa: "اتصالات تیتانیوم", href: "fittings.html",
+    intro_en: "Titanium fittings, fasteners and components; technical details to be confirmed per order.",
+    intro_fa: "اتصالات، پیچ‌ومهره و قطعات تیتانیوم؛ مشخصات هر سفارش تأیید می‌شود." },
+  { id: "specialty", name: "Specialty Products", fa: "محصولات ویژه", href: "specialty.html",
+    intro_en: "Specialty forms and project-specific requirements, reviewed on inquiry.",
+    intro_fa: "فرم‌های ویژه و نیازهای پروژه‌ای که از طریق استعلام بررسی می‌شوند." }
+];
+
+/* Canonical brand/contact values used across the site (single source of truth). */
+window.BEHINTECK.meta = {
+  brand: "BEHINTECK",
+  brandSub_en: "Titanium & Specialty Materials Supplier",
+  brandSub_fa: "تأمین‌کنندهٔ تیتانیوم و آلیاژهای خاص",
+  email: "rfq@behinteck.com"
+};

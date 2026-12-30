@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BEHINTECH — auto-motion showcase
+   BEHINTECK — auto-motion showcase
    Industries cinematic auto-slideshow · applications auto-tour ·
    hero dock auto-scroll · products marquee + details modal.
    Everything pauses on hover/focus/visibilitychange and is disabled
